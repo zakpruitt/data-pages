@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<meta name="description" content="WoW Forever level 60 priest healing spreadsheet, readable: Holy PoM vs Holy Penance vs Disc PI vs Nova hybrid, sims, talents, stats and gear.">
+<meta name="description" content="DoubleZug&#x27;s Forever Priest 1.0 sheet made readable: Holy PoM, Holy Penance, Disc PI and Nova hybrid compared, which to play where, and how Forever logs rank priests.">
 <meta name="created" content="2026-11-23">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,7 +12,7 @@ body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;backgr
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
-<title>Forever Priest Healing</title>
+<title>DoubleZug Forever Priest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,8 +127,8 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 <main>
 <header>
   <div class="eyebrow">WoW Forever · Level 60 · Priest healing</div>
-  <h1>Forever Priest Healing</h1>
-  <p class="lede">A readable version of a community priest healing spreadsheet: the builds it models, how they compare, and what each one presses. Every number below comes from the sheet. Throughput is for a 3 to 5 minute raid fight with full raid buffs.</p>
+  <h1>DoubleZug Forever Priest</h1>
+  <p class="lede">A readable version of DoubleZug's <a href="https://docs.google.com/spreadsheets/d/19SaCaDQJzhMFL-nIW4ryzFwI53FmsnDvaxRfLbvM-CE/edit" target="_blank" rel="noopener">Forever Priest 1.0</a> spreadsheet: the builds it models, how they compare, and what each one presses. Every number below comes from the sheet. Throughput is for a 3 to 5 minute raid fight with full raid buffs.</p>
   <div class="verdict">
     <p><span class="tag holy">Holy</span> is the throughput spec. A 5-bounce Prayer of Mending Holy priest is the second highest healer in the sheet, close behind Druid.</p>
     <p><span class="tag disc">Disc</span> with Power Infusion gives up about <strong>24% of its healing</strong> compared with Penance Holy. It is the second best focused tank healer, behind Shaman, and the weakest priest option for raid and spot healing.</p>
@@ -212,6 +212,51 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
         <li>Rank 1 Holy Fire costs 77 mana instead of 232 for the same proc, so it is three times as mana efficient.</li>
       </ul>
     </article>
+  </div>
+</section>
+
+<section>
+  <h2>Which build for what</h2>
+  <p class="lede">The sheet only labels one build by content: the Nova 5m Hybrid, where 5m means 5-man. The rest of this table is our reading of what each build is good at.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Content and job</th><th>Build</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Raid, healing the group</td><td><span class="tag holy">Holy</span> Prayer of Mending</td><td class="note">Prayer of Mending gets all 5 bounces in a full raid. Highest priest HPS in the sheet.</td></tr>
+      <tr><td>Raid, assigned to a tank</td><td><span class="tag holy">Holy</span> Penance or <span class="tag disc">Disc</span> PI</td><td class="note">Penance and Inspiration suit tank healing. Take Disc if the raid wants Power Infusion.</td></tr>
+      <tr><td>5-man dungeons</td><td><span class="tag other">Nova hybrid</span>, <span class="tag holy">Holy</span> Penance or <span class="tag disc">Disc</span></td><td class="note">Dungeon healing is mostly the tank, so the raid gap between Holy and Disc shrinks.</td></tr>
+      <tr><td>Leveling</td><td>Meditation dot and wand, or <span class="tag disc">Disc</span> Smite</td><td class="note">See the leveling table below. Disc Smite beats Holy Smite.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Playing Disc anyway</h2>
+  <p class="lede">Disc heals less than Holy. The gap is real, but it is narrower than the raid numbers suggest.</p>
+  <ul class="plain">
+    <li><strong>The headline gap is one raid role.</strong> 930 against 561 effective HPS compares Holy healing the whole raid with Disc healing a tank. On tank assignments and in 5-mans, Disc ranks second for focused tank healing.</li>
+    <li><strong>Power Infusion counts for the raid.</strong> 20% more for 15 seconds every 3 minutes on a top caster, and none of it shows up in your HPS.</li>
+    <li><strong>Inspiration is damage that never happens.</strong> Healing meters don't count it.</li>
+    <li><strong>The sheet's Disc numbers are rough.</strong> Its sims and stat weights run on the Holy build, some Disc interactions are untested, and the updated data already shrank the shield penalty.</li>
+    <li><strong>A practical split:</strong> Disc in dungeons and while gearing, with a Holy PoM spec ready for raid nights when the healing team is short. If logs or healer count matter to your raid leader, ask whether they want Power Infusion on a DPS or more HPS from you.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Logs and rankings</h2>
+  <p class="lede">Checked 2026-11-23. Forever launched on November 4, and its two raids open on December 9.</p>
+  <div class="two">
+    <div class="callout" style="--c: var(--disc)">
+      <h3>Warcraft Logs</h3>
+      <p>Its announced Forever plans: logs for leveling dungeons, no rankings for dungeons, talent trees and video in the Archon app, and meta builds coming soon. Whether raid rankings split Disc from Holy is not confirmed yet. <a href="https://x.com/WarcraftLogs/status/2117767961482318221" target="_blank" rel="noopener">Announcement</a></p>
+    </div>
+    <div class="callout" style="--c: var(--other)">
+      <h3>Forever Logs</h3>
+      <p>A Forever ranking site that has been around since at least the October beta. A copy of its dungeon stats table lists Discipline and Holy Priest as separate specs, so Disc should not be ranked against Holy there. <a href="https://foreverlogs.gg/home" target="_blank" rel="noopener">foreverlogs.gg</a></p>
+    </div>
+    <div class="callout" style="--c: var(--muted)">
+      <h3>WowCoach Forever</h3>
+      <p>A free review tool for your own logs, with no rankings. <a href="https://forever.wowcoach.gg/" target="_blank" rel="noopener">forever.wowcoach.gg</a></p>
+    </div>
   </div>
 </section>
 
@@ -415,7 +460,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-t
 </section>
 
 <footer>
-  <p>Source: a community WoW Forever priest spreadsheet (Profile, Spells, Sim, Talents, Bis Lists, Trinkets, Consumables and notes tabs), read on 2026-11-23. Values are the sheet's own and may change as it is updated.</p>
+  <p>Source: DoubleZug's Forever Priest 1.0 spreadsheet (Profile, Spells, Sim, Talents, Bis Lists, Trinkets, Consumables and notes tabs), read on 2026-11-23. All math and values are DoubleZug's and may change as the sheet is updated. The build-choice and logs sections are our own notes.</p>
   <p><a href="https://docs.google.com/spreadsheets/d/19SaCaDQJzhMFL-nIW4ryzFwI53FmsnDvaxRfLbvM-CE/edit" target="_blank" rel="noopener">Open the original sheet</a></p>
 </footer>
 </main>
