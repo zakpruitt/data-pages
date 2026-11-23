@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="WoW Forever Disc priest prep: dungeon and raid healing priorities, spells to use or skip, pre-raid BiS to chase first, and an attunement and key checklist.">
+<meta name="created" content="2026-11-23">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Forever Disc Priest Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 980px column with a sticky jump bar. Healing first, then gear, then the quest checklist. Indigo = Disc, teal = dungeon, gold = raid. */
+:root {
+  --bg: #f3f4f8; --surface: #fdfdfe; --ink: #1a1b23; --ink-2: #454858; --muted: #686b7b; --line: #e0e2eb;
+  --disc: #4636a8; --disc-soft: #ecebfb;
+  --dung: #2b6f68; --dung-soft: #e1f1ee;
+  --raid: #94650a; --raid-soft: #fbf0d6;
+  --skip: #a3352a; --skip-soft: #fbe6e3;
+  --font-display: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121319; --surface: #1a1c25; --ink: #e8e9f0; --ink-2: #c1c3d0; --muted: #9597a8; --line: #2c2f3b;
+    --disc: #aa9eff; --disc-soft: #241f40; --dung: #7ccac1; --dung-soft: #15302d; --raid: #e6b656; --raid-soft: #2f2713;
+    --skip: #f08a7c; --skip-soft: #3a1c19; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121319; --surface: #1a1c25; --ink: #e8e9f0; --ink-2: #c1c3d0; --muted: #9597a8; --line: #2c2f3b;
+  --disc: #aa9eff; --disc-soft: #241f40; --dung: #7ccac1; --dung-soft: #15302d; --raid: #e6b656; --raid-soft: #2f2713;
+  --skip: #f08a7c; --skip-soft: #3a1c19; color-scheme: dark;
+}
+html { scroll-padding-top: 64px; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+main { max-width: 980px; margin: 0 auto; padding-block: 36px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+h2 { font-size: 27px; }
+h3 { font-size: 20px; }
+p { margin: 0; max-width: 70ch; }
+a { color: var(--disc); }
+a:focus-visible, button:focus-visible, input:focus-visible + span { outline: 2px solid var(--disc); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--ink-2); font-size: 16px; }
+section { display: grid; gap: 16px; }
+header { display: grid; gap: 12px; }
+
+nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; gap: 6px 18px; flex-wrap: wrap; padding-block: 10px; font-size: 14px; }
+nav.jump a { text-decoration: none; color: var(--ink-2); font-weight: 500; }
+nav.jump a:hover { color: var(--disc); }
+
+.note-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; }
+.note-box p { max-width: none; color: var(--ink-2); }
+
+.tag { display: inline-block; font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+.tag.raid { color: var(--raid); background: var(--raid-soft); }
+.tag.dung { color: var(--dung); background: var(--dung-soft); }
+.tag.disc { color: var(--disc); background: var(--disc-soft); }
+.tag.skip { color: var(--skip); background: var(--skip-soft); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.cols > * { min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+.panel.raid { --c: var(--raid); } .panel.dung { --c: var(--dung); } .panel.disc { --c: var(--disc); }
+ol.prio { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+ol.prio li::marker { font: 500 13px var(--font-mono); color: var(--muted); }
+ol.prio b, ul.plain b { font-weight: 600; }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 75ch; }
+.small { font-size: 13px; color: var(--muted); }
+
+.tw { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.src { color: var(--ink-2); font-size: 13px; }
+td.slot { font-weight: 600; white-space: nowrap; }
+td.why { color: var(--ink-2); font-size: 13px; min-width: 220px; }
+.agree { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.agree.all { color: var(--dung); } .agree.most { color: var(--raid); } .agree.split { color: var(--skip); }
+
+.prio-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; counter-reset: p; }
+.prio-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.prio-item .rank { font: 500 12px var(--font-mono); color: var(--disc); }
+.prio-item h3 { font-size: 18px; }
+.prio-item p { font-size: 14px; color: var(--ink-2); }
+
+.farm { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.farm > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.farm ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 3px; }
+
+/* checklist */
+.ctrl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button { font: 500 13px var(--font-body); padding: 6px 14px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--disc); color: var(--surface); }
+.progress { font: 500 13px var(--font-mono); color: var(--muted); }
+.reset { font: 500 13px var(--font-body); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; color: var(--ink-2); cursor: pointer; }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; }
+.group h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.group h3 .small { font-family: var(--font-body); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks label { display: grid; grid-template-columns: 22px 1fr; gap: 8px; cursor: pointer; align-items: start; }
+.checks input { width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--disc); }
+.checks .t { font-weight: 500; }
+.checks .d { display: block; font-size: 13px; color: var(--muted); }
+.checks input:checked + span .t { text-decoration: line-through; color: var(--muted); }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">WoW Forever · Level 60 · Discipline Priest · Checked 2026-11-23</div>
+  <h1>Forever Disc Priest Prep</h1>
+  <p class="lede">How to heal as Disc in dungeons and raids, the pre-raid gear to chase first, and the quests to finish before the raids open on December 9. Compiled from the current Forever guides and gear lists, with DoubleZug's sheet where it adds math.</p>
+  <div class="note-box">
+    <p><strong>Read this first.</strong> Nobody has raided at 60 in Forever yet, so every raid recommendation here is a forecast from the guides. The guides also disagree in places. Where they do, this page says so instead of picking a winner silently.</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <a href="#heal">How to heal</a><a href="#spells">Spells</a><a href="#talents">Talents and stats</a><a href="#gear">Pre-BiS</a><a href="#farm">Farm by dungeon</a><a href="#checklist">Quest checklist</a><a href="#sources">Sources</a>
+</nav>
+
+<section id="heal">
+  <h2>How to heal</h2>
+  <p class="lede">The guides agree on the core habit: shield first, heal second. Penance is your best heal, Renew covers steady damage, Greater Heal handles big hits, and Flash Heal is for emergencies only.</p>
+  <div class="cols">
+    <article class="panel dung">
+      <span class="tag dung">Dungeons · 5-man</span>
+      <h3>Dungeon priority</h3>
+      <ol class="prio">
+        <li><b>Power Word: Shield the tank before every pull.</b></li>
+        <li><b>Renew</b> on the tank and keep it rolling.</li>
+        <li><b>Penance</b> on the tank whenever it's hurt and off cooldown (12 s).</li>
+        <li><b>Greater Heal</b> for the big hits. Max rank is fine since you can drink between pulls.</li>
+        <li><b>Shield party members</b> who pull aggro or stand in something.</li>
+        <li><b>Flash Heal</b> only when the tank would die before a Greater Heal lands.</li>
+      </ol>
+      <ul class="plain">
+        <li>Don't heal a tank that's near full. Cancel casts when the target tops off.</li>
+        <li>Drink before big pulls.</li>
+        <li><b>Holy Nova</b> costs 750 mana and is a last resort, unless you're running a Nova build for dungeons.</li>
+        <li><b>Fear Ward</b> the tank on fear bosses. <b>Fade</b> or <b>Psychic Scream</b> when adds come for you.</li>
+        <li>Spare mana? DoubleZug's sheet shows rank 1 Smite and Holy Fire weaving as cheap extra damage.</li>
+      </ul>
+    </article>
+
+    <article class="panel raid">
+      <span class="tag raid">Raids · forecast</span>
+      <h3>Raid priority</h3>
+      <ol class="prio">
+        <li><b>Before the pull:</b> buff, then shield the tank.</li>
+        <li><b>Power Word: Shield</b> the tank each time Weakened Soul fades and big hits are coming.</li>
+        <li><b>Penance</b> on the tank on cooldown. Keep it for healing, since the damage version shares its cooldown.</li>
+        <li><b>Renew</b> on targets taking steady damage.</li>
+        <li><b>Greater Heal</b> for heavy damage. Keep two or three ranks on your bars.</li>
+        <li><b>Prayer of Healing</b> with <b>Inner Focus</b> when 4–5 people in one group are hurt.</li>
+        <li><b>Flash Heal</b> only when a 2.5 s Greater Heal is too slow.</li>
+      </ol>
+      <ul class="plain">
+        <li><b>Power Infusion</b> goes to the raid's best caster. Keep it yourself only when healing is the problem.</li>
+        <li><b>Inner Focus</b> on cooldown, on Greater Heal or Prayer of Healing. The free cast also keeps your regen going.</li>
+        <li><b>Mana:</b> Major Mana Potion, then Demonic or Dark Rune, which cost health.</li>
+        <li>Don't pre-shield people who won't take damage. Shields cost mana whether or not they absorb.</li>
+        <li>Onyxia needs a lot of fire resistance. World buffs, including Darkmoon Faire fortunes, don't work in Forever raids.</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="cols">
+    <div class="note-box">
+      <h3>Shield ranks</h3>
+      <p>DoubleZug's sheet finds that keeping max rank shield on the tank costs about 12% of your healing. Rank 1 shield still applies Weakened Soul, which turns on Renewed Hope's crit bonus, for 31 mana. Use max rank when you need the absorb, and rank 1 when you only want the debuff.</p>
+    </div>
+    <div class="note-box">
+      <h3>Downranking</h3>
+      <p>ConquestCapped says Forever cuts healing on ranks learned more than 18 levels ago, so at 60 only ranks from level 42 on are safe. DoubleZug's testing also found Forever doesn't use the old downranking rules. That claim is single-sourced, so test a low rank before you rely on it. DoubleZug's sim favored a downranked Renew filler, but it was built before this was known.</p>
+    </div>
+  </div>
+</section>
+
+<section id="spells">
+  <h2>Spells: use, situational, skip</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Spell</th><th>Dungeon</th><th>Raid</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Penance</td><td><span class="tag disc">Core</span></td><td><span class="tag disc">Core</span></td><td class="why">Best heal per mana in ConquestCapped's numbers. 12 s cooldown. Crits on the tank keep Inspiration up.</td></tr>
+      <tr><td>Power Word: Shield</td><td><span class="tag disc">Core</span></td><td><span class="tag disc">Core</span></td><td class="why">For timing, not volume. Poor healing per mana, so shield the target about to be hit.</td></tr>
+      <tr><td>Renew</td><td><span class="tag disc">Core</span></td><td><span class="tag disc">Core</span></td><td class="why">Instant and efficient. BrokenMeta rates it the best heal per mana.</td></tr>
+      <tr><td>Greater Heal</td><td><span class="tag disc">Core</span></td><td><span class="tag disc">Core</span></td><td class="why">Main big heal. Crits make Divine Aegis shields.</td></tr>
+      <tr><td>Inner Focus</td><td><span class="tag dung">Use</span></td><td><span class="tag raid">Use</span></td><td class="why">Free cast with extra crit. Pair with Greater Heal or Prayer of Healing.</td></tr>
+      <tr><td>Power Infusion</td><td><span class="tag dung">Use</span></td><td><span class="tag raid">Use</span></td><td class="why">On a caster for kill speed. On yourself it adds under 1% healing, per DoubleZug.</td></tr>
+      <tr><td>Prayer of Healing</td><td><span class="tag dung">Rare</span></td><td><span class="tag raid">Use</span></td><td class="why">1,070 mana. Only worth it when most of a group is hurt.</td></tr>
+      <tr><td>Heal</td><td><span class="tag dung">Situational</span></td><td><span class="tag raid">Situational</span></td><td class="why">Small top-offs when low on mana. Check the rank against the 18-level rule.</td></tr>
+      <tr><td>Flash Heal</td><td><span class="tag dung">Emergency</span></td><td><span class="tag raid">Emergency</span></td><td class="why">ConquestCapped calls it the least efficient heal you have.</td></tr>
+      <tr><td>Fear Ward, Fade, Psychic Scream</td><td><span class="tag dung">Use</span></td><td><span class="tag raid">Situational</span></td><td class="why">Fear bosses, threat dumps, add panic.</td></tr>
+      <tr><td>Holy Nova</td><td><span class="tag dung">Last resort</span></td><td><span class="tag skip">Skip</span></td><td class="why">750 mana. Only a dungeon talent build takes it.</td></tr>
+      <tr><td>Smite, Holy Fire, Penance on enemies</td><td><span class="tag dung">Spare mana</span></td><td><span class="tag skip">Skip</span></td><td class="why">In raids, Penance damage burns your best heal's cooldown.</td></tr>
+      <tr><td>Prayer of Mending</td><td><span class="tag skip">Skip</span></td><td><span class="tag skip">Skip</span></td><td class="why">A deep Holy talent. A 31-point Disc build can't reach it.</td></tr>
+      <tr><td>Blanket shielding the raid</td><td><span class="tag skip">Skip</span></td><td><span class="tag skip">Skip</span></td><td class="why">Drains mana on people who never get hit.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="talents">
+  <h2>Talents and stats</h2>
+  <div class="cols">
+    <article class="panel raid">
+      <span class="tag raid">Raid · 31 / 20</span>
+      <h3>Deep Disc</h3>
+      <p class="small">BrokenMeta and ConquestCapped agree on the core.</p>
+      <ul class="plain">
+        <li><b>Disc:</b> Twin Disciplines, Mental Strength, Mental Agility, Inner Focus, Improved Power Word: Shield, Meditation, Soul Warding, Penance, Renewed Hope, Divine Aegis, Power Infusion.</li>
+        <li><b>Holy:</b> Improved Renew, Holy Specialization, Divine Fury, Inspiration, Improved Healing.</li>
+      </ul>
+      <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005231330011331.03505003030100000.00000000000000000" target="_blank" rel="noopener">BrokenMeta 31/20 build</a>
+    </article>
+    <article class="panel dung">
+      <span class="tag dung">Dungeon · 33 / 18</span>
+      <h3>Dungeon Disc</h3>
+      <p>ConquestCapped's dungeon version moves a few raid points into Wand Specialization and Holy Nova.</p>
+      <p class="small">NeverFF instead suggests 21 Disc / 30 Holy, dropping Power Infusion and Divine Aegis. Its build is projected from the level 30 beta.</p>
+      <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-discipline-priest-talents/" target="_blank" rel="noopener">ConquestCapped talents</a>
+    </article>
+    <article class="panel disc">
+      <span class="tag disc">Stats</span>
+      <h3>Stat priority</h3>
+      <p><b>Healing power first, everywhere.</b> After that the sources split:</p>
+      <ul class="plain">
+        <li>ConquestCapped: Intellect, then Spirit and mp5, then crit.</li>
+        <li>BrokenMeta: mp5, Spirit, Intellect, crit.</li>
+        <li>DoubleZug's weights: 1% crit is worth about 10 healing, 1 mp5 about 2.1, 1 Spirit about 1.4, 1 Intellect about 0.8.</li>
+      </ul>
+      <p class="small">Meditation keeps 50% of your regen while casting, which is why Spirit holds up for Disc.</p>
+    </article>
+  </div>
+</section>
+
+<section id="gear">
+  <h2>Pre-raid BiS</h2>
+  <p class="lede">Get these first. They're picked for agreement across the gear lists, size of upgrade, and how reliably you can get them.</p>
+  <div class="prio-list">
+    <div class="prio-item"><span class="rank">1 · Shoulders · every list</span><h3>Mooncloth Shoulders</h3><p>Tailoring, Bind on Equip, so you can buy one. 37 healing. The pattern's source is unclear.</p></div>
+    <div class="prio-item"><span class="rank">2 · Neck · every Disc list</span><h3>Animated Chain Necklace</h3><p>Ramstein the Gorger, Stratholme (about 13–15%). 33 healing.</p></div>
+    <div class="prio-item"><span class="rank">3 · Legs · most lists</span><h3>Padre's Trousers</h3><p>Illyanna Ravenoak, Dire Maul. 37 healing, 20 Intellect, 7 mp5. Its drop rate is listed as 15% or 25%.</p></div>
+    <div class="prio-item"><span class="rank">4 · Trinket · biggest upgrade</span><h3>Serenity Field</h3><p>Pix Xizzix vendor, 125 Tarnished Undermine Real. ConquestCapped calls it the hardest piece to replace.</p></div>
+    <div class="prio-item"><span class="rank">5 · Trinket · quest</span><h3>Royal Seal of Eldre'Thalas</h3><p>Quest "Holy Bologna: What the Light Won't Tell You", Dire Maul. 22 healing, 16 Spirit.</p></div>
+    <div class="prio-item"><span class="rank">6 · Ring · quest</span><h3>Fordring's Seal</h3><p>Quest "In Dreams", Western Plaguelands. 37 healing, more than Band of Mending.</p></div>
+    <div class="prio-item"><span class="rank">7 · Head · most lists</span><h3>Mooncloth Circlet</h3><p>Tailoring, Bind on Equip. 51 healing. Virtuous Crown is the quest alternative.</p></div>
+    <div class="prio-item"><span class="rank">8 · Back · most lists</span><h3>Hide of the Wild</h3><p>Leatherworking, Bind on Equip. 42 healing. Cloak of the Cosmos (Immol'thar, Dire Maul) if you can't buy one.</p></div>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th>Slot</th><th>Top pick</th><th>Where</th><th>Easier alternative</th><th>Lists agree?</th></tr></thead>
+    <tbody>
+      <tr><td class="slot">Head</td><td>Mooncloth Circlet</td><td class="src">Tailoring, BoE</td><td class="src">Virtuous Crown (Tier 0.5 quest) · Devout Crown (Gandling, Scholomance)</td><td><span class="agree most">Mostly</span></td></tr>
+      <tr><td class="slot">Neck</td><td>Animated Chain Necklace</td><td class="src">Ramstein, Stratholme</td><td class="src">Heart of the Fiend (Kirtonos, Scholomance)</td><td><span class="agree all">Yes</span></td></tr>
+      <tr><td class="slot">Shoulders</td><td>Mooncloth Shoulders</td><td class="src">Tailoring, BoE</td><td class="src">Mantle of the Scarlet Crusade (Cannon Master Willey, Stratholme)</td><td><span class="agree all">Yes</span></td></tr>
+      <tr><td class="slot">Back</td><td>Hide of the Wild</td><td class="src">Leatherworking, BoE</td><td class="src">Cloak of the Cosmos (Immol'thar, Dire Maul)</td><td><span class="agree most">Mostly</span></td></tr>
+      <tr><td class="slot">Chest</td><td>Robes of the Exalted</td><td class="src">Baron Rivendare, Stratholme</td><td class="src">Virtuous Robe (Tier 0.5) · Truefaith Vestments (Tailoring, BoP)</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Wrists</td><td>Virtuous Bracers</td><td class="src">Tier 0.5 quest (Alliance)</td><td class="src">Wyrmthalak's Shackles (Horde quest) · Verek's Loyal Wraps (BRD)</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Hands</td><td>Mooncloth Gloves</td><td class="src">Tailoring, BoE</td><td class="src">Hands of the Exalted Herald (Princess Moira, BRD)</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Waist</td><td>Wisdom of the Timbermaw</td><td class="src">Tailoring, BoE (Timbermaw pattern)</td><td class="src">Whipvine Cord (Alzzin, Dire Maul) · Penitent's Cinch (Pix Xizzix)</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Legs</td><td>Padre's Trousers</td><td class="src">Illyanna Ravenoak, Dire Maul</td><td class="src">Senior Designer's Pantaloons (Fineous Darkvire, BRD)</td><td><span class="agree most">Mostly</span></td></tr>
+      <tr><td class="slot">Feet</td><td>Swarmtender's Footpads</td><td class="src">Tailoring, BoE (new in Forever)</td><td class="src">Boots of the Full Moon (Kromcrush, Dire Maul) · Ogreseer Tower Boots (LBRS)</td><td><span class="agree most">Mostly</span></td></tr>
+      <tr><td class="slot">Ring</td><td>Fordring's Seal</td><td class="src">Quest "In Dreams"</td><td class="src">Rosewine Circle (Urok Doomhowl, BRS)</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Ring</td><td>Band of Mending</td><td class="src">Stratholme</td><td class="src">Blessed Band of Light (Pix Xizzix) · Rosewine Circle</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Trinket</td><td>Serenity Field</td><td class="src">Pix Xizzix vendor</td><td class="src">Burst of Knowledge (Flamelash, BRD)</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Trinket</td><td>Royal Seal of Eldre'Thalas</td><td class="src">Quest, Dire Maul</td><td class="src">Briarwood Reed (BRS) · Second Wind (BRD)</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Main hand</td><td>Gift of the Elven Magi</td><td class="src">Grand Crusader Dathrohan, Stratholme</td><td class="src">Hammer of Revitalization (Isalien, DM) · Lorespinner (DM quest)</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Two-hand</td><td>Staff of Metanoia</td><td class="src">Jandice Barov, Scholomance</td><td class="src">Glowing Brightwood Staff (BoE, Auction House)</td><td><span class="agree split">Split</span></td></tr>
+      <tr><td class="slot">Off hand</td><td>Penelope's Rose</td><td class="src">Quest "Kirtonos the Herald"</td><td class="src">Tome of Divine Right (Mor Grayhoof, UBRS) · Brightly Glowing Stone (DM)</td><td><span class="agree most">Mostly</span></td></tr>
+      <tr><td class="slot">Wand</td><td>Ritssyn's Wand of Bad Mojo</td><td class="src">Baron Rivendare, Stratholme</td><td class="src">Bonecreeper Stylus (Gandling, Scholomance)</td><td><span class="agree split">Split</span></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="plain">
+    <li><b>Tier 0.5 "Vestments of the Virtuous":</b> 3 pieces give 8 mp5, 4 pieces give a 5% chance on cast to restore 200 mana, 6 pieces give 23 healing. ConquestCapped builds its list around this set. The Forever Era lists its quests from Ironforge.</li>
+    <li><b>Buy before you farm:</b> the Bind on Equip Mooncloth pieces, Hide of the Wild, Swarmtender's Footpads and Glowing Brightwood Staff skip dungeon luck entirely.</li>
+    <li><b>Consumables (BrokenMeta):</b> Flask of Unyielding Sorrow, Mageblood Potion, Spirit of Zanza, Juju Guile, healing food, Nightfin Soup. DoubleZug's sheet also rates Brilliant Mana Oil highly.</li>
+  </ul>
+</section>
+
+<section id="farm">
+  <h2>Farm by dungeon</h2>
+  <p class="lede">The top picks and alternatives above, grouped by where they drop.</p>
+  <div class="farm">
+    <div><h3>Stratholme</h3><ul><li>Animated Chain Necklace (Ramstein)</li><li>Robes of the Exalted (Rivendare)</li><li>Ritssyn's Wand of Bad Mojo (Rivendare)</li><li>Gift of the Elven Magi (Dathrohan)</li><li>Band of Mending</li><li>Mantle of the Scarlet Crusade (Willey)</li></ul></div>
+    <div><h3>Dire Maul</h3><ul><li>Padre's Trousers (Illyanna Ravenoak)</li><li>Cloak of the Cosmos (Immol'thar)</li><li>Whipvine Cord (Alzzin)</li><li>Hammer of Revitalization (Isalien)</li><li>Boots of the Full Moon (Kromcrush)</li><li>Royal Seal of Eldre'Thalas (quest)</li></ul></div>
+    <div><h3>Scholomance</h3><ul><li>Staff of Metanoia (Jandice Barov)</li><li>Heart of the Fiend (Kirtonos)</li><li>Penelope's Rose (Kirtonos quest)</li><li>Bonecreeper Stylus (Gandling)</li><li>Devout Crown (Gandling)</li></ul></div>
+    <div><h3>Blackrock Spire</h3><ul><li>Tome of Divine Right (Mor Grayhoof, UBRS)</li><li>Briarwood Reed (Jed Runewatcher)</li><li>Rosewine Circle (Urok Doomhowl)</li><li>Ogreseer Tower Boots (Spirestone Lord Magus)</li><li>Tooth of Gnarr (Drakkisath)</li></ul></div>
+    <div><h3>Blackrock Depths</h3><ul><li>Hands of the Exalted Herald (Princess Moira)</li><li>Burst of Knowledge (Flamelash)</li><li>Second Wind (Argelmach)</li><li>Senior Designer's Pantaloons (Fineous)</li><li>Verek's Loyal Wraps (Verek)</li></ul></div>
+  </div>
+</section>
+
+<section id="checklist">
+  <h2>Quest checklist</h2>
+  <p class="lede">Three raids open Wednesday, December 9: Barrow Deeps (10 players), Hyjal Summit (20) and Onyxia's Lair (40). Only Onyxia needs an attunement. The other two just need level 60. Molten Core is not in the December lineup.</p>
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="Faction">
+      <button type="button" id="f-all" data-f="all" aria-pressed="true">Both</button>
+      <button type="button" id="f-alliance" data-f="alliance" aria-pressed="false">Alliance</button>
+      <button type="button" id="f-horde" data-f="horde" aria-pressed="false">Horde</button>
+    </div>
+    <span class="progress" id="progress">0 of 0 done</span>
+    <button type="button" class="reset" id="reset">Clear checks</button>
+  </div>
+  <p class="small">Checks are saved in this browser only.</p>
+
+  <div class="group">
+    <h3>Keys first <span class="small">Needed for the dungeons you'll farm</span></h3>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="k-seal"><span><span class="t">Seal of Ascension (UBRS key)</span><span class="d">Vaelan in Lower Blackrock Spire. Get gemstones from Highlord Omokk, War Master Voone and Overlord Wyrmthalak, then forge it at Emberstrife in the Wyrmbog, Dustwallow Marsh. One holder per group. Also needed for both Onyxia chains.</span></span></label></li>
+      <li><label><input type="checkbox" id="k-scholo"><span><span class="t">Scholomance Skeleton Key</span><span class="d">Level 55 chain from Chillwind Camp (Alliance, Commander Ashlam Valorfist) or the Bulwark (Horde, High Executor Derrington). Andorhal towers, 15 skeletal fragments, the key mold from Krinkle Goodsteel in Gadgetzan, 2 Thorium Bars at Fire Plume Ridge, then kill Araj the Summoner.</span></span></label></li>
+      <li><label><input type="checkbox" id="k-strat"><span><span class="t">Key to the City (Stratholme)</span><span class="d">Drops from Magistrate Barthilas. Opens the gate to the Undead side.</span></span></label></li>
+      <li><label><input type="checkbox" id="k-dm"><span><span class="t">Crescent Key (Dire Maul)</span><span class="d">Drops from Pusillin in East. Opens West and North, so run East first.</span></span></label></li>
+      <li><label><input type="checkbox" id="k-brd"><span><span class="t">Shadowforge Key (optional)</span><span class="d">Quest "Dark Iron Legacy". Skips the lower part of Blackrock Depths.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="group" data-faction="alliance">
+    <h3>Onyxia attunement <span class="tag raid">Alliance</span></h3>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="oa-1"><span><span class="t">Dragonkin Menace</span><span class="d">Helendis Riverhorn, Morgan's Vigil, Burning Steppes. Kill black dragonkin.</span></span></label></li>
+      <li><label><input type="checkbox" id="oa-2"><span><span class="t">The True Masters (all parts)</span><span class="d">Lakeshire, Stormwind Keep (Bolvar, Lady Prestor), then Marshal Maxwell in the Burning Steppes and Ragged John.</span></span></label></li>
+      <li><label><input type="checkbox" id="oa-3"><span><span class="t">Marshal Windsor and Abandoned Hope</span><span class="d">Find Windsor in Blackrock Depths, then report to Marshal Maxwell.</span></span></label></li>
+      <li><label><input type="checkbox" id="oa-4"><span><span class="t">A Crumpled Up Note and A Shred of Hope</span><span class="d">Note drops in BRD. Windsor's info comes from Golem Lord Argelmach and General Angerforge. You need the Prison Cell Key from High Interrogator Gerstahn, or a rogue.</span></span></label></li>
+      <li><label><input type="checkbox" id="oa-5"><span><span class="t">Jail Break!</span><span class="d">Escort Windsor out of BRD.</span></span></label></li>
+      <li><label><input type="checkbox" id="oa-6"><span><span class="t">Stormwind Rendezvous and The Great Masquerade</span><span class="d">Squire Rowe at the Stormwind gates, then escort Windsor through the city.</span></span></label></li>
+      <li><label><input type="checkbox" id="oa-7"><span><span class="t">The Dragon's Eye</span><span class="d">From Bolvar. Restore the fragment with Haleh in Winterspring.</span></span></label></li>
+      <li><label><input type="checkbox" id="oa-8"><span><span class="t">Drakefire Amulet</span><span class="d">Kill General Drakkisath in UBRS and bring the blood to Haleh. Keep the amulet in your bags.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="group" data-faction="horde">
+    <h3>Onyxia attunement <span class="tag raid">Horde</span></h3>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="oh-1"><span><span class="t">Warlord's Command</span><span class="d">Warlord Goretooth, Kargath. Kill Omokk, Voone and Wyrmthalak in LBRS for the Important Blackrock Documents. RaidDex lists "Blood and Thunder" before it. This quest also rewards Wyrmthalak's Shackles.</span></span></label></li>
+      <li><label><input type="checkbox" id="oh-2"><span><span class="t">Eitrigg's Wisdom and For The Horde!</span><span class="d">Eitrigg and Thrall in Orgrimmar, then kill Warchief Rend Blackhand and bring back his head.</span></span></label></li>
+      <li><label><input type="checkbox" id="oh-3"><span><span class="t">What the Wind Carries, The Champion of the Horde</span><span class="d">Listen to Thrall, then find Rexxar on the roads of Desolace.</span></span></label></li>
+      <li><label><input type="checkbox" id="oh-4"><span><span class="t">The Testament of Rexxar and Oculus Illusions</span><span class="d">Myranda the Hag, Western Plaguelands. Collect 20 Black Dragonspawn Eyes in Blackrock Spire.</span></span></label></li>
+      <li><label><input type="checkbox" id="oh-5"><span><span class="t">Emberstrife</span><span class="d">Wear the Amulet of Draconic Subversion and speak to Emberstrife in the Wyrmbog. Keep the amulet on during his quests.</span></span></label></li>
+      <li><label><input type="checkbox" id="oh-6"><span><span class="t">The Test of Skulls (four quests)</span><span class="d">Elite dragons Scryer, Somnus, Chronalis and Axtroz (Grim Batol). Bring a group.</span></span></label></li>
+      <li><label><input type="checkbox" id="oh-7"><span><span class="t">Ascension</span><span class="d">Back to Rexxar with the Dull Drakefire Amulet.</span></span></label></li>
+      <li><label><input type="checkbox" id="oh-8"><span><span class="t">Blood of the Black Dragon Champion</span><span class="d">Kill General Drakkisath in UBRS and bring the blood to Rexxar.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="group">
+    <h3>Gear quests <span class="small">Pre-BiS pieces from quests</span></h3>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="g-bologna"><span><span class="t">Holy Bologna: What the Light Won't Tell You</span><span class="d">Dire Maul. Rewards Royal Seal of Eldre'Thalas.</span></span></label></li>
+      <li><label><input type="checkbox" id="g-dreams"><span><span class="t">In Dreams</span><span class="d">End of the Western Plaguelands chain. Rewards Fordring's Seal.</span></span></label></li>
+      <li><label><input type="checkbox" id="g-kirtonos"><span><span class="t">Kirtonos the Herald</span><span class="d">Scholomance. Rewards Penelope's Rose.</span></span></label></li>
+      <li><label><input type="checkbox" id="g-pix"><span><span class="t">Save Tarnished Undermine Real for Pix Xizzix</span><span class="d">125 for Serenity Field. Also sells Penitent's Cinch (100) and Blessed Band of Light (75).</span></span></label></li>
+      <li data-faction="alliance"><label><input type="checkbox" id="g-lore"><span><span class="t">Lethtendris's Web</span><span class="d">Dire Maul, Alliance. Rewards Lorespinner.</span></span></label></li>
+      <li data-faction="alliance"><label><input type="checkbox" id="g-virtuous"><span><span class="t">Tier 0.5 Virtuous questline</span><span class="d">Ironforge quests such as "Saving the Best for Last", "An Earnest Proposition" and "Just Compensation".</span></span></label></li>
+      <li><label><input type="checkbox" id="g-piety"><span><span class="t">Superior Armaments of Battle: Friend of the Dawn</span><span class="d">Eastern Plaguelands. Rewards Band of Piety.</span></span></label></li>
+      <li><label><input type="checkbox" id="g-badhat"><span><span class="t">Deadliest Catch</span><span class="d">Azshara. Rewards Bad Hat, a head alternative on one list.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="group">
+    <h3>Before December 9</h3>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="p-fire"><span><span class="t">Fire resistance set for Onyxia</span><span class="d">RaidDex says Onyxia needs a lot of it.</span></span></label></li>
+      <li><label><input type="checkbox" id="p-pots"><span><span class="t">Stock mana consumables</span><span class="d">Major Mana Potions, Demonic or Dark Runes, Mageblood, Brilliant Mana Oil.</span></span></label></li>
+      <li><label><input type="checkbox" id="p-macros"><span><span class="t">Mouseover macros</span><span class="d">Shield, Penance, Greater Heal, Renew and Flash Heal on mouseover. A focus macro for Power Infusion on your caster.</span></span></label></li>
+      <li><label><input type="checkbox" id="p-ranks"><span><span class="t">Test spell ranks</span><span class="d">Check whether low ranks really lose healing at 60 before building bars around them.</span></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<footer id="sources">
+  <p><strong>Sources</strong>, read 2026-11-23. Wowhead's Disc guide and Icy Veins couldn't be read. Some ConquestCapped details came from a summary of the page rather than its full text.</p>
+  <ul>
+    <li><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-discipline-priest-rotation/" target="_blank" rel="noopener">ConquestCapped: Disc rotation</a> and <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-discipline-priest-guide/" target="_blank" rel="noopener">Disc guide</a> (Nov 17)</li>
+    <li><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-discipline-priest-bis/" target="_blank" rel="noopener">ConquestCapped: Disc pre-raid BiS</a> (Nov 22)</li>
+    <li><a href="https://brokenmeta.gg/en/wow-forever/guides/priest/discipline/" target="_blank" rel="noopener">BrokenMeta: Disc guide</a> (Nov 9)</li>
+    <li><a href="https://www.neverff.com/wow-forever/specs/priest/discipline" target="_blank" rel="noopener">NeverFF: Disc launch guide</a></li>
+    <li><a href="https://theforeverera.com/en/bis/priest/discipline/pre-raid/" target="_blank" rel="noopener">The Forever Era: Disc pre-raid BiS</a> (Nov 22)</li>
+    <li><a href="https://classicwowforever.com/bis-list/discipline-priest/" target="_blank" rel="noopener">Classic WoW Forever: Disc pre-BiS list</a> (Nov 8, CC BY 4.0)</li>
+    <li><a href="https://mmonerds.com/guides/wow-forever/wow-forever-onyxia-attunement-guide/" target="_blank" rel="noopener">MMONerds: Onyxia attunement</a> (Nov 18)</li>
+    <li><a href="https://bald.gg/wow-forever/blog/wow-forever-attunements" target="_blank" rel="noopener">Bald.gg: attunements and keys</a> (Nov 23)</li>
+    <li><a href="https://raiddex.com/en/wow-forever/guides/raid-guide" target="_blank" rel="noopener">RaidDex: raid guide</a> (Nov 17)</li>
+    <li><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-attunements/" target="_blank" rel="noopener">ConquestCapped: attunements and keys</a> (Nov 16)</li>
+    <li><a href="https://zakpruitt.github.io/data-pages/doublezug-forever-priest/">DoubleZug Forever Priest</a> (shield ranks, stat weights, Power Infusion math)</li>
+  </ul>
+</footer>
+</main>
+
+<script>
+(function () {
+  var KEY = "forever-disc-prep";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".checks input[type=checkbox]"));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function visible(el) { return !el.closest("[hidden]"); }
+  function progress() {
+    var shown = boxes.filter(visible);
+    var done = shown.filter(function (b) { return b.checked; }).length;
+    document.getElementById("progress").textContent = done + " of " + shown.length + " done";
+  }
+  function setFaction(f) {
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === f)); });
+    document.querySelectorAll("[data-faction]").forEach(function (el) {
+      el.hidden = f !== "all" && el.dataset.faction !== f;
+    });
+    state._faction = f; save(); progress();
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.id];
+    b.addEventListener("change", function () { state[b.id] = b.checked; save(); progress(); });
+  });
+  buttons.forEach(function (b) { b.addEventListener("click", function () { setFaction(b.dataset.f); }); });
+  document.getElementById("reset").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; state[b.id] = false; });
+    save(); progress();
+  });
+  setFaction(state._faction || "all");
+})();
+</script>
+</body>
+</html>
