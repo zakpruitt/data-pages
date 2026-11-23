@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="WoW Forever level 60 priest healing spreadsheet, readable: Holy PoM vs Holy Penance vs Disc PI vs Nova hybrid, sims, talents, stats and gear.">
+<meta name="created" content="2026-11-23">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Forever Priest Healing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 960px reference column. Build cards up top, then numbers sections; wide tables scroll in their own box. Holy = gold, Disc = indigo. */
+:root {
+  --bg: #f3f4f7;
+  --surface: #fdfdfe;
+  --ink: #1a1b22;
+  --ink-2: #464857;
+  --muted: #676a79;
+  --line: #e0e2ea;
+  --holy: #9a6a00;
+  --holy-soft: #fbf1d8;
+  --disc: #4636a8;
+  --disc-soft: #ecebfb;
+  --other: #2f6f6a;
+  --other-soft: #e2f1ef;
+  --bar: #c9ccd8;
+  --warn: #9c3a1a;
+  --font-display: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121319; --surface: #1a1c24; --ink: #e8e9ef; --ink-2: #c0c2cf; --muted: #9496a6; --line: #2c2f3a;
+    --holy: #e3b552; --holy-soft: #2e2714; --disc: #a99cff; --disc-soft: #24203f; --other: #7cc9c1; --other-soft: #16302e;
+    --bar: #3a3e4c; --warn: #f08a65; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121319; --surface: #1a1c24; --ink: #e8e9ef; --ink-2: #c0c2cf; --muted: #9496a6; --line: #2c2f3a;
+  --holy: #e3b552; --holy-soft: #2e2714; --disc: #a99cff; --disc-soft: #24203f; --other: #7cc9c1; --other-soft: #16302e;
+  --bar: #3a3e4c; --warn: #f08a65; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 960px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+h2 { font-size: 26px; }
+h3 { font-size: 20px; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--disc); }
+a:focus-visible { outline: 2px solid var(--disc); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 14px; }
+.lede { color: var(--ink-2); font-size: 16px; }
+header { display: grid; gap: 12px; }
+.verdict { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; }
+.verdict p { max-width: none; }
+
+/* spec tags */
+.tag { display: inline-block; font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+.tag.holy { color: var(--holy); background: var(--holy-soft); }
+.tag.disc { color: var(--disc); background: var(--disc-soft); }
+.tag.other { color: var(--other); background: var(--other-soft); }
+
+/* build cards */
+.builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.build { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.build.holy { --c: var(--holy); } .build.disc { --c: var(--disc); } .build.other { --c: var(--other); }
+.build h3 { color: var(--ink); }
+.build .role { font-size: 13px; color: var(--muted); }
+.build dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+.build dt { color: var(--muted); }
+.build dd { margin: 0; font-variant-numeric: tabular-nums; }
+.build ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
+.build .links { font-size: 13px; }
+
+/* tables */
+.tw { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+td.note { color: var(--ink-2); font-size: 13px; min-width: 220px; }
+tr.hl td { background: var(--disc-soft); }
+tr.hlh td { background: var(--holy-soft); }
+
+/* bars */
+.bars { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.brow { display: grid; grid-template-columns: minmax(120px, 210px) 1fr; gap: 12px; align-items: center; }
+.brow .lab { font-size: 14px; min-width: 0; }
+.track { position: relative; height: 26px; }
+.track .raw, .track .eff { position: absolute; left: 0; height: 100%; border-radius: 3px; }
+.track .raw { background: var(--bar); }
+.track .eff { background: var(--c, var(--muted)); height: 60%; top: 20%; }
+.track .val { position: absolute; top: 50%; transform: translateY(-50%); font: 12px var(--font-mono); color: var(--ink-2); white-space: nowrap; padding-left: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -2px; background: var(--sw); }
+
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.roles > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; }
+.roles ol { margin: 0; padding-left: 20px; font-size: 14px; }
+.roles b { font-weight: 600; color: var(--disc); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.two > * { min-width: 0; }
+.callout { border-left: 3px solid var(--c, var(--disc)); padding: 4px 0 4px 14px; display: grid; gap: 6px; }
+.callout p { color: var(--ink-2); }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 75ch; }
+.warn { color: var(--warn); }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 520px) { .brow { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">WoW Forever · Level 60 · Priest healing</div>
+  <h1>Forever Priest Healing</h1>
+  <p class="lede">A readable version of a community priest healing spreadsheet: the builds it models, how they compare, and what each one presses. Every number below comes from the sheet. Throughput is for a 3 to 5 minute raid fight with full raid buffs.</p>
+  <div class="verdict">
+    <p><span class="tag holy">Holy</span> is the throughput spec. A 5-bounce Prayer of Mending Holy priest is the second highest healer in the sheet, close behind Druid.</p>
+    <p><span class="tag disc">Disc</span> with Power Infusion gives up about <strong>24% of its healing</strong> compared with Penance Holy. It is the second best focused tank healer, behind Shaman, and the weakest priest option for raid and spot healing.</p>
+  </div>
+</header>
+
+<section>
+  <h2>The builds</h2>
+  <p class="lede">The sheet keeps six talent templates. Holy PoM is the build every sim and stat weight on this page is calculated with.</p>
+  <div class="builds">
+    <article class="build holy">
+      <span class="tag holy">Holy · default</span>
+      <h3>Holy Prayer of Mending</h3>
+      <div class="role">Raid healing and passive tank healing</div>
+      <dl>
+        <dt>Raw HPS</dt><dd>1179</dd>
+        <dt>Effective HPS</dt><dd>930</dd>
+      </dl>
+      <ul>
+        <li>Built around Prayer of Mending bouncing 5 times, by far the most efficient spell a priest has.</li>
+        <li>The sheet's stat weights, gear sets and sims all run on this build.</li>
+        <li>Fill with Renew. Weave Greater or Binding Heal about twice a minute.</li>
+      </ul>
+      <div class="links"><a href="https://www.wowhead.com/forever/talent-calc/priest/v200500503123-03505003030121531_t0/0CFM1CBEHnKPqRSt0jHkk" target="_blank" rel="noopener">Talents on Wowhead</a></div>
+    </article>
+
+    <article class="build holy">
+      <span class="tag holy">Holy</span>
+      <h3>Holy Penance</h3>
+      <div class="role">Throughput with more tank healing</div>
+      <dl>
+        <dt>vs Disc PI</dt><dd>about 24% more healing</dd>
+      </dl>
+      <ul>
+        <li>Holy build with Penance. Penance crits keep Inspiration on the tank more often.</li>
+        <li>The sheet uses it as the baseline when it prices out Disc.</li>
+        <li>No separate HPS line in the sheet.</li>
+      </ul>
+    </article>
+
+    <article class="build disc">
+      <span class="tag disc">Disc</span>
+      <h3>Full Disc with Power Infusion</h3>
+      <div class="role">Focused tank healing, raid utility</div>
+      <dl>
+        <dt>Raw HPS</dt><dd>729</dd>
+        <dt>Effective HPS</dt><dd>561</dd>
+      </dl>
+      <ul>
+        <li>The reason to play it is Power Infusion on a DPS. On yourself it adds under 1% healing.</li>
+        <li>Penance plus Inspiration gives the tank about 6% average damage reduction.</li>
+        <li>Keep Weakened Soul up with rank 1 Power Word: Shield, not max rank.</li>
+      </ul>
+      <div class="links"><a href="https://www.wowhead.com/forever/talent-calc/priest/v2005005031330011531--5050200125_t0/2CEAhJkkkk0CFM2k0HjKrqSTv" target="_blank" rel="noopener">Disc with PI and Divine Aegis on Wowhead</a></div>
+    </article>
+
+    <article class="build disc">
+      <span class="tag disc">Disc</span>
+      <h3>Disc Divine Aegis, no PI</h3>
+      <div class="role">Disc tank healer that spends PI's points on healing</div>
+      <dl>
+        <dt>Divine Aegis</dt><dd>3% of healing</dd>
+      </dl>
+      <ul>
+        <li>Drops Power Infusion and puts the points into Holy healing talents instead.</li>
+        <li>Divine Aegis is closer to 2.5% without Renewed Hope.</li>
+      </ul>
+      <div class="links"><a href="https://www.wowhead.com/forever/talent-calc/priest/v2005005031330011-035-50502001251_t0/2CEAhJkkkk0CFM2k1BC0HjKrq2m" target="_blank" rel="noopener">Disc without PI on Wowhead</a></div>
+    </article>
+
+    <article class="build other">
+      <span class="tag other">Hybrid</span>
+      <h3>Nova 5-man Hybrid</h3>
+      <div class="role">Dungeons, group healing with damage</div>
+      <dl>
+        <dt>R1 Holy Fire</dt><dd>31.5 healing per mana</dd>
+        <dt>R8 Holy Fire</dt><dd>10.5 healing per mana</dd>
+      </dl>
+      <ul>
+        <li>Holy Fire procs a free Holy Nova through Searing Light (the sheet uses 0.75 procs per cast and 2433 healing per proc).</li>
+        <li>Rank 1 Holy Fire costs 77 mana instead of 232 for the same proc, so it is three times as mana efficient.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Healer comparison</h2>
+  <p class="lede">3 minute fight, raid fully buffed, no consumables, max rank spells only.</p>
+  <div class="bars" role="img" aria-label="Raw and effective HPS by healer">
+    <div class="legend"><span style="--sw: var(--bar)">Raw HPS</span><span style="--sw: var(--muted)">Effective HPS</span></div>
+    <div class="brow"><div class="lab">Druid (Regrowth filler)</div><div class="track" style="--c: var(--muted)"><div class="raw" style="width:85%"></div><div class="eff" style="width:60.6%"></div><div class="val" style="left:85%">1328 / 945</div></div></div>
+    <div class="brow"><div class="lab"><span class="tag holy">Holy</span> 5-bounce PoM</div><div class="track" style="--c: var(--holy)"><div class="raw" style="width:75.5%"></div><div class="eff" style="width:59.5%"></div><div class="val" style="left:75.5%">1179 / 930</div></div></div>
+    <div class="brow"><div class="lab">Shaman</div><div class="track" style="--c: var(--muted)"><div class="raw" style="width:66.5%"></div><div class="eff" style="width:49.8%"></div><div class="val" style="left:66.5%">1039 / 778</div></div></div>
+    <div class="brow"><div class="lab"><span class="tag disc">Disc</span> PI tank heal</div><div class="track" style="--c: var(--disc)"><div class="raw" style="width:46.7%"></div><div class="eff" style="width:35.9%"></div><div class="val" style="left:46.7%">729 / 561</div></div></div>
+    <div class="brow"><div class="lab">Paladin</div><div class="track" style="--c: var(--muted)"><div class="raw" style="width:37.7%"></div><div class="eff" style="width:30.4%"></div><div class="val" style="left:37.7%">589 / 475</div></div></div>
+  </div>
+  <div class="roles">
+    <div><div class="eyebrow">Raid healing</div><ol><li>Druid</li><li>Holy Priest</li><li><b>Disc</b> / Shaman</li><li>Paladin</li></ol></div>
+    <div><div class="eyebrow">Focused tank healing</div><ol><li>Shaman</li><li><b>Disc</b></li><li>Holy Priest</li><li>Druid</li><li>Paladin</li></ol></div>
+    <div><div class="eyebrow">Passive tank healing</div><ol><li>Druid</li><li>Holy Priest</li><li><b>Disc</b> / Shaman</li><li>Paladin</li></ol></div>
+    <div><div class="eyebrow">Spot healing</div><ol><li>Druid</li><li>Paladin / Holy / <b>Disc</b> / Shaman</li></ol></div>
+  </div>
+</section>
+
+<section>
+  <h2>Playstyles simmed</h2>
+  <p class="lede">All on the Holy PoM build. Priority for each: Prayer of Mending on cooldown, then Penance, then Holy Fire if weaving, then the line's own rule, with Binding Heal and Greater Heal about twice a minute.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Playstyle</th><th class="n">Eff. HPS</th><th class="n">Raw HPS</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr class="hlh"><td>Downranked Renew filler</td><td class="n">952</td><td class="n">1216</td><td class="note">Best line in the sheet. Rank choice comes from its rank finder.</td></tr>
+      <tr><td>PoM, rank 1 Lesser Heal filler</td><td class="n">944</td><td class="n">1193</td><td class="note">R1 Lesser Heal casts add extra PoM bounces.</td></tr>
+      <tr><td>Max rank Renew filler</td><td class="n">895</td><td class="n">1140</td><td class="note">The baseline.</td></tr>
+      <tr><td>PoM, rank 1 Smite spam</td><td class="n">882</td><td class="n">1122</td><td class="note">Smite for Judgement of Wisdom procs. Loses 13 effective HPS, adds 62 DPS.</td></tr>
+      <tr class="hl"><td><span class="tag disc">Disc</span> Rank 1 shield on tank, Renew filler</td><td class="n">873</td><td class="n">1107</td><td class="note">Weakened Soul for Renewed Hope at 31 mana a shield.</td></tr>
+      <tr class="hl"><td><span class="tag disc">Disc</span> Rank 1 shield on tank, Greater Heal spam</td><td class="n">861</td><td class="n">1089</td><td class="note">Greater Heal as filler instead of Renew.</td></tr>
+      <tr class="hl"><td><span class="tag disc">Disc</span> Max rank shield on tank, Renew filler</td><td class="n">788</td><td class="n">969</td><td class="note">About 12% below baseline. Max rank shield is the most expensive way to keep Weakened Soul up.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lede">The sheet's Datamined Changes tab reruns four of these with updated data: Renew filler 948, downranked Renew 951, max rank shield 857, rank 1 shield 920 effective HPS. The order stays the same and the shield penalty shrinks.</p>
+</section>
+
+<section>
+  <h2>Spell efficiency</h2>
+  <p class="lede">Effective healing (after the sheet's overhealing estimates) per point of mana and per second of cast time. Max rank, full talents.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Spell</th><th class="n">Eff. heal / mana</th><th class="n">Eff. heal / cast sec</th><th>Overheal assumed</th></tr></thead>
+    <tbody>
+      <tr><td>Prayer of Mending (5 bounces)</td><td class="n">13.38</td><td class="n">2207</td><td class="n">15%</td></tr>
+      <tr><td>Penance</td><td class="n">5.93</td><td class="n">827</td><td class="n">25%</td></tr>
+      <tr><td>Holy Fire R8 (all talents)</td><td class="n">5.77</td><td class="n">324</td><td class="n">n/a</td></tr>
+      <tr><td>Renew</td><td class="n">5.75</td><td class="n">1095</td><td class="n">25%</td></tr>
+      <tr><td>Binding Heal</td><td class="n">4.89</td><td class="n">1083</td><td class="n">25%</td></tr>
+      <tr><td>Greater Heal</td><td class="n">4.67</td><td class="n">898</td><td class="n">25%</td></tr>
+      <tr><td>Prayer of Healing (5 hits)</td><td class="n">3.56</td><td class="n">1087</td><td class="n">35%</td></tr>
+      <tr><td>Flash Heal</td><td class="n">3.26</td><td class="n">722</td><td class="n">25%</td></tr>
+      <tr><td>Holy Nova (5 hits)</td><td class="n">2.99</td><td class="n">1189</td><td class="n">45%</td></tr>
+      <tr class="hl"><td>Power Word: Shield (max rank)</td><td class="n">2.52</td><td class="n">746</td><td class="n">5%</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Talent values</h2>
+  <p class="lede">The author's loose estimate of how much of your total healing each talent is worth. Sorted by value per point.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Talent</th><th>Tree</th><th class="n">Total</th><th class="n">Per point</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Prayer of Mending</td><td><span class="tag holy">Holy</span></td><td class="n">25.0%</td><td class="n">25.0%</td><td class="note">With 5 bounces.</td></tr>
+      <tr><td>Penance</td><td><span class="tag disc">Disc</span></td><td class="n">8.2%</td><td class="n">8.2%</td><td class="note"></td></tr>
+      <tr><td>Meditation</td><td><span class="tag disc">Disc</span></td><td class="n">16.4%</td><td class="n">5.47%</td><td class="note"></td></tr>
+      <tr><td>Soul Warding</td><td><span class="tag disc">Disc</span></td><td class="n">4.1%</td><td class="n">4.1%</td><td class="note">Best case, spamming max rank shield on the tank. Otherwise low impact.</td></tr>
+      <tr><td>Spiritual Healing</td><td><span class="tag holy">Holy</span></td><td class="n">9.0%</td><td class="n">3.0%</td><td class="note"></td></tr>
+      <tr><td>Litany of Light</td><td><span class="tag holy">Holy</span></td><td class="n">8.5%</td><td class="n">2.83%</td><td class="note">Assumes high value.</td></tr>
+      <tr><td>Inner Focus</td><td><span class="tag disc">Disc</span></td><td class="n">2.8%</td><td class="n">2.8%</td><td class="note">Use on Prayer of Healing. The free cast keeps the 5-second rule regen going.</td></tr>
+      <tr><td>Improved Renew</td><td><span class="tag holy">Holy</span></td><td class="n">6.0%</td><td class="n">2.0%</td><td class="note">Assumes a Renew filler.</td></tr>
+      <tr><td>Improved Healing</td><td><span class="tag holy">Holy</span></td><td class="n">5.2%</td><td class="n">1.73%</td><td class="note">With Penance.</td></tr>
+      <tr><td>Mental Agility</td><td><span class="tag disc">Disc</span></td><td class="n">4.0%</td><td class="n">1.33%</td><td class="note">Drops if you skip Improved Renew for Greater Heal or PoH filler.</td></tr>
+      <tr><td>Inspiration</td><td><span class="tag holy">Holy</span></td><td class="n">3–5%</td><td class="n">1.33%</td><td class="note">Worth more in a tank heal, Penance or Renewed Hope style.</td></tr>
+      <tr><td>Binding Heal</td><td><span class="tag holy">Holy</span></td><td class="n">1.3%</td><td class="n">1.3%</td><td class="note">At 2 casts a minute with low overhealing.</td></tr>
+      <tr><td>Divine Aegis</td><td><span class="tag disc">Disc</span></td><td class="n">3.0%</td><td class="n">1.0%</td><td class="note">About 2.5% without Renewed Hope.</td></tr>
+      <tr><td>Spiritual Guidance</td><td><span class="tag holy">Holy</span></td><td class="n">4.44%</td><td class="n">0.89%</td><td class="note"></td></tr>
+      <tr><td>Mental Strength</td><td><span class="tag disc">Disc</span></td><td class="n">3.7%</td><td class="n">0.74%</td><td class="note"></td></tr>
+      <tr><td>Improved Power Word: Shield</td><td><span class="tag disc">Disc</span></td><td class="n">1.78%</td><td class="n">0.59%</td><td class="note">Best case, spamming max rank shield on the tank.</td></tr>
+      <tr><td>Holy Specialization</td><td><span class="tag holy">Holy</span></td><td class="n">2.9%</td><td class="n">0.58%</td><td class="note">Worth a bit less when tank healing with Renewed Hope.</td></tr>
+      <tr><td>Renewed Hope</td><td><span class="tag holy">Holy</span></td><td class="n">2.4%</td><td class="n">0.48%</td><td class="note">Best case, with shield spam on the tank.</td></tr>
+      <tr><td>Twin Disciplines</td><td><span class="tag disc">Disc</span></td><td class="n">2.2%</td><td class="n">0.44%</td><td class="note">Drops if you skip Improved Renew.</td></tr>
+      <tr><td>Divine Fury</td><td><span class="tag holy">Holy</span></td><td class="n">0.3%</td><td class="n">0.06%</td><td class="note">More with heavier tank healing or Holy Fire weaving.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lede">Tree labels follow the sheet's grouping.</p>
+</section>
+
+<section>
+  <h2>Disc math</h2>
+  <div class="two">
+    <div class="callout" style="--c: var(--disc)">
+      <h3>Power Infusion on yourself</h3>
+      <p>20% more healing for 15 seconds every 3 minutes is 8.3% uptime, or 1.67% more healing on average. Its mana cost eats most of that, leaving about 8 HPS (0.87%). Give it to a caster.</p>
+    </div>
+    <div class="callout" style="--c: var(--disc)">
+      <h3>Penance and Inspiration</h3>
+      <p>Inspiration gives the tank 25% more armor for 15 seconds after a crit heal. With Penance, about 95 heals land on the tank per fight instead of 50, uptime rises from about 37% to 59%, and the tank takes about 6% less melee damage. That is worth about 39 HPS, against 25 without Penance.</p>
+    </div>
+    <div class="callout" style="--c: var(--disc)">
+      <h3>Which shield rank</h3>
+      <p>For Weakened Soul and Renewed Hope, rank 1 shield costs 31 mana and loses about 2.5% effective HPS. Max rank costs 445 mana and loses about 12%.</p>
+    </div>
+    <div class="callout" style="--c: var(--holy)">
+      <h3>Litany of Light on filler</h3>
+      <p>Renew plus Renew and Renew plus Greater Heal are within 0.1% healing per mana. Weaving Greater Heal is very slightly ahead, not enough to plan Litany around.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Stats and gear</h2>
+  <div class="two">
+    <div class="tw"><table>
+      <thead><tr><th>Stat</th><th class="n">Worth in healing power</th></tr></thead>
+      <tbody>
+        <tr><td>1% crit</td><td class="n">9.94</td></tr>
+        <tr><td>1 mp5</td><td class="n">2.09</td></tr>
+        <tr><td>1 spirit</td><td class="n">1.39</td></tr>
+        <tr><td>1% haste</td><td class="n">1.38</td></tr>
+        <tr><td>1 healing power</td><td class="n">1.00</td></tr>
+        <tr><td>1 intellect</td><td class="n">0.83</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tw"><table>
+      <thead><tr><th>Pre-raid set</th><th class="n">HPS</th><th class="n">Eff. HPS</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.wowsims.com/forever/priest/healer/#eJyrYOJicGIQYpDq5dnAzDSLmS0gJ7EytYiDRYBVqoyLhaP5LS8XM8dibi4Wjva3vFwsHOcmMHKxcZzKk3jMx8XO0fqWV6JNhIudo+0tr8ROES4Wjq4LAlzsHE1veSWecXOxc3S85ZVY6MLFwjH9ggAXM8euWi4WjqUTGLlYOLZfEOBi49iQITHDgYuNY2+1xFtrLhaOd2sZldgNviU9YGzJ1GpglWDi2sHEMArIAkIHRoOOQmC1lJWLgRAUGk2nFIHRdEoxcGLYxSwsJcjFxMEowaoIEWNx0GA9wcR9gYn5FhPDIyYmCcYXTCmNzBBJE4cuZmlOMDOoxEFw1kwQuGmvePYMCLA4KM1g9mCCyDekOQhCNIk4SEIUnrRXTAODa/ZG75kKVn1mrOIOSsxMUQhJLEpPLVGw1xqo3FDiQF3zvLGbp7YWRXzJWVNHatloCSaDljjMZIQIPLCHme2QwNjByOjBCQBsVV+i" target="_blank" rel="noopener">Full Oiler 0.5 BoE set</a></td><td class="n">1000</td><td class="n">788</td></tr>
+        <tr><td><a href="https://www.wowsims.com/forever/priest/healer/#eJyrYOJicGIQYpDq4dnAzDSLmS0gJ7EytYiDRYBVqpSLnePLB36JZ9xczByLQcTuPC4WjnMTGLnYOE7lSTzm42LjaMuVaBPhYuPoSpLYKcLFwtF1QYCLneNSPyNIGxvHo3SJhS5cLBzTLwhwMXPsquVi4Vg6gZGLhWP7BQEuNo4NGRIzHLjYOPZWS7y15mLheLeWUYnd4FvSA8aWTK0GVgkmrh1MDKOALCB0YDToKARWS1m5GAhBodF0ShEYTacUAyeGXczCUoJcTByMEqyKEDEWBw3WE0zcF5iYbzExPGJikmB8wZTSyAyRNHHoYpbmBDODShwEZ80EgZv2imfPgACLg9IsZg8miHxDmoMgRJOIgyRE4Ul7xTQwuGZv9JGpYNVnxiruoMTMFIWQxKL01BIFewl2rYHKDyUO1DXPG7t5amtRxJecNXWklo2WYDJoicNMRojAA3uY2Q4JjB2MjB6cAAZJX3Y=" target="_blank" rel="noopener">Hide, Truefaith, Wisdom</a></td><td class="n">946</td><td class="n">747</td></tr>
+        <tr><td><a href="https://www.wowsims.com/forever/priest/healer/#eJyrYOJicGIQYpDq49nAzDSLmS0gJ7EytYiDRYBVqpyLnePLB36JZ9xcLByLJzFysXC0rgeRcy8IcLFxLMqQeMzHxcbRlivRJsLFxtGVJLFThIuFo+uCABc7x6V+RpBGNo5H6RILXbhYOKZfEOBi5thVy8XCsXQCyJTtYFM2ZEjMcOBi49hbLfHWmouF491aRiV2g29JDxhbMrUaWCWYuHYwMYwCsoDQgdGgoxBYLWXlYiAEhUbTKUVgNJ1SDJwYdjELSwlyMXEwSrAqQsRYHDRYTzBxX2BivsXE8IiJSYLxBVNKIzNE0sShi1maE8wMKnEQnDUTBG7aK549AwIsDkqzmD2YIPINaQ6CEE0iDpIQhSftFdPA4Jq90UemglWfGau4gxIzUxRCEovSU0sU7CXYtQYqP5Q4UNc8b+zmqa1FEV9y1tSRWjZagsmgJQ4zGSECD+xhZjskMHYwMnpwAgAvSWAA" target="_blank" rel="noopener">Attainable, no 0.5 set</a></td><td class="n">927</td><td class="n">732</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="lede">5 minute fight. The sets are Holy lists, PvE only. The author notes the PvP two-piece on blue gear is decent and that trinket picks are still placeholders.</p>
+  <div class="two">
+    <div class="tw"><table>
+      <thead><tr><th>Consumable</th><th class="n">Healing power equiv.</th></tr></thead>
+      <tbody>
+        <tr><td>Flask of Distilled Wisdom</td><td class="n">53.7</td></tr>
+        <tr><td>Spirit of Zanza</td><td class="n">34.1</td></tr>
+        <tr><td>Brilliant Mana Oil</td><td class="n">30.2</td></tr>
+        <tr><td>Elixir of the Whale</td><td class="n">26.8</td></tr>
+        <tr><td>Brilliant Wizard Oil</td><td class="n">22.6</td></tr>
+        <tr><td>Sage's Tea</td><td class="n">21.7</td></tr>
+        <tr><td>Greater Mageblood</td><td class="n">20.6</td></tr>
+        <tr><td>Elixir of the Owl</td><td class="n">20.0</td></tr>
+        <tr><td>Greater Cleric's Elixir</td><td class="n">19.7</td></tr>
+        <tr><td>Gizzard Gum</td><td class="n">17.0</td></tr>
+        <tr><td>Kreeg's Stout</td><td class="n">15.0</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tw"><table>
+      <thead><tr><th>Pre-raid trinket</th><th class="n">Score</th></tr></thead>
+      <tbody>
+        <tr><td>Darkmoon Card: Twisting Nether (best case)</td><td class="n">27.8</td></tr>
+        <tr><td>Mindtap Talisman</td><td class="n">23.6</td></tr>
+        <tr><td>Mark of the Chosen (100% uptime)</td><td class="n">22.9</td></tr>
+        <tr><td>Royal Seal of Eldre'Thalas (cavern zones)</td><td class="n">21.7</td></tr>
+        <tr><td>Alchemist Stone</td><td class="n">21.3</td></tr>
+        <tr><td>Second Wind</td><td class="n">18.2</td></tr>
+        <tr><td>Darkmoon Card: Blue Dragon</td><td class="n">17.0</td></tr>
+        <tr><td>Burst of Knowledge</td><td class="n">16.8</td></tr>
+        <tr><td>Dormant Heart of the Mountain (80% uptime)</td><td class="n">15.7</td></tr>
+        <tr><td>Darkspear Voodoo Seal (grass, forest)</td><td class="n">15.4</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <h2>Leveling</h2>
+  <p class="lede">Experience per second against at-level mobs, tested at level 28 with mediocre gear and an 18 DPS wand.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Playstyle</th><th class="n">Avg kill time</th><th class="n">XP / sec</th></tr></thead>
+    <tbody>
+      <tr><td>Meditation, multi-dot and wand</td><td class="n">28.3s</td><td class="n">5.76</td></tr>
+      <tr><td>Shadow, single target</td><td class="n">30.8s</td><td class="n">5.52</td></tr>
+      <tr><td>Shadow, multi-dot</td><td class="n">33.0s</td><td class="n">5.46</td></tr>
+      <tr class="hl"><td><span class="tag disc">Disc</span> Smite</td><td class="n">34.8s</td><td class="n">5.11</td></tr>
+      <tr class="hlh"><td><span class="tag holy">Holy</span> Smite</td><td class="n">39.6s</td><td class="n">4.43</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="plain">
+    <li>Disc Smite is much stronger than Holy Smite despite Holy's cast time reduction, mostly because of Meditation.</li>
+    <li>For dot and wand leveling, take Meditation after 5/5 Spirit Tap or 2/2 Improved Shadow Word: Pain. Spirit becomes the top stat.</li>
+    <li>At 107 spirit, a max rank Shadow Word: Death killing blow with Spirit Tap returns more mana than it costs.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What the sheet is unsure about</h2>
+  <ul class="plain">
+    <li class="warn">Stat weights, gear lists and every sim line use the Holy PoM build. Penance and Divine Aegis are off in those runs, so treat them as approximate for Disc.</li>
+    <li>Not yet tested: whether shield and Penance scale with Twin Disciplines, whether Penance counts as instant for Mental Agility, and how Litany's mana return works with free Holy Novas from Searing Light.</li>
+    <li>Not yet tested: whether the dungeon 0.5 set's 200 mana proc can trigger from shields or from multiple hits.</li>
+    <li>The downranking tab finds that Forever does not use the vanilla or TBC downranking penalty. It may be a harsher Wrath-style penalty, which could make downranking much worse for healers at 60. It was tested at low level only.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Source: a community WoW Forever priest spreadsheet (Profile, Spells, Sim, Talents, Bis Lists, Trinkets, Consumables and notes tabs), read on 2026-11-23. Values are the sheet's own and may change as it is updated.</p>
+  <p><a href="https://docs.google.com/spreadsheets/d/19SaCaDQJzhMFL-nIW4ryzFwI53FmsnDvaxRfLbvM-CE/edit" target="_blank" rel="noopener">Open the original sheet</a></p>
+</footer>
+</main>
+</body>
+</html>
