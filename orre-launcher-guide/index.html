@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="How Orre Launcher (formerly Colosseum Launcher) works with Pokemon XD and Battle Revolution discs: what Gen 4 needs, Switch 2 and disc-burning answers, and every feature with its requirements.">
+<meta name="created" content="2026-11-29">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Orre Launcher Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 940px column. Verdicts first, then how it works, discs, Gen 4 setup, Switch 2, burning, and a filterable feature list. Indigo = the launcher, green = works, amber = needs something, red = not possible. */
+:root {
+  --bg: #f1f0f6; --surface: #fcfbfe; --ink: #1d1a2b; --ink-2: #47435a; --muted: #6a667d; --line: #dedbe8;
+  --accent: #4b3fa6; --accent-soft: #eae7fa;
+  --ok: #1c7350; --ok-soft: #e0f2ea;
+  --need: #8a5a00; --need-soft: #fbefd4;
+  --no: #a5322b; --no-soft: #fbe5e2;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14121c; --surface: #1d1a29; --ink: #ebe8f5; --ink-2: #c3bfd4; --muted: #9a96ad; --line: #322e42;
+    --accent: #a99ff6; --accent-soft: #2b2650;
+    --ok: #6fd0a4; --ok-soft: #173427;
+    --need: #e6b659; --need-soft: #3a2d10;
+    --no: #f0948c; --no-soft: #40201d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14121c; --surface: #1d1a29; --ink: #ebe8f5; --ink-2: #c3bfd4; --muted: #9a96ad; --line: #322e42;
+  --accent: #a99ff6; --accent-soft: #2b2650;
+  --ok: #6fd0a4; --ok-soft: #173427;
+  --need: #e6b659; --need-soft: #3a2d10;
+  --no: #f0948c; --no-soft: #40201d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+}
+.page { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 24px; font-weight: 600; }
+h3 { font-size: 17px; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 18px; color: var(--ink-2); }
+.meta { font: 13px var(--font-mono); color: var(--muted); }
+header { display: flex; flex-direction: column; gap: 12px; }
+
+/* verdicts */
+.verdicts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.verdict { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.verdict p { font-size: 14.5px; color: var(--ink-2); }
+.pill { align-self: flex-start; font: 500 12px var(--font-mono); padding: 3px 9px; border-radius: 999px; letter-spacing: 0.03em; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.need { background: var(--need-soft); color: var(--need); }
+.pill.no { background: var(--no-soft); color: var(--no); }
+.pill.beta { background: var(--accent-soft); color: var(--accent); }
+
+/* flow */
+.flow { display: grid; grid-template-columns: 1fr auto 1.2fr auto 1fr; gap: 10px; align-items: stretch; }
+.node { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 14.5px; color: var(--ink-2); min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.node.main { border-color: var(--accent); background: var(--accent-soft); }
+.node strong { font-family: var(--font-display); font-size: 16px; color: var(--ink); }
+.arrow { align-self: center; color: var(--muted); font: 20px var(--font-mono); }
+
+/* tables */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 640px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td strong { font-weight: 600; }
+
+.note { border-left: 3px solid var(--need); background: var(--need-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 15px; }
+.note.plain { border-left-color: var(--accent); background: var(--accent-soft); }
+ol.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+ul.list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 70ch; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.two > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* features */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: 500 13px var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.group { display: flex; flex-direction: column; gap: 0; }
+.group h3 { padding: 18px 0 8px; }
+.feat { display: grid; grid-template-columns: 210px 1fr 230px; gap: 6px 20px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.feat > * { min-width: 0; }
+.feat .name { font-weight: 600; }
+.feat .desc { color: var(--ink-2); }
+.feat .needs { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.tag { font: 500 11.5px var(--font-mono); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.tag.xd { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.tag.colo { background: var(--need-soft); color: var(--need); border-color: transparent; }
+.tag.pbr { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.tag.beta { background: var(--no-soft); color: var(--no); border-color: transparent; }
+.count { font: 13px var(--font-mono); color: var(--muted); }
+.sources { font-size: 14px; color: var(--ink-2); }
+.sources ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+@media (max-width: 760px) {
+  .verdicts, .two { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .arrow { transform: rotate(90deg); justify-self: center; }
+  .feat { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <span class="eyebrow">Pokémon Colosseum + XD on PC</span>
+  <h1>Orre Launcher Guide</h1>
+  <p class="lede">Colosseum Launcher was renamed Orre Launcher in version 0.5.0. It builds a native PC version of Pokémon Colosseum and Pokémon XD from your own disc images, and it can add the Generation 4 Pokémon using a Battle Revolution disc.</p>
+  <p class="meta">Checked 2026-11-29 · Stable 0.6.1 (Nov 25) · Beta 0.6.1-beta.411 · Windows, macOS, Linux</p>
+</header>
+
+<section>
+  <h2>The short answers</h2>
+  <div class="verdicts">
+    <div class="verdict">
+      <span class="pill need">One more disc</span>
+      <h3>Gen 4 with XD + Battle Revolution</h3>
+      <p>XD plays from its own disc, but the launcher makes every Gen 4 Pokémon from a <strong>Colosseum</strong> disc, even for XD. With only XD and Battle Revolution, XD runs without Gen 4.</p>
+    </div>
+    <div class="verdict">
+      <span class="pill no">No</span>
+      <h3>Playing on Switch 2</h3>
+      <p>There is no Switch build. Nintendo's own XD is on Switch 2 through NSO, without Gen 4 or any of these extras. A Steam Deck is the supported handheld.</p>
+    </div>
+    <div class="verdict">
+      <span class="pill no">No</span>
+      <h3>Burning to a disc</h3>
+      <p>The launcher makes a PC program, not a GameCube disc image, so there is nothing a console could boot. A USB drive with the portable version is the closest thing.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <p>This is not an emulator and it does not use Dolphin. Fans decompiled both games back into source code. The launcher downloads that source and a compiler, builds a real Windows, Mac or Linux program on your machine, and that program reads the art, sound and data from your disc image each time it runs. The download contains no game data.</p>
+  <div class="flow">
+    <div class="node"><strong>Your disc images</strong>Colosseum <span class="mono">GC6E01</span> and XD <span class="mono">GXXE01</span>, North American, revision 0. Battle Revolution is optional.</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node main"><strong>Orre Launcher</strong>Downloads build tools and HD textures, compiles the game, then makes the Gen 4 data file and Battle Revolution models from your discs.</div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><strong>Native game</strong>Runs at 60 or 120 fps in widescreen and reads your disc image as it plays. Saves go to a memory card file on your PC.</div>
+  </div>
+  <p>Because the port has the source code, it can change the battle engine itself. That is how it plays by Gen 4 rules (physical and special decided per move, Life Orb, Choice Scarf and so on) instead of only swapping models.</p>
+</section>
+
+<section>
+  <h2>What each disc does</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Disc</th><th>Accepted</th><th>What it unlocks</th><th>For your goal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Pokémon XD</strong><br><span class="mono">GXXE01 rev 0</span></td>
+          <td>North American only. <code>.iso</code> or <code>.gcm</code>. Convert RVZ, GCZ or CISO to ISO with Dolphin's Convert File.</td>
+          <td>Playing XD with the display, graphics, randomizer, co-op and story options. XD's own Pokédex and Jukebox.</td>
+          <td><span class="pill ok">You have it</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pokémon Colosseum</strong><br><span class="mono">GC6E01 rev 0</span></td>
+          <td>North American only. <code>.iso</code> or <code>.gcm</code>. The bonus disc does not count.</td>
+          <td>Playing Colosseum. Also the source for Gen 4 rules, Gen 4 Pokémon, Pokémon packs, the team builder and online parties in <strong>both</strong> games.</td>
+          <td><span class="pill need">Needed for Gen 4</span></td>
+        </tr>
+        <tr>
+          <td><strong>Battle Revolution</strong><br><span class="mono">RPBE01 / RPBP01 / RPBJ01</span></td>
+          <td>Any region. RVZ, ISO or WBFS (WIA, GCZ and CISO are also read).</td>
+          <td>Real models, icons and cries for the 107 Gen 4 Pokémon. Without it each one borrows the look and cry of a Colosseum Pokémon.</td>
+          <td><span class="pill ok">You have it</span></td>
+        </tr>
+        <tr>
+          <td><strong>Ultra Sun / Ultra Moon / Sun / Moon</strong><br><span class="mono">decrypted 3DS ROM</span></td>
+          <td>Beta channel only.</td>
+          <td>Models for Gen 5 and 6 Pokémon, Megas and other forms.</td>
+          <td>Skip it</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><strong>Why XD needs the Colosseum disc.</strong> The launcher reads species and move tables from Colosseum's disc, writes the Gen 4 additions into one data file, and XD's port converts that file into its own format. If no Colosseum disc is set up, the launcher logs that later generations weren't loaded and starts XD without them. You set up Colosseum once on the Play page. You never have to play it.</div>
+</section>
+
+<section>
+  <h2>Setting up XD with Gen 4 and nothing else</h2>
+  <div class="two">
+    <div>
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Install the launcher from the GitHub releases page. Stay on the <strong>Stable</strong> channel.</li>
+        <li>On the Play page, set up <strong>Colosseum</strong> first: download setup files, choose the disc image, begin setup. The first build takes a while.</li>
+        <li>Click XD's side of the Play page and repeat with the XD disc. Each game gets its own folder and memory card.</li>
+        <li>Open <strong>Settings → Gameplay</strong>. Set Battle rules to Generation 4 and turn on <strong>Generation 4 Pokémon</strong>.</li>
+        <li>Under Battle Revolution assets, choose your Battle Revolution disc so the models, icons and cries get made.</li>
+        <li>Leave Generation 5 and 6, Gen 6 types, Mega Evolution and Z-Moves off. They only exist on Beta anyway.</li>
+        <li>Start a <strong>New Game</strong> so starter and randomizer choices apply, then press Play.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>How Gen 4 Pokémon reach your team</h3>
+      <ul class="list">
+        <li><strong>Randomizer</strong> with Gen 4 ticked: starters, Shadow Pokémon, trainers' teams and gifts can all be Gen 4.</li>
+        <li><strong>Choose starters</strong>: a New Game lets you pick instead of taking the default.</li>
+        <li><strong>More Poké Spot Pokémon</strong> (XD only): each spot attracts about 60 species, Gen 4 included when it is on.</li>
+        <li><strong>Evolution</strong>: the game's own Pokémon evolve as in Platinum, so Yanma, Aipom and Piloswine reach Yanmega, Ambipom and Mamoswine.</li>
+        <li><strong>Pokémon tab</strong>: edit a save Pokémon's species directly, or import from a Diamond, Pearl or Platinum save file.</li>
+        <li><strong>Trades</strong>: online trades and Shadowtrade both carry Gen 4 Pokémon.</li>
+      </ul>
+      <p style="font-size:14.5px;color:var(--ink-2)">New moves reuse the animation of a similar existing move with their own power, type and accuracy. Moves with nothing close, such as Trick Room, are left out.</p>
+    </div>
+  </div>
+  <div class="note plain">The Gen 4 rule set is called <strong>Platinum's rules</strong> in the Stable release notes and <strong>Diamond and Pearl (Gen 4)</strong> in the current Beta. It is the same switch.</div>
+</section>
+
+<section>
+  <h2>Switch 2</h2>
+  <div class="two">
+    <div>
+      <h3>Why the launcher can't run there</h3>
+      <p>It ships as a Windows installer, a Mac disk image and a Linux AppImage. Setup compiles the game on the device with a desktop compiler toolchain, and the game draws with Vulkan, OpenGL or Metal. None of that exists on a retail Switch 2, and no Switch port of the project has been published.</p>
+      <p>Switch 2 homebrew is at an early stage. Reports describe a temporary environment that works only on older firmware and is wiped by a reboot. Nothing there runs this port, so it isn't worth planning around.</p>
+    </div>
+    <div>
+      <h3>What you can do instead</h3>
+      <ul class="list">
+        <li><strong>Official XD on Switch 2.</strong> It joined Nintendo Switch Online's GameCube library in March 2026 and needs the Expansion Pack. It is the original game: no Gen 4, no randomizer, no 60 fps. Colosseum has no date yet.</li>
+        <li><strong>Steam Deck or a handheld PC.</strong> The launcher has a Steam Deck graphics preset, an Add to Steam button and a Skip Launcher option, so it starts from Game Mode like any other game.</li>
+        <li><strong>Your Switch controllers on PC.</strong> A Switch Pro Controller or Joy-Con works through SDL, and a GameCube controller works on a USB adapter in Wii U mode.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Burning to a disc</h2>
+  <p>A GameCube or Wii boots a disc image of GameCube code. The launcher never writes one. Its output is a PC executable, a Gen 4 data file beside it, and your untouched original ISO. The Gen 4 rules live in the PC program's rebuilt engine, so there is no patched ISO to burn and no way to export one.</p>
+  <ul class="list">
+    <li><strong>Portable on USB works.</strong> On Windows, the portable <code>.exe</code> keeps settings, build tools, the game and saves in one folder next to it, so the whole setup can live on a USB drive or SD card. It doesn't update itself.</li>
+    <li><strong>A burned data DVD wouldn't.</strong> The launcher writes settings, saves and backups as you play, and a finished disc is read-only. This is an inference from how it stores data, not something the project documents.</li>
+    <li><strong>Saves can leave.</strong> The Saves tab exports a <code>.gci</code> that Dolphin imports. Dolphin then plays the normal game, without the port's additions.</li>
+    <li><strong>Real hardware is a different project.</strong> Playing later-generation Pokémon on an actual GameCube or Wii means a ROM hack built as a GameCube ISO, which this launcher doesn't make. Those are normally loaded from an SD card rather than a burned disc, since a stock GameCube won't read burned media.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Every feature and what it needs</h2>
+  <p>Every feature needs the disc of the game you are playing, a 64-bit computer and internet for the first setup. The tags show anything beyond that.</p>
+  <div class="filters" role="group" aria-label="Filter features">
+    <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+    <button type="button" id="f-xd" data-f="xd" aria-pressed="false">Works with XD disc alone</button>
+    <button type="button" id="f-colo" data-f="colo" aria-pressed="false">Needs Colosseum disc</button>
+    <button type="button" id="f-pbr" data-f="pbr" aria-pressed="false">Needs Battle Revolution</button>
+    <button type="button" id="f-beta" data-f="beta" aria-pressed="false">Beta only</button>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div id="features"></div>
+</section>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://github.com/chasem-dev/orre-launcher">Orre Launcher repository and README</a>, plus its <a href="https://github.com/chasem-dev/orre-launcher/blob/main/changelog.json">changelog</a> and source (<span class="mono">src/games.js</span>, <span class="mono">src/main.js</span>, <span class="mono">src/pbr-disc.js</span>) for disc requirements.</li>
+    <li><a href="https://github.com/chasem-dev/orre-launcher/releases">Releases page</a> for versions and downloads.</li>
+    <li><a href="https://rpgamer.com/2026/03/pokemon-xd-gale-of-darkness-available-on-nintendo-switch-online/">RPGamer</a> and <a href="https://www.dexerto.com/gaming/pokemon-xd-gale-of-darkness-comes-to-switch-2-as-gamecube-classic-returns-3326296/">Dexerto</a> on XD arriving on Nintendo Switch Online.</li>
+    <li><a href="https://happygamer.com/kaihen-switch-2-custom-firmware-homebrew-174090/">HappyGamer</a> on Switch 2 homebrew. Coverage of that scene is thin and unverified.</li>
+  </ul>
+  <p>The README on the main branch describes the Beta. Where it disagrees with the Stable release notes, this page follows the release notes.</p>
+</section>
+
+</div>
+
+<script>
+// tags: xd = works in XD with only the XD disc, colo = needs a Colosseum disc set up, pbr = needs Battle Revolution, beta = Beta channel only
+const FEATURES = [
+  ["Core", [
+    ["Native PC build", "Colosseum and XD compiled for your machine from the decompilations. No emulator.", ["xd"], ["Game's NA disc, rev 0"]],
+    ["Display", "Widescreen that fills the window, fullscreen, V-Sync, and 30, 60 or 120 fps at normal game speed.", ["xd"], []],
+    ["Graphics", "Vulkan or OpenGL (Metal on Apple Silicon), picture sharpness up to 4×, anti-aliasing, filtering, and presets from Low to Ultra plus Steam Deck.", ["xd"], []],
+    ["HD textures", "Every texture upscaled 4×. Colosseum's pack is 7,498 textures. On by default.", ["xd"], ["About 2 GB download", "4 GB free during setup"]],
+    ["Custom textures", "Packs made for Dolphin's Load Custom Textures work unchanged and win over the HD pack.", ["xd"], []],
+    ["HD text", "Sharper in-game text, with a choice of how it is drawn.", ["xd"], []],
+    ["Fast-forward and skips", "Hold L + R for 4× speed, or set a toggle from 2× to 8×. A skips movies.", ["xd"], []],
+    ["Quick moves and status", "Z opens your moves with one button each. Status changes show without their own camera shot.", ["xd"], []],
+    ["Controllers", "Xbox, PlayStation and Switch pads through SDL, GameCube controllers on a Wii U mode adapter, full key and button remapping.", ["xd"], ["Adapter needs WinUSB (Zadig) on Windows"]],
+    ["Languages", "XD in French, German, Spanish, Italian and Japanese. Colosseum in the same set. Fan translations load too.", ["xd"], ["Pack downloads on first use"]],
+    ["In-game settings, cheats, warps", "START has a Settings menu. F9 opens cheats and F8 warps anywhere.", ["xd"], []],
+    ["Saves and backups", "Dated backups before and after play, restore from the Saves tab, import and export Dolphin .gci saves.", ["xd"], []],
+    ["Add to Steam", "Adds each game as a non-Steam shortcut with artwork. Skip Launcher starts the game directly.", ["xd"], ["Windows or Linux", "Steam"]]
+  ]],
+  ["Generation 4", [
+    ["Gen 4 battle rules", "Battles play as in Platinum: per-move physical and special split, its damage formula, abilities, and items like Life Orb and Choice Scarf.", ["colo"], ["Colosseum disc, also for XD"]],
+    ["Gen 4 Pokémon", "The 107 Pokémon from Turtwig to Arceus with their stats, abilities, learnsets, evolutions and new moves.", ["colo"], ["Colosseum disc, also for XD"]],
+    ["Battle Revolution models", "Real models, icons, cries, blinking and expressions for Gen 4 Pokémon, converted without Blender.", ["colo", "pbr"], ["Battle Revolution disc, any region", "Gen 4 Pokémon on"]],
+    ["Replace all models", "Gives Bulbasaur through Deoxys their Battle Revolution models too.", ["colo", "pbr"], ["Battle Revolution disc"]],
+    ["Battle Revolution HD textures", "Upscaled textures for the Battle Revolution models.", ["colo", "pbr"], ["About 300 MB download"]]
+  ]],
+  ["Story options", [
+    ["Randomizer", "Seeded swaps for starters, Shadow Pokémon, trainers and gifts, each on its own switch. Limit by generation, keep similar strength, exclude legendaries, no repeats.", ["xd"], ["New Game", "Gen 4 picks need Colosseum disc"]],
+    ["Choose starters and hero", "Pick your starting Pokémon. Play as Wes, Brendan, May, Red or Leaf in Colosseum, or Michael in XD.", ["xd"], ["New Game"]],
+    ["Customize", "Recolour each hero's outfit on a 3D preview. Shows in story and online.", ["xd"], []],
+    ["Difficulty", "Raise trainer levels by up to 50%, evolve their teams, enlarge them, and add up to 48 more Shadow Pokémon.", ["xd"], []],
+    ["Exp All and Infinite TMs", "Party-wide EXP with an adjustable share, and TMs that are not used up.", ["xd"], []],
+    ["Shiny options", "Shiny odds from 1 in 8192 to 1 in 32. Shadow Pokémon that will be shiny look shiny before the snag.", ["xd"], []],
+    ["More Poké Spot Pokémon", "Each XD Poké Spot attracts about 60 species sorted by type. On by default.", ["xd"], ["XD only", "Gen 4 species need Colosseum disc"]],
+    ["TMs by move name", "Bag and shops list a TM by the move it teaches.", ["xd"], []],
+    ["Move Relearner and 10 PC boxes", "Mt. Battle's Move Deleter re-teaches level-up moves, and the PC holds 300 Pokémon.", [], ["Colosseum only"]],
+    ["Split-screen co-op", "A second controller joins in the field with its own half of the screen and picks for the second Pokémon in doubles.", ["xd"], ["Two controllers"]],
+    ["Online co-op", "Two players share one story over the network. The host's settings decide.", ["xd"], ["Both on the same battle version"]]
+  ]],
+  ["Pokémon management", [
+    ["Pokémon tab", "Your party and every PC box with level, HP, friendship and heart gauge, live while the game runs.", ["xd"], []],
+    ["Edit save Pokémon", "Change species, level, moves, item, ability, nature, EVs, IVs, nickname or shininess.", ["xd"], ["Game closed", "Edited Pokémon are flagged in trades"]],
+    ["Import from GBA or DS saves", "Copy Pokémon from Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl or Platinum saves.", ["xd"], ["Your .sav file"]],
+    ["Trades between your games", "Move Pokémon between your own Colosseum and XD saves.", ["colo"], ["Both games set up"]],
+    ["Game Boy Advance link", "Trade, register a battle team and spend Poké Coupons with a Gen 3 save, as the link cable did.", ["xd"], ["GBA .sav, saved in a Pokémon Center", "No BIOS needed", "GBA ROM only for the fallback mode and e-Reader"]],
+    ["Pokédex", "3D model viewer for every Pokémon on the disc, with shiny looks, cries, evolution families and how to get each one.", ["xd"], []],
+    ["Pokémon packs", "Add your own species or forms with stats, moves, evolutions, model and sprites.", ["colo"], ["Colosseum disc, also for XD"]]
+  ]],
+  ["Online", [
+    ["Team builder", "Showdown-style sets with import and export. Gen 3 or Gen 4 parties with legality checks.", ["colo"], ["Colosseum disc, also for XD"]],
+    ["Online battles", "Casual rooms or Orre Colosseum, Hoenn Stadium and Gen 3 OU formats. Timers, best of 3 or 5, and Colosseum versus XD crossplay.", ["colo"], ["A party from the team builder or your Story party", "Matching battle version"]],
+    ["Watch and replays", "Spectate a battle in progress and rewatch any battle you played or watched.", ["xd"], ["Same game version as the room"]],
+    ["Online trades", "Trade purified Pokémon with a friend by code, across both games, with trade evolutions.", ["xd"], []],
+    ["Shadowtrade", "Send a Shadow Pokémon and receive one another player sent, still to be purified.", ["xd"], []]
+  ]],
+  ["Extras", [
+    ["Jukebox", "Plays the game's music from your disc, with a visualizer and a pop-out window.", ["xd"], []],
+    ["Discord presence", "Shows the game and where you are in it.", ["xd"], ["Discord"]]
+  ]],
+  ["Beta channel", [
+    ["Gen 5 and 6 Pokémon", "The 228 Pokémon from Victini to Volcanion, with models and forms made from a 3DS game.", ["colo", "beta"], ["Colosseum disc", "Decrypted Sun, Moon, Ultra Sun or Ultra Moon ROM for models"]],
+    ["X and Y battle rules", "Gen 6 mechanics, moves, abilities and items, each switchable under Customize rules.", ["colo", "beta"], ["Colosseum disc"]],
+    ["Gen 6 types", "The Fairy type and Gen 6 type chart under any battle rules.", ["colo", "beta"], ["Colosseum disc"]],
+    ["Mega Evolution and Z-Moves", "Mega Stones, Primal Orbs and Z-Crystals as held items.", ["colo", "beta"], ["X and Y rules or the mechanic turned on"]],
+    ["Randomize an existing save", "Apply, change or remove randomizer settings on a save in progress.", ["xd", "beta"], []]
+  ]]
+];
+const TAG_LABEL = { xd: "XD disc alone", colo: "Colosseum disc", pbr: "Battle Revolution", beta: "Beta" };
+const root = document.getElementById("features"), count = document.getElementById("count");
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function render(filter) {
+  root.textContent = "";
+  let shown = 0, total = 0;
+  for (const [group, rows] of FEATURES) {
+    const kept = rows.filter(r => filter === "all" || r[2].includes(filter));
+    total += rows.length; shown += kept.length;
+    if (!kept.length) continue;
+    const g = el("div", "group");
+    g.append(el("h3", "", group));
+    for (const [name, desc, tags, needs] of kept) {
+      const row = el("div", "feat");
+      row.append(el("div", "name", name), el("div", "desc", desc));
+      const n = el("div", "needs");
+      for (const t of tags) n.append(el("span", "tag " + t, TAG_LABEL[t]));
+      for (const need of needs) n.append(el("span", "tag", need));
+      row.append(n); g.append(row);
+    }
+    root.append(g);
+  }
+  count.textContent = shown + " of " + total + " features";
+}
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  render(b.dataset.f);
+}));
+render("all");
+</script>
+</body>
+</html>
