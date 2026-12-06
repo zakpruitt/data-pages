@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="WoW Forever Disc priest kit: which guide to follow, tank and off-tank healing priorities, copyable macros, a pre-raid gear list compared across five sites, and four ready-made UI packs with screenshots.">
+<meta name="created" content="2026-12-06">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Forever Disc Priest Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 980px column with a sticky jump bar, same family as forever-disc-priest-prep. Order: who to follow, what to press, macros, gear, UI packs. Indigo = Disc, teal = safe pick, gold = caution, red = skip. */
+:root {
+  --bg: #f3f4f8; --surface: #fdfdfe; --ink: #1a1b23; --ink-2: #454858; --muted: #686b7b; --line: #e0e2eb;
+  --disc: #4636a8; --disc-soft: #ecebfb;
+  --dung: #2b6f68; --dung-soft: #e1f1ee;
+  --raid: #94650a; --raid-soft: #fbf0d6;
+  --skip: #a3352a; --skip-soft: #fbe6e3;
+  --code: #f0f1f6;
+  --font-display: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121319; --surface: #1a1c25; --ink: #e8e9f0; --ink-2: #c1c3d0; --muted: #9597a8; --line: #2c2f3b;
+    --disc: #aa9eff; --disc-soft: #241f40; --dung: #7ccac1; --dung-soft: #15302d; --raid: #e6b656; --raid-soft: #2f2713;
+    --skip: #f08a7c; --skip-soft: #3a1c19; --code: #12131a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121319; --surface: #1a1c25; --ink: #e8e9f0; --ink-2: #c1c3d0; --muted: #9597a8; --line: #2c2f3b;
+  --disc: #aa9eff; --disc-soft: #241f40; --dung: #7ccac1; --dung-soft: #15302d; --raid: #e6b656; --raid-soft: #2f2713;
+  --skip: #f08a7c; --skip-soft: #3a1c19; --code: #12131a; color-scheme: dark;
+}
+html { scroll-padding-top: 64px; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+main { max-width: 980px; margin: 0 auto; padding-block: 36px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+h2 { font-size: 27px; }
+h3 { font-size: 20px; }
+p { margin: 0; max-width: 70ch; }
+a { color: var(--disc); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--disc); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--ink-2); font-size: 16px; }
+section { display: grid; gap: 16px; }
+section > *, .cols > *, .macros > *, .ui > * { min-width: 0; }
+header { display: grid; gap: 12px; }
+
+nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; gap: 6px 18px; flex-wrap: wrap; padding-block: 10px; font-size: 14px; }
+nav.jump a { text-decoration: none; color: var(--ink-2); font-weight: 500; }
+nav.jump a:hover { color: var(--disc); }
+
+.note-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; }
+.note-box p { max-width: none; color: var(--ink-2); }
+
+.tag { display: inline-block; font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+.tag.raid { color: var(--raid); background: var(--raid-soft); }
+.tag.dung { color: var(--dung); background: var(--dung-soft); }
+.tag.disc { color: var(--disc); background: var(--disc-soft); }
+.tag.skip { color: var(--skip); background: var(--skip-soft); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+.panel.raid { --c: var(--raid); } .panel.dung { --c: var(--dung); } .panel.disc { --c: var(--disc); }
+ol.prio { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+ol.prio li::marker { font: 500 13px var(--font-mono); color: var(--muted); }
+b { font-weight: 600; }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 75ch; }
+.small { font-size: 13px; color: var(--muted); }
+
+.tw { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.slot { font-weight: 600; white-space: nowrap; }
+td.src, td.why { color: var(--ink-2); font-size: 13px; min-width: 200px; }
+td.pick { min-width: 170px; }
+.agree { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.agree.all { color: var(--dung); } .agree.most { color: var(--raid); } .agree.split { color: var(--skip); }
+
+/* macros */
+.macros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+.macro { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; }
+.macro .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.macro h3 { font-size: 17px; }
+.macro p { font-size: 13px; color: var(--muted); }
+.macro pre { margin: 0; background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; overflow-x: auto;
+  font: 12.5px/1.5 var(--font-mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { font: 500 12px var(--font-body); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.copy:hover { border-color: var(--disc); color: var(--disc); }
+.copy.done { border-color: var(--dung); color: var(--dung); }
+
+/* UI packs */
+.ui { display: grid; gap: 18px; }
+.pack { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; }
+.pack .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1px; background: var(--line); }
+.pack figure { margin: 0; background: var(--surface); display: grid; }
+.pack img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.pack figcaption { font-size: 12px; color: var(--muted); padding: 6px 12px; }
+.pack .body { padding: 14px 16px 16px; display: grid; gap: 10px; }
+.pack .head { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: baseline; }
+.pack dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; }
+.pack dt { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.pack dd { margin: 0; color: var(--ink-2); }
+.pack code, td code, li code, p code { font: 12.5px var(--font-mono); background: var(--code); padding: 1px 5px; border-radius: 4px; }
+
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">WoW Forever · Level 60 · Discipline Priest · Checked 2026-12-06</div>
+  <h1>Forever Disc Priest Kit</h1>
+  <p class="lede">Which guide to follow, what to press on the tank and on everyone else, macros to copy, a pre-raid gear list built from five current lists, and four ready-made UIs with screenshots.</p>
+  <div class="note-box">
+    <p><b>Read this first.</b> Raids open December 9 and nobody has raided at 60 yet, so the gear lists are pre-raid only and the sources still disagree on many slots. Where they do, the table shows the split. Quests, keys and the Onyxia attunement are on the <a href="../forever-disc-priest-prep/">Disc Priest Prep page</a>.</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <a href="#follow">Who to follow</a>
+  <a href="#heal">What to press</a>
+  <a href="#macros">Macros</a>
+  <a href="#gear">Gear</a>
+  <a href="#ui">UI packs</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<section id="follow">
+  <h2>Who to follow</h2>
+  <p>The builds you see (31/20, 33/18, 36/15) share one core and differ by a handful of flex points, so pick one maintained guide and stop comparing.</p>
+  <div class="cols">
+    <div class="panel disc">
+      <div><span class="tag disc">Main guide</span></div>
+      <h3>Voulk on Wowhead</h3>
+      <p>Rotation, talents and BiS pages, all on patch 1.60.1. The BiS page was updated December 6 and the talent page November 23. Open it in a browser: the guide text could not be read by the tools used to build this page, so nothing below is quoted from it.</p>
+      <p class="small"><a href="https://www.wowhead.com/forever/guide/classes/priest/discipline/rotation-cooldowns-pve-healer">Rotation</a> · <a href="https://www.wowhead.com/forever/guide/classes/priest/discipline/talent-builds-pve-healer">Talents</a> · <a href="https://www.wowhead.com/forever/guide/classes/priest/discipline/bis-gear">BiS</a></p>
+    </div>
+    <div class="panel dung">
+      <div><span class="tag dung">Second opinion</span></div>
+      <h3>Timesaver</h3>
+      <p>Re-checked after the December 5 hotfixes. Its 36/15/0 healer build and tank priority are what the next section is based on, and its gear page shows how close each alternative is to the top pick.</p>
+      <p class="small"><a href="https://timesaver.gg/guides/wow-forever/priest/discipline/rotation">Rotation</a> · <a href="https://timesaver.gg/tools/wow-forever/bis/priest/discipline">Pre-raid BiS</a></p>
+    </div>
+    <div class="panel raid">
+      <div><span class="tag raid">Video</span></div>
+      <h3>Ryan Geldun</h3>
+      <p>A Priest playlist with level 40, 50 and 55 Disc builds plus Blackrock Depths and Scholomance healing. Listed from search results only; the videos were not watched for this page.</p>
+      <p class="small"><a href="https://www.youtube.com/playlist?list=PLJCdzduFpcQk">Playlist</a></p>
+    </div>
+  </div>
+  <p class="small">The shared core: Discipline down through Penance and Power Infusion with Improved Power Word: Shield, Soul Warding, Renewed Hope, Divine Aegis and Meditation, and the rest in Holy for Divine Fury. 33/18 is the dungeon variant with Wand Specialization and Holy Nova.</p>
+</section>
+
+<section id="heal">
+  <h2>What to press</h2>
+  <p>Yes to Renew and Greater Heal. Flash Heal is the emergency button in every guide that could be read, so the Flash Heal, shield and Prayer of Healing spam style is not what they teach.</p>
+  <div class="cols">
+    <div class="panel disc">
+      <div><span class="tag disc">Tank</span> <span class="small">Timesaver, matches ConquestCapped</span></div>
+      <ol class="prio">
+        <li><b>Power Word: Shield</b> well before the pull.</li>
+        <li><b>Renew</b> on the tank and keep it rolling.</li>
+        <li><b>Penance</b> on cooldown whenever the tank is hurt.</li>
+        <li><b>Greater Heal</b> while Penance recharges. Heal before level 40.</li>
+        <li>Cancel the cast if the tank will be full when it lands. A cancelled heal costs no mana.</li>
+        <li>Shield again when Weakened Soul ends.</li>
+        <li><b>Flash Heal</b> only when the tank is about to die.</li>
+      </ol>
+    </div>
+    <div class="panel dung">
+      <div><span class="tag dung">Everyone else</span> <span class="small">Timesaver's rules plus our fill-in</span></div>
+      <ol class="prio">
+        <li><b>Four or five hurt, nobody dying:</b> Prayer of Healing. <span class="small">Guide</span></li>
+        <li><b>Someone in urgent danger:</b> Power Word: Shield on them. It is instant. <span class="small">Guide</span></li>
+        <li><b>Slightly low, not taking more damage:</b> Renew and move on. <span class="small">Our reading</span></li>
+        <li><b>One or two moderately hurt, tank stable:</b> Penance on the worse one, or a lower rank of Greater Heal. <span class="small">Our reading</span></li>
+        <li><b>Dropping fast:</b> shield, then Penance or Greater Heal. Renewed Hope adds 10% crit on targets with Weakened Soul. <span class="small">Our reading</span></li>
+        <li><b>About to die mid-cast:</b> Flash Heal.</li>
+        <li>Back to the tank as soon as the group is safe. <span class="small">Guide</span></li>
+      </ol>
+    </div>
+  </div>
+  <ul class="plain">
+    <li><b>The guide stops at two cases.</b> Timesaver only covers four or five people hurt and someone in urgent danger. The lines marked "our reading" apply its own rules to the cases it skips.</li>
+    <li><b>Group damage is Disc's weak spot.</b> Timesaver says to shield the people who drop fastest and save your mana for that. A damage dealer at 80% with a Renew is fine.</li>
+    <li><b>Keep three ranks of Greater Heal on your bars.</b> Ranks learned more than 18 levels below you are penalized, so keep the current rank and the two or three before it.</li>
+    <li><b>Inner Focus</b> is a mana saver for Greater Heal or Prayer of Healing, not an emergency button. Timesaver says to use it often; ConquestCapped lists a 3 minute cooldown.</li>
+  </ul>
+</section>
+
+<section id="macros">
+  <h2>Macros</h2>
+  <p>Every heal uses the same order: the friendly player under your cursor, then your friendly target, then you. Hover a raid frame and press the key. Text is copied as three guide sites print it unless marked as ours.</p>
+  <div class="note-box">
+    <p><b>Before you rely on these:</b> one of the three sites says mouseover and modifier conditions are not all verified on the live client, so test each on a party frame. None of the sites shows whether rank syntax such as "Greater Heal(Rank 3)" works in Forever, so drag lower ranks from the spellbook instead. Two guides also say Forever's built-in raid frames already do click casting, which may replace most of these.</p>
+  </div>
+
+  <h3>Heals</h3>
+  <div class="macros">
+    <div class="macro"><div class="top"><h3>Power Word: Shield</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,help,nodead][help,nodead][@player] Power Word: Shield</pre></div>
+    <div class="macro"><div class="top"><h3>Renew</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,help,nodead][help,nodead][@player] Renew</pre></div>
+    <div class="macro"><div class="top"><h3>Penance</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,exists,nodead][] Penance</pre>
+      <p>Heals a friend or damages an enemy. The damage version shares the cooldown, so in raids keep it for healing.</p></div>
+    <div class="macro"><div class="top"><h3>Greater Heal</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,help,nodead][help,nodead][@player] Greater Heal</pre>
+      <p>Before level 40, swap the spell name for Heal.</p></div>
+    <div class="macro"><div class="top"><h3>Flash Heal</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,help,nodead][help,nodead][@player] Flash Heal</pre></div>
+    <div class="macro"><div class="top"><h3>Prayer of Healing</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,help,nodead][help,nodead][@player] Prayer of Healing</pre>
+      <p>Printed with mouseover by one site. Whether it heals your own party or the hovered player's party in Forever is not stated, so check in a raid.</p></div>
+    <div class="macro"><div class="top"><h3>Inner Focus + Greater Heal</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip Greater Heal
+/cast Inner Focus
+/cast [@mouseover,help,nodead][help,nodead][@player] Greater Heal</pre>
+      <p>Two of the three sites say Inner Focus is off the global cooldown, so one press does both. If only Inner Focus fires, press twice.</p></div>
+    <div class="macro"><div class="top"><h3>Stop casting</h3><button class="copy" type="button">Copy</button></div>
+<pre>/stopcasting</pre>
+      <p>Bind it somewhere easy. Cancelling a heal the target no longer needs is free mana.</p></div>
+  </div>
+
+  <h3>Utility</h3>
+  <div class="macros">
+    <div class="macro"><div class="top"><h3>Power Infusion</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,help,nodead][help,nodead][@player] Power Infusion</pre></div>
+    <div class="macro"><div class="top"><h3>Dispel Magic</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,exists,nodead][] Dispel Magic</pre>
+      <p>Removes a debuff from a friend or a buff from an enemy.</p></div>
+    <div class="macro"><div class="top"><h3>Abolish Disease</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,help,nodead][help,nodead][@player] Abolish Disease</pre></div>
+    <div class="macro"><div class="top"><h3>Fear Ward</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,help,nodead][help,nodead][@player] Fear Ward</pre></div>
+    <div class="macro"><div class="top"><h3>Resurrection</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,help,dead][help,dead] Resurrection</pre></div>
+    <div class="macro"><div class="top"><h3>Psychic Scream, Shift for Fade</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/stopcasting
+/cast [mod:shift] Fade; Psychic Scream</pre>
+      <p>Interrupts your current cast first. Only Endgame Tools has this one.</p></div>
+    <div class="macro"><div class="top"><h3>Shadow Word: Pain</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/cast [@mouseover,harm,nodead][] Shadow Word: Pain</pre></div>
+  </div>
+
+  <h3>Ours, not from a guide <span class="tag raid">Untested in Forever</span></h3>
+  <p class="small">Standard macro syntax written for this page. None of the guide sites has these, so try them on a target dummy first.</p>
+  <div class="macros">
+    <div class="macro"><div class="top"><h3>Power Infusion on focus, with whisper</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip Power Infusion
+/cast [@focus,help,nodead] Power Infusion
+/run if UnitExists("focus") then SendChatMessage("Power Infusion on you","WHISPER",nil,GetUnitName("focus",true)) end</pre>
+      <p>Set your best caster as focus before the pull. It whispers on every press, including when Power Infusion is on cooldown.</p></div>
+    <div class="macro"><div class="top"><h3>Inner Focus + Prayer of Healing</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip Prayer of Healing
+/cast Inner Focus
+/cast [@mouseover,help,nodead][help,nodead][@player] Prayer of Healing</pre>
+      <p>Prayer of Healing costs 1,070 mana, so the free cast saves the most here.</p></div>
+    <div class="macro"><div class="top"><h3>Mana potion, Shift for rune</h3><button class="copy" type="button">Copy</button></div>
+<pre>#showtooltip
+/use [mod:shift] Dark Rune; Major Mana Potion</pre>
+      <p>Change the item names to whatever you carry. Runes cost health.</p></div>
+  </div>
+</section>
+
+<section id="gear">
+  <h2>Pre-raid gear</h2>
+  <p>Five lists, all updated between December 1 and 6: Timesaver, ConquestCapped, WoW Forever BiS List, The Forever Era and MythicSim. The pick is the item the most lists put first. "Lists" is how many of the five agree.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Slot</th><th>Pick</th><th>Where</th><th>Lists</th><th>Other top picks and close alternatives</th></tr></thead>
+    <tbody>
+      <tr><td class="slot">Head</td><td class="pick">Mooncloth Circlet</td><td class="src">Tailoring</td><td><span class="agree most">3 of 5</span></td><td class="why">Virtuous Crown (Tier 0.5 quest) · Devout Crown (Gandling, Scholomance) · Bad Hat (quest "Deadliest Catch", 90% of the Circlet per Timesaver)</td></tr>
+      <tr><td class="slot">Neck</td><td class="pick">Animated Chain Necklace</td><td class="src">Ramstein the Gorger, Stratholme (12–15%)</td><td><span class="agree all">4 of 5</span></td><td class="why">Heart of the Fiend (Kirtonos, Scholomance) · Tooth of Gnarr (Drakkisath, Blackrock Spire)</td></tr>
+      <tr><td class="slot">Shoulders</td><td class="pick">Mooncloth Shoulders</td><td class="src">Tailoring, Bind on Equip</td><td><span class="agree most">3 of 5</span></td><td class="why">Pauldrons of Conviction (Tailoring, Timesaver's pick) · Mantle of Lost Hope (Lord Roccor, Blackrock Depths) · Mantle of the Scarlet Crusade (Willey, Stratholme)</td></tr>
+      <tr><td class="slot">Back</td><td class="pick">Hide of the Wild</td><td class="src">Leatherworking</td><td><span class="agree most">3 of 5</span></td><td class="why">Cloak of the Cosmos (Immol'thar, Dire Maul) · Drape of Recovery (Pix Xizzix vendor) · Shroud of the Exile (quest "In Dreams")</td></tr>
+      <tr><td class="slot">Chest</td><td class="pick">Truefaith Vestments</td><td class="src">Tailoring, Bind on Pickup (73 healing)</td><td><span class="agree split">2 of 5</span></td><td class="why">Not a tailor: Robes of the Exalted (Baron Rivendare, Stratholme) or Virtuous Robe (Tier 0.5). MythicSim prefers Devout Robe (Drakkisath).</td></tr>
+      <tr><td class="slot">Wrists</td><td class="pick">Virtuous Bracers</td><td class="src">Tier 0.5 quest "An Earnest Proposition"</td><td><span class="agree split">2 of 5</span></td><td class="why">Nethergeld Cuffs and Earthenweave Cuffs (Tailoring) · Wyrmthalak's Shackles (quest) · Verek's Loyal Wraps (Blackrock Depths). Timesaver scores these within 5% of each other.</td></tr>
+      <tr><td class="slot">Hands</td><td class="pick">Mooncloth Gloves</td><td class="src">Tailoring</td><td><span class="agree most">3 of 5</span></td><td class="why">Hands of the Exalted Herald (Princess Moira, Blackrock Depths) · Virtuous Mitts (Tier 0.5) · Gilded Gloves (Tailoring)</td></tr>
+      <tr><td class="slot">Waist</td><td class="pick">Wisdom of the Timbermaw</td><td class="src">Tailoring (Timbermaw pattern)</td><td><span class="agree split">2 of 5</span></td><td class="why">Whipvine Cord (Alzzin, Dire Maul, 92%) · Penitent's Cinch (Pix Xizzix, 100 Tarnished Undermine Real) · Virtuous Belt (Tier 0.5)</td></tr>
+      <tr><td class="slot">Legs</td><td class="pick">Padre's Trousers</td><td class="src">Illyanna Ravenoak, Dire Maul (18–25%)</td><td><span class="agree most">3 of 5</span></td><td class="why">Leggings of Conviction (Tailoring, Timesaver's pick; it rates Padre's at 98%) · Senior Designer's Pantaloons (Blackrock Depths) · Virtuous Skirt (Tier 0.5)</td></tr>
+      <tr><td class="slot">Feet</td><td class="pick">Swarmtender's Footpads</td><td class="src">Tailoring</td><td><span class="agree most">3 of 5</span></td><td class="why">Virtuous Sandals (Tier 0.5, two lists) · Boots of the Full Moon (Kromcrush, Dire Maul, 92%)</td></tr>
+      <tr><td class="slot">Ring</td><td class="pick">Fordring's Seal</td><td class="src">Quest "In Dreams", Western Plaguelands</td><td><span class="agree all">4 of 5</span></td><td class="why">37 healing. The fifth list has it as the first alternative.</td></tr>
+      <tr><td class="slot">Ring</td><td class="pick">Band of Mending</td><td class="src">Stratholme. Lists disagree on the boss: Dathrohan (~2%) or Jarien (20%).</td><td><span class="agree most">3 of 5</span></td><td class="why">Emerald Flame Ring (Prince Tortheldrin, Dire Maul; two lists, Alliance) · Royal Seal of Alexis (quest "Ramstein", Horde) · Blessed Band of Light (Pix Xizzix, 75 Real)</td></tr>
+      <tr><td class="slot">Trinket</td><td class="pick">Royal Seal of Eldre'Thalas</td><td class="src">Quest "Holy Bologna", Dire Maul</td><td><span class="agree all">4 of 5</span></td><td class="why">22 healing.</td></tr>
+      <tr><td class="slot">Trinket</td><td class="pick">No agreement</td><td class="src">Five lists, five picks</td><td><span class="agree split">Split</span></td><td class="why">Serenity Field (Pix Xizzix, 125 Real) · Heart of the Primeval (Primeval Elemental, The Drowned City) · Dormant Heart of the Mountain (Enchanting) · Briarwood Reed (Jed Runewatcher, Blackrock Spire) · Second Wind (Argelmach, Blackrock Depths)</td></tr>
+      <tr><td class="slot">Weapon</td><td class="pick">Glowing Brightwood Staff</td><td class="src">Bind on Equip world drop (150 healing, 29 Intellect)</td><td><span class="agree split">2 of 5</span></td><td class="why">The other three use a one-hander and off hand: Gift of the Elven Magi (Dathrohan, Stratholme, 135 healing), Hammer of Revitalization (Isalien, Dire Maul) or Lorespinner (quest "Lethtendris's Web", Alliance).</td></tr>
+      <tr><td class="slot">Off hand</td><td class="pick">Tome of Divine Right</td><td class="src">Mor Grayhoof, Blackrock Spire</td><td><span class="agree split">2 of 3</span></td><td class="why">Only with a one-hander. Penelope's Rose (quest "Kirtonos the Herald", 96%) · Brightly Glowing Stone (King Gordok, Dire Maul)</td></tr>
+      <tr><td class="slot">Wand</td><td class="pick">Wand of Eternal Light</td><td class="src">Blackrock Depths (Secret Safe or Dark Coffer)</td><td><span class="agree split">2 of 5</span></td><td class="why">Torch of Light (Enchanting) · Bonecreeper Stylus (Gandling, Scholomance) · Ritssyn's Wand of Bad Mojo (Rivendare, Stratholme). The wand matters least.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul class="plain">
+    <li><b>Why the lists split.</b> Timesaver and WoW Forever BiS List favor crafted Tailoring pieces. ConquestCapped builds around the Tier 0.5 Virtuous set for its set bonuses. The Forever Era leaves out vendor, reputation and world drop items. MythicSim is a healing sim it calls provisional, with nine drops unconfirmed.</li>
+    <li><b>Safe to chase now.</b> Animated Chain Necklace, Fordring's Seal and Royal Seal of Eldre'Thalas are first on four of five lists, and two of them are quests.</li>
+    <li><b>Buy or commission.</b> Mooncloth Circlet, Shoulders and Gloves, Swarmtender's Footpads, Wisdom of the Timbermaw and Hide of the Wild are all crafted. Truefaith Vestments is Bind on Pickup, so only a tailor can wear it.</li>
+    <li><b>Raid gear.</b> No list has raid drops yet. Timesaver's preview says only nine Onyxia items are datamined and names a raid set, Vestments of Conviction, whose five-piece bonus cuts 1 second off Penance.</li>
+  </ul>
+
+  <h3>Enchants and consumables</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Slot</th><th>Enchant</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td class="slot">Head, Legs</td><td>Arcanum of Focus</td><td class="src">WoW Forever BiS List</td></tr>
+      <tr><td class="slot">Neck</td><td>Enchant Necklace - Healing Power</td><td class="src">WoW Forever BiS List</td></tr>
+      <tr><td class="slot">Chest</td><td>Major Intellect (+10 Intellect)</td><td class="src">Timesaver. WoW Forever BiS List uses a Mystic Rugged Armor Kit.</td></tr>
+      <tr><td class="slot">Wrists</td><td>Healing Power (+24 healing)</td><td class="src">Both</td></tr>
+      <tr><td class="slot">Hands</td><td>Healing Power (+35 healing)</td><td class="src">Timesaver</td></tr>
+      <tr><td class="slot">Feet</td><td>Spirit (+5 Spirit)</td><td class="src">Timesaver</td></tr>
+      <tr><td class="slot">Weapon</td><td>Healing Power (+55 healing), or Mighty Healing Power on a staff</td><td class="src">Timesaver, WoW Forever BiS List</td></tr>
+      <tr><td class="slot">Off hand</td><td>Wisdom (+6 Intellect, +5 Spirit)</td><td class="src">Timesaver</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>Consumables (Timesaver):</b> Flask of Distilled Wisdom, Greater Cleric's Elixir, Greater Mageblood Elixir, Brilliant Mana Oil on your weapon, and Soaring Pamplona for food.</p>
+  <p><b>Stats:</b> healing power first on every list. After that Timesaver ranks Intellect, Spirit, then crit, while WoW Forever BiS List ranks crit, mana per 5, then Intellect.</p>
+</section>
+
+<section id="ui">
+  <h2>UI packs</h2>
+  <p>Four interfaces you can download already built. Addons go in <code>World of Warcraft/_forever_/Interface/AddOns</code>, and you need the file tagged for Forever (1.60.1, interface 16001). Classic Era files will not load. None of these were installed or tested for this page.</p>
+  <div class="note-box">
+    <p><b>Where to start:</b> ForeverUI if you want one download with healer frames and click casting built in. LuckyoneUI on top of ElvUI if you want the clean centered-raid-frame look and don't mind two installs.</p>
+  </div>
+  <div class="ui">
+
+    <article class="pack">
+      <div class="shots">
+        <figure><a href="img/foreverui-full.jpg"><img src="img/foreverui-full.jpg" alt="ForeverUI in the game world: menu bar along the top, action bars at the bottom center, small Tanking, Healing and DPS role grids, minimap and quest tracker on the right" loading="lazy" width="1400" height="787"></a><figcaption>ForeverUI in game. Image via MMonster.</figcaption></figure>
+        <figure><a href="img/foreverui-healer.jpg"><img src="img/foreverui-healer.jpg" alt="ForeverUI Healer settings window with a click-casting keybind list on the left and a spell list on the right" loading="lazy" width="1400" height="787"></a><figcaption>Its Healer window with click-cast bindings. Image via MMonster.</figcaption></figure>
+      </div>
+      <div class="body">
+        <div class="head"><h3>ForeverUI</h3><span class="tag dung">Built for Forever</span><span class="tag disc">Healer frames</span></div>
+        <dl>
+          <dt>What</dt><dd>One addon by Solindius with healer, tank and damage frames, click casting, action bars, nameplates, bags, chat and a quest helper.</dd>
+          <dt>Version</dt><dd>1.0.33, December 2.</dd>
+          <dt>Healer</dt><dd>Healer window with click-cast bindings. A Weakened Soul indicator is on by default, which suits Disc.</dd>
+          <dt>Get it</dt><dd><a href="https://www.curseforge.com/wow/addons/foreverui">CurseForge</a> · <a href="https://ispress.de/foreverui/">Developer site</a> · <a href="https://addons.wago.io/addons/foreverui">Wago</a></dd>
+          <dt>Catch</dt><dd>Newest and least proven of the four. The screenshots show it mid-leveling, not in a raid.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pack">
+      <div class="shots">
+        <figure><a href="img/luckyone-healing.jpg"><img src="img/luckyone-healing.jpg" alt="LuckyoneUI healing layout: a 20-player raid grid centered at the bottom of the screen under the player and target frames, chat bottom left, damage and healing meters bottom right" loading="lazy" width="1400" height="788"></a><figcaption>LuckyoneUI Layout 2: Healing. Captured in Retail. Image by Luckyone.</figcaption></figure>
+      </div>
+      <div class="body">
+        <div class="head"><h3>LuckyoneUI</h3><span class="tag disc">Healing layout</span></div>
+        <dl>
+          <dt>What</dt><dd>A layout pack that runs on ElvUI, with its own damage meter and an in-game installer. Supports Forever since the beta.</dd>
+          <dt>Version</dt><dd>4.29, December 2.</dd>
+          <dt>Healer</dt><dd>"Layout 2: Healing" puts the raid frames in the bottom center, right under your character.</dd>
+          <dt>Install</dt><dd>Install ElvUI first, then LuckyoneUI. In game type <code>/lucky install</code> and pick the healing layout. <code>/lucky config</code> opens options.</dd>
+          <dt>Get it</dt><dd><a href="https://www.curseforge.com/wow/addons/luckyoneui">CurseForge</a> · <a href="https://github.com/Luckyone961/LuckyoneUI">GitHub</a></dd>
+          <dt>Catch</dt><dd>The layouts need ElvUI. Without it only the core features work.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pack">
+      <div class="shots">
+        <figure><a href="img/elvui-healer.jpg"><img src="img/elvui-healer.jpg" alt="ElvUI default healer layout: a 40-player raid grid on the left, five party frames on the right, chat panels in the bottom corners and action bars bottom center" loading="lazy" width="1400" height="788"></a><figcaption>ElvUI default Healer layout. Captured in Retail. Image from tukui.org.</figcaption></figure>
+      </div>
+      <div class="body">
+        <div class="head"><h3>ElvUI</h3><span class="tag disc">Healer layout</span></div>
+        <dl>
+          <dt>What</dt><dd>The standard full interface replacement. Forever support arrived in 16.00 on October 13.</dd>
+          <dt>Version</dt><dd>16.x. Sources quote 16.01 to 16.04, so take whatever tukui.org offers.</dd>
+          <dt>Healer</dt><dd>The setup wizard's Layout step has Melee, Healer and Ranged. Healer gives a 40-player grid.</dd>
+          <dt>Install</dt><dd>Unzip so ElvUI, ElvUI_Libraries and ElvUI_Options sit in the AddOns folder. <code>/ec</code> opens settings, <code>/emove</code> moves frames, <code>/kb</code> sets keybinds.</dd>
+          <dt>Get it</dt><dd><a href="https://tukui.org/elvui">tukui.org</a>. It is not on CurseForge or Wago.</dd>
+          <dt>Catch</dt><dd>Plain out of the box. Most people add a layout pack such as LuckyoneUI.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pack">
+      <div class="shots">
+        <figure><a href="img/ellesmere-unlock.jpg"><img src="img/ellesmere-unlock.jpg" alt="EllesmereUI Unlock Mode showing every movable frame as a labeled box over the game world, with an Anchor to Anything callout" loading="lazy" width="1400" height="788"></a><figcaption>EllesmereUI Unlock Mode, where you drag frames into place. Captured in Retail. Image via MMonster.</figcaption></figure>
+      </div>
+      <div class="body">
+        <div class="head"><h3>EllesmereUI</h3><span class="tag raid">No healer layout</span></div>
+        <dl>
+          <dt>What</dt><dd>A modular suite: action bars, unit and raid frames, nameplates, chat, bags, and a base layout made for Forever.</dd>
+          <dt>Version</dt><dd>10.0.5, December 2.</dd>
+          <dt>Healer</dt><dd>It has raid frames but no healer-specific layout, so you would arrange it yourself in Unlock Mode.</dd>
+          <dt>Install</dt><dd>On first start it asks which modules to load. <code>/eui</code> opens settings, <code>/unlock</code> opens Unlock Mode.</dd>
+          <dt>Get it</dt><dd><a href="https://www.ellesmereui.com/download">ellesmereui.com</a> · <a href="https://www.curseforge.com/wow/addons/ellesmereui">CurseForge</a></dd>
+          <dt>Catch</dt><dd>Best if you like the look and want to build your own layout. OakUI adds one-click profiles for it.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <h3>Raid frames, if you keep your own UI</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Addon</th><th>Forever</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="slot">HealBot Continued</td><td><span class="agree all">Works</span> 26.12.01</td><td class="why">Click healing built in. One guide calls it the easiest for a new healer.</td></tr>
+      <tr><td class="slot">VuhDo</td><td><span class="agree all">Works</span> 3.221</td><td class="why">Frames and click casting together, for people who like to tweak. Type <code>/vd</code>.</td></tr>
+      <tr><td class="slot">Grid2 + Clique</td><td><span class="agree all">Works</span> 4.1.15, 5.1.8</td><td class="why">Grid2 has no click casting of its own, so pair it with Clique.</td></tr>
+      <tr><td class="slot">Cell</td><td><span class="agree split">No</span></td><td class="why">No Forever version. Nucleus is a Cell-style addon that lists Forever.</td></tr>
+      <tr><td class="slot">RedtuzkUI Forever</td><td><span class="agree most">Not for healers</span></td><td class="why">An ElvUI layout port, but its healer layout is disabled.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">Run only one raid frame addon at a time, or hide the default frames.</p>
+</section>
+
+<footer id="sources">
+  <p><b>Sources</b>, read 2026-12-06. Wowhead's guide text and Icy Veins could not be read, so they are linked but not quoted. Parts of ConquestCapped and the MMonster addon guides came from a summary of the page, not its full text.</p>
+  <ul>
+    <li><a href="https://timesaver.gg/guides/wow-forever/priest/discipline/rotation">Timesaver: Disc rotation</a> (Dec 5) and <a href="https://timesaver.gg/tools/wow-forever/bis/priest/discipline">pre-raid BiS</a> (Dec 1)</li>
+    <li><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-discipline-priest-rotation/">ConquestCapped: Disc rotation</a> and <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-discipline-priest-bis/">pre-raid BiS</a> (Dec 1)</li>
+    <li><a href="https://wowforeverbislist.com/preraid/priest/discipline/">WoW Forever BiS List: Disc pre-raid</a> (Dec 6)</li>
+    <li><a href="https://theforeverera.com/en/bis/priest/discipline/pre-raid/">The Forever Era: Disc pre-raid BiS</a> (Dec 2)</li>
+    <li><a href="https://mythicsim.com/wow-forever/bis/discipline-priest">MythicSim: Disc BiS</a> (provisional)</li>
+    <li>Macros: <a href="https://endgametools.com/en/wow-forever/news/wow-forever-priest-macros">Endgame Tools</a> (Nov 14), <a href="https://eternadex.com/en/makros/priester/">Eternadex</a>, <a href="https://wowclassicforever.info/macros/priest/">WoW Classic Forever</a></li>
+    <li>UI packs: <a href="https://mmonster.co/wow-forever/guides/addons/ui">MMonster: best UI addons</a> (Dec 2), <a href="https://tukui.org/elvui">tukui.org</a>, <a href="https://github.com/Luckyone961/LuckyoneUI">LuckyoneUI on GitHub</a></li>
+    <li>Raid frames: <a href="https://wowforeveraddons.com/articles/best-healer-addons-wow-forever">WoW Forever Addons: healer addons</a>, <a href="https://theforeverguides.com/addons/raid-frames/">The Forever Guides: raid frames</a></li>
+    <li>Screenshots belong to their authors: tukui.org (ElvUI), Luckyone (LuckyoneUI), MMonster (ForeverUI, EllesmereUI).</li>
+  </ul>
+</footer>
+</main>
+
+<script>
+(function () {
+  function fallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  document.querySelectorAll(".macro .copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.closest(".macro").querySelector("pre").textContent.trim();
+      function done(ok) {
+        btn.textContent = ok ? "Copied" : "Select and copy";
+        btn.classList.toggle("done", ok);
+        setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+      } else { done(fallback(text)); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
