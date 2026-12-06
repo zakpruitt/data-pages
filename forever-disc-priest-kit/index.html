@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<meta name="description" content="WoW Forever Disc priest kit: which guide to follow, tank and off-tank healing priorities, copyable macros, a pre-raid gear list compared across five sites, and four ready-made UI packs with screenshots.">
+<meta name="description" content="WoW Forever Disc priest kit: which guide to follow, tank and off-tank healing priorities, Heal and downranking math for level 60, copyable macros, a pre-raid gear list compared across five sites, and four ready-made UI packs with screenshots.">
 <meta name="created" content="2026-12-06">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -130,7 +130,7 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 <header>
   <div class="eyebrow">WoW Forever · Level 60 · Discipline Priest · Checked 2026-12-06</div>
   <h1>Forever Disc Priest Kit</h1>
-  <p class="lede">Which guide to follow, what to press on the tank and on everyone else, macros to copy, a pre-raid gear list built from five current lists, and four ready-made UIs with screenshots.</p>
+  <p class="lede">Which guide to follow, what to press on the tank and on everyone else, which spell ranks to keep at 60, macros to copy, a pre-raid gear list built from five current lists, and four ready-made UIs with screenshots.</p>
   <div class="note-box">
     <p><b>Read this first.</b> Raids open December 9 and nobody has raided at 60 yet, so the gear lists are pre-raid only and the sources still disagree on many slots. Where they do, the table shows the split. Quests, keys and the Onyxia attunement are on the <a href="../forever-disc-priest-prep/">Disc Priest Prep page</a>.</p>
   </div>
@@ -139,6 +139,7 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 <nav class="jump" aria-label="Sections">
   <a href="#follow">Who to follow</a>
   <a href="#heal">What to press</a>
+  <a href="#ranks">Heal and downranking</a>
   <a href="#macros">Macros</a>
   <a href="#gear">Gear</a>
   <a href="#ui">UI packs</a>
@@ -203,16 +204,92 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
   <ul class="plain">
     <li><b>The guide stops at two cases.</b> Timesaver only covers four or five people hurt and someone in urgent danger. The lines marked "our reading" apply its own rules to the cases it skips.</li>
     <li><b>Group damage is Disc's weak spot.</b> Timesaver says to shield the people who drop fastest and save your mana for that. A damage dealer at 80% with a Renew is fine.</li>
-    <li><b>Keep three ranks of Greater Heal on your bars.</b> Ranks learned more than 18 levels below you are penalized, so keep the current rank and the two or three before it.</li>
+    <li><b>Keep three ranks of Greater Heal on your bars</b> and none of Heal once you are 60. The <a href="#ranks">next section</a> has the ranks and the math.</li>
     <li><b>Inner Focus</b> is a mana saver for Greater Heal or Prayer of Healing, not an emergency button. Timesaver says to use it often; ConquestCapped lists a 3 minute cooldown.</li>
   </ul>
+</section>
+
+<section id="ranks">
+  <h2>Heal and downranking</h2>
+  <p><b>Heal is a leveling spell.</b> It stops at rank 4, learned at level 34, and Forever cuts the healing power bonus on ranks you learned long ago. At 60 every rank of Heal is smaller and worse per mana than rank 1 Greater Heal, so take it off your bars.</p>
+
+  <div class="cols">
+    <div class="panel disc">
+      <div><span class="tag disc">The rule</span></div>
+      <h3>Full bonus for 17 levels, then 5% a level</h3>
+      <p>A rank keeps all of its healing power bonus until you are 17 levels past the level you learned it. After that it loses 5 points per level, down to a floor of 10%. Base healing and mana cost never change.</p>
+      <p><b>At 60: ranks learned at 43 or later are full strength.</b></p>
+      <p class="small">Blizzard confirmed a penalty in the October beta notes but never published the formula. This version is ForeverChanges' and it fits DoubleZug's level 60 measurements: ranks learned at 44 kept 100%, 38 kept 75%, 32 kept 45%, 26 kept 15%, and 20 and under kept about 10%.</p>
+    </div>
+    <div class="panel dung">
+      <div><span class="tag dung">Heal's life</span></div>
+      <ol class="prio">
+        <li><b>Level 16 to 39:</b> your main cast heal.</li>
+        <li><b>Level 40 to 51:</b> a fine small heal next to Greater Heal. Rank 4 keeps its full bonus until 51.</li>
+        <li><b>Level 52 to 59:</b> loses 5% of its bonus each level. Start swapping it for rank 1 Greater Heal.</li>
+        <li><b>Level 60:</b> rank 4 keeps 55%, rank 3 keeps 25%, ranks 1 and 2 keep 10%. Drop it.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Heal against Greater Heal at 60</h3>
+  <p class="small">With 500 healing power, no talents, average non-crit heal. Talents cut the cost of both spells equally, so the order holds.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Spell</th><th>Learned</th><th>Mana</th><th>Bonus kept</th><th>Heals for</th><th>Healing per mana</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td class="slot">Heal 1</td><td>16</td><td>155</td><td><span class="agree split">10%</span></td><td>323</td><td>2.08</td><td class="why">Nothing</td></tr>
+      <tr><td class="slot">Heal 2</td><td>22</td><td>205</td><td><span class="agree split">10%</span></td><td>433</td><td>2.11</td><td class="why">Nothing</td></tr>
+      <tr><td class="slot">Heal 3</td><td>28</td><td>255</td><td><span class="agree split">25%</span></td><td>650</td><td>2.55</td><td class="why">Nothing</td></tr>
+      <tr><td class="slot">Heal 4</td><td>34</td><td>305</td><td><span class="agree most">55%</span></td><td>910</td><td>2.98</td><td class="why">Nothing at 60. Greater Heal 1 heals 36% more for 21% more mana.</td></tr>
+      <tr><td class="slot">Greater Heal 1</td><td>40</td><td>370</td><td><span class="agree most">85%</span></td><td>1,234</td><td>3.34</td><td class="why">Small top-off. This is your new Heal.</td></tr>
+      <tr><td class="slot">Greater Heal 2</td><td>46</td><td>455</td><td><span class="agree all">100%</span></td><td>1,556</td><td>3.42</td><td class="why">Lowest rank at full strength.</td></tr>
+      <tr><td class="slot">Greater Heal 3</td><td>52</td><td>545</td><td><span class="agree all">100%</span></td><td>1,864</td><td>3.42</td><td class="why">Medium hit on the tank.</td></tr>
+      <tr><td class="slot">Greater Heal 4</td><td>58</td><td>655</td><td><span class="agree all">100%</span></td><td>2,226</td><td>3.40</td><td class="why">Only 7% smaller than rank 5. Skip it.</td></tr>
+      <tr><td class="slot">Greater Heal 5</td><td>60</td><td>710</td><td><span class="agree all">100%</span></td><td>2,388</td><td>3.36</td><td class="why">Big hits, and whenever the tank is in trouble.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>What downranking is for now</h3>
+  <ul class="plain">
+    <li><b>It no longer saves mana per point healed.</b> Greater Heal ranks 1 to 5 all land between 3.3 and 3.4 healing per mana. In old Classic the low ranks were far cheaper per point. That is gone.</li>
+    <li><b>It saves mana by not overhealing.</b> A 2,400 heal on a tank missing 1,300 wastes almost half of 710 mana. Rank 1 fills the same hole for 370. Pick the rank that matches the hole.</li>
+    <li><b>Lower ranks heal slower.</b> Every rank has the same cast time, so rank 1 gives about half the healing per second of rank 5. When the tank is dropping, cast the top rank.</li>
+    <li><b>DoubleZug's sim agrees it is a small edge.</b> His downranked Renew filler line scores 951 effective healing per second against 948 for max rank. Good rank choice is worth having, but it will not carry you.</li>
+    <li><b>Ignore calculators that say rank 1 wins.</b> RankedBoost and ForeverDB show rank 1 Heal and rank 1 Renew as the best per mana, but they apply no level penalty. DoubleZug's level 60 tests show the penalty is real.</li>
+  </ul>
+
+  <h3>Ranks to keep on your bars at 60</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Spell</th><th>Keep</th><th>Why</th><th>Drop</th></tr></thead>
+    <tbody>
+      <tr><td class="slot">Greater Heal</td><td><b>5, 3 and 1</b></td><td class="why">Roughly 2,400, 1,850 and 1,250 at 500 healing power. Three sizes cover most holes. Use 2 in place of 1 if you want everything at full strength.</td><td class="why">Rank 4</td></tr>
+      <tr><td class="slot">Heal</td><td>None</td><td class="why">See the table above.</td><td class="why">All four</td></tr>
+      <tr><td class="slot">Renew</td><td><b>10</b>, and <b>7</b> if you have a spare button</td><td class="why">Rank 10 on the tank: 1,330 for 410 mana. Rank 7 (learned at 44) is the cheapest full-strength rank: 870 for 250 mana, the best healing per mana of any Renew. Use it on a damage dealer who is slightly low.</td><td class="why">Ranks 1 to 6</td></tr>
+      <tr><td class="slot">Flash Heal</td><td><b>7</b></td><td class="why">Ranks 5, 6 and 7 are all about 2.8 per mana, and Flash Heal is your emergency button, so take the biggest.</td><td class="why">Ranks 1 to 4</td></tr>
+      <tr><td class="slot">Power Word: Shield</td><td><b>10</b>, and <b>1</b></td><td class="why">Shields barely scale with healing power (10%), so the penalty hardly matters. Rank 1 costs 45 mana before talents and still applies Weakened Soul, which turns on Renewed Hope's 10% crit. Max rank when the absorb matters, rank 1 when you only want the debuff.</td><td class="why">The rest</td></tr>
+      <tr><td class="slot">Prayer of Healing</td><td><b>5</b></td><td class="why">Rank 4 is also learned at 60 and heals less per mana. Lower ranks save nothing.</td><td class="why">Ranks 1 to 4</td></tr>
+      <tr><td class="slot">Lesser Heal</td><td>None</td><td class="why">Keeps 10% at 60.</td><td class="why">All three</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Before 60</h3>
+  <p>Subtract 17 from your level. Any rank learned at that level or later is at full strength. At 50 that is ranks learned at 33 and up, so Heal 4 and every Greater Heal rank are fine.</p>
+
+  <div class="note-box">
+    <p><b>How sure is this?</b> The 5% per level slope and the 10% floor come from DoubleZug's in-game tests at 60 on Renew, Flash Heal and Power Word: Shield. Heal and Greater Heal were not tested directly, so their numbers above apply the same rule. Sources differ by a level or two on where the penalty starts (16, 17 or 18 levels), which only moves ranks learned at 42 to 44, such as Renew 7. To check it yourself, cast Renew 6 and Renew 7 with your gear on and off and compare how much each one grows.</p>
+    <p>Blizzard's notes also say procs are reduced on ranks far below your level, so rank 1 spells are poor for fishing procs too.</p>
+  </div>
 </section>
 
 <section id="macros">
   <h2>Macros</h2>
   <p>Every heal uses the same order: the friendly player under your cursor, then your friendly target, then you. Hover a raid frame and press the key. Text is copied as three guide sites print it unless marked as ours.</p>
   <div class="note-box">
-    <p><b>Before you rely on these:</b> one of the three sites says mouseover and modifier conditions are not all verified on the live client, so test each on a party frame. None of the sites shows whether rank syntax such as "Greater Heal(Rank 3)" works in Forever, so drag lower ranks from the spellbook instead. Two guides also say Forever's built-in raid frames already do click casting, which may replace most of these.</p>
+    <p><b>Before you rely on these:</b> one of the three sites says mouseover and modifier conditions are not all verified on the live client, so test each on a party frame. None of the sites shows whether rank syntax such as "Greater Heal(Rank 3)" works in Forever, so for the lower ranks in the section above, drag them from the spellbook instead. Two guides also say Forever's built-in raid frames already do click casting, which may replace most of these.</p>
   </div>
 
   <h3>Heals</h3>
@@ -451,6 +528,7 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
     <li><a href="https://wowforeverbislist.com/preraid/priest/discipline/">WoW Forever BiS List: Disc pre-raid</a> (Dec 6)</li>
     <li><a href="https://theforeverera.com/en/bis/priest/discipline/pre-raid/">The Forever Era: Disc pre-raid BiS</a> (Dec 2)</li>
     <li><a href="https://mythicsim.com/wow-forever/bis/discipline-priest">MythicSim: Disc BiS</a> (provisional)</li>
+    <li>Downranking: <a href="https://docs.google.com/spreadsheets/d/19SaCaDQJzhMFL-nIW4ryzFwI53FmsnDvaxRfLbvM-CE/edit">DoubleZug's Forever Priest 1.0 sheet</a> ("downranking stuff" and "Datamined Changes" tabs, read Dec 6), <a href="https://foreverchanges.pro/downranking">ForeverChanges</a> (the rule), <a href="https://rankedboost.com/world-of-warcraft/forever/downranking/priest/">RankedBoost</a> and <a href="https://wowforever.wclbox.com/en/fashu/priest/priest-heal">WCLBox</a> (rank costs and base healing). The per-rank numbers are our arithmetic from those inputs.</li>
     <li>Macros: <a href="https://endgametools.com/en/wow-forever/news/wow-forever-priest-macros">Endgame Tools</a> (Nov 14), <a href="https://eternadex.com/en/makros/priester/">Eternadex</a>, <a href="https://wowclassicforever.info/macros/priest/">WoW Classic Forever</a></li>
     <li>UI packs: <a href="https://mmonster.co/wow-forever/guides/addons/ui">MMonster: best UI addons</a> (Dec 2), <a href="https://tukui.org/elvui">tukui.org</a>, <a href="https://github.com/Luckyone961/LuckyoneUI">LuckyoneUI on GitHub</a></li>
     <li>Raid frames: <a href="https://wowforeveraddons.com/articles/best-healer-addons-wow-forever">WoW Forever Addons: healer addons</a>, <a href="https://theforeverguides.com/addons/raid-frames/">The Forever Guides: raid frames</a></li>
