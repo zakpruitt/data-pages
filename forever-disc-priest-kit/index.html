@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<meta name="description" content="WoW Forever Disc priest kit: which guide to follow, tank and off-tank healing priorities, Heal and downranking math for level 60, copyable macros, a pre-raid gear list compared across five sites, and four ready-made UI packs with screenshots.">
+<meta name="description" content="WoW Forever Disc priest kit: which guide to follow, tank and off-tank healing priorities, Heal and downranking math for level 60, copyable macros, a pre-raid gear list compared across five sites, and ready-made UI packs and healing frames with screenshots.">
 <meta name="created" content="2026-12-06">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -112,6 +112,7 @@ td.pick { min-width: 170px; }
 .pack .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1px; background: var(--line); }
 .pack figure { margin: 0; background: var(--surface); display: grid; }
 .pack img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.pack img.fit { aspect-ratio: auto; object-fit: contain; }
 .pack figcaption { font-size: 12px; color: var(--muted); padding: 6px 12px; }
 .pack .body { padding: 14px 16px 16px; display: grid; gap: 10px; }
 .pack .head { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: baseline; }
@@ -391,7 +392,7 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 <pre>#showtooltip Prayer of Healing
 /cast Inner Focus
 /cast [@mouseover,help,nodead][help,nodead][@player] Prayer of Healing</pre>
-      <p>Prayer of Healing costs 1,070 mana, so the free cast saves the most here.</p></div>
+      <p>Prayer of Healing rank 4 costs 1,030 mana, so the free cast saves the most here.</p></div>
     <div class="macro"><div class="top"><h3>Mana potion, Shift for rune</h3><button class="copy" type="button">Copy</button></div>
 <pre>#showtooltip
 /use [mod:shift] Dark Rune; Major Mana Potion</pre>
@@ -455,9 +456,9 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 
 <section id="ui">
   <h2>UI packs</h2>
-  <p>Four interfaces you can download already built. Addons go in <code>World of Warcraft/_forever_/Interface/AddOns</code>, and you need the file tagged for Forever (1.60.1, interface 16001). Classic Era files will not load. None of these were installed or tested for this page.</p>
+  <p>Interfaces you can download already built, starting with four full packs. Addons go in <code>World of Warcraft/_forever_/Interface/AddOns</code>, and you need the file tagged for Forever (1.60.1, interface 16001). Classic Era files will not load. None of these were installed or tested for this page.</p>
   <div class="note-box">
-    <p><b>Where to start:</b> ForeverUI if you want one download with healer frames and click casting built in. LuckyoneUI on top of ElvUI if you want the clean centered-raid-frame look and don't mind two installs.</p>
+    <p><b>Where to start:</b> ForeverUI if you want one download with healer frames and click casting built in. LuckyoneUI on top of ElvUI if you want the clean centered-raid-frame look and don't mind two installs. If you like your current interface and only want better healing frames, take HealKit or Forever Unit Frames from the lists further down.</p>
   </div>
   <div class="ui">
 
@@ -465,13 +466,15 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
       <div class="shots">
         <figure><a href="img/foreverui-full.jpg"><img src="img/foreverui-full.jpg" alt="ForeverUI in the game world: menu bar along the top, action bars at the bottom center, small Tanking, Healing and DPS role grids, minimap and quest tracker on the right" loading="lazy" width="1400" height="787"></a><figcaption>ForeverUI in game. Image via MMonster.</figcaption></figure>
         <figure><a href="img/foreverui-healer.jpg"><img src="img/foreverui-healer.jpg" alt="ForeverUI Healer settings window with a click-casting keybind list on the left and a spell list on the right" loading="lazy" width="1400" height="787"></a><figcaption>Its Healer window with click-cast bindings. Image via MMonster.</figcaption></figure>
+        <figure><a href="img/foreverui-healer-preview.jpg"><img class="fit" src="img/foreverui-healer-preview.jpg" alt="ForeverUI Healer settings: health bar style, texture and colour options on the left and a live preview of fourteen healer frames on the right with health percentages, aggro borders and Dead and Offline states" loading="lazy" width="1400" height="1249"></a><figcaption>Healer frame settings with a live preview of the frames. Image by Solindius, via CurseForge.</figcaption></figure>
       </div>
       <div class="body">
         <div class="head"><h3>ForeverUI</h3><span class="tag dung">Built for Forever</span><span class="tag disc">Healer frames</span></div>
         <dl>
           <dt>What</dt><dd>One addon by Solindius with healer, tank and damage frames, click casting, action bars, nameplates, bags, chat and a quest helper.</dd>
           <dt>Version</dt><dd>1.0.33, December 2.</dd>
-          <dt>Healer</dt><dd>Healer window with click-cast bindings. A Weakened Soul indicator is on by default, which suits Disc.</dd>
+          <dt>Healer</dt><dd>Healer window with click-cast bindings on any mouse button and modifier. A Weakened Soul indicator is on by default, which suits Disc. Its listing also names timers for your heals over time, incoming heals and shields, dispellable debuffs, a Buff Watch for missing buffs, and up to ten extra panels such as one for tanks. "Show spell ranks" lets you bind lower ranks, which fits the <a href="#ranks">downranking section</a>.</dd>
+          <dt>Healer only</dt><dd><code>/fui only heal</code> turns off every other module and keeps just the healing frames, so you can use them inside another interface. <code>/fui frames</code> opens frame settings.</dd>
           <dt>Get it</dt><dd><a href="https://www.curseforge.com/wow/addons/foreverui">CurseForge</a> · <a href="https://ispress.de/foreverui/">Developer site</a> · <a href="https://addons.wago.io/addons/foreverui">Wago</a></dd>
           <dt>Catch</dt><dd>Newest and least proven of the four. The screenshots show it mid-leveling, not in a raid.</dd>
         </dl>
@@ -530,6 +533,101 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
     </article>
   </div>
 
+  <h3>More packs that ship healing frames</h3>
+  <p>Added December 6. These either are a full interface with healer frames inside, or a frame set that replaces the party and raid frames in one install. Not installed or tested for this page.</p>
+  <div class="ui">
+
+    <article class="pack">
+      <div class="shots">
+        <figure><a href="img/fuf-raid.jpg"><img class="fit" src="img/fuf-raid.jpg" alt="Forever Unit Frames raid grid sorted into Tank, Healer and Damage columns, class-colored cells with health numbers, a red aggro border on one tank and shield icons on several players" loading="lazy" width="1110" height="351"></a><figcaption>Forever Unit Frames raid grid, sorted by role. Image by StephanTxC, via CurseForge.</figcaption></figure>
+      </div>
+      <div class="body">
+        <div class="head"><h3>Forever Unit Frames</h3><span class="tag dung">Built for Forever</span><span class="tag disc">Healer frames</span></div>
+        <dl>
+          <dt>What</dt><dd>A full unit frame replacement in the style of Shadowed Unit Frames: player, target, focus, pet, party, and raid frames for 10, 20 and 40.</dd>
+          <dt>Version</dt><dd>0.81.3, November 26.</dd>
+          <dt>Healer</dt><dd>Click casting with up to 40 mouse combinations. Up to five corner indicators for your own heals over time and shields, set by spell name. A shield watch that names Power Word: Shield. Incoming heals in the health bar, dispel borders, range fading.</dd>
+          <dt>Install</dt><dd>A setup wizard asks for role, look and click casting. <code>/fuf</code> opens options, <code>/fuf unlock</code> moves frames, and test mode lets you set up without a group.</dd>
+          <dt>Get it</dt><dd><a href="https://www.curseforge.com/wow/addons/forever-unit-frames">CurseForge</a></dd>
+          <dt>Catch</dt><dd>Frames only. It does not touch action bars, bags or chat. The page does not name Weakened Soul, so you would add it as a corner indicator yourself.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pack">
+      <div class="shots">
+        <figure><a href="img/toxiui-raid.jpg"><img src="img/toxiui-raid.jpg" alt="ToxiUI layout: a 40-player raid grid of small dark cells on the left side of the screen, player and target bars either side of a compact action bar at the bottom center, minimap top right" loading="lazy" width="1400" height="788"></a><figcaption>ToxiUI with its raid frames. The capture looks like Retail; the page does not say. Image by Toxi, via CurseForge.</figcaption></figure>
+      </div>
+      <div class="body">
+        <div class="head"><h3>ToxiUI</h3><span class="tag disc">Raid frames included</span></div>
+        <dl>
+          <dt>What</dt><dd>A complete ElvUI edit with three themes (Gradient, Dark, Standard), its own installer and a top info bar. Forever support arrived in 7.6.0 on November 5.</dd>
+          <dt>Version</dt><dd>7.6.4, November 23.</dd>
+          <dt>Healer</dt><dd>Comes with styled party and raid frames. The page does not describe a healer-specific layout, so expect to move the raid frames yourself with <code>/emove</code>. Click casting comes from ElvUI or Clique.</dd>
+          <dt>Install</dt><dd>Install ElvUI, then ToxiUI. Its installer opens on login. If the ElvUI installer opens first, type <code>/reload</code> and skip it. The author recommends a clean profile, so back up your WTF folder.</dd>
+          <dt>Get it</dt><dd><a href="https://www.curseforge.com/wow/addons/toxiui">CurseForge</a></dd>
+          <dt>Catch</dt><dd>Needs ElvUI. A look-first pack: LuckyoneUI is the better pick if you want the healing layout done for you.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pack">
+      <div class="shots">
+        <figure><a href="img/flexui-horde.jpg"><img src="img/flexui-horde.jpg" alt="Forever Flex UI Horde layout: two stacked twelve-slot action bars at the bottom center flanked by wind rider artwork, slim progress bars along the bottom edge, round minimap top right" loading="lazy" width="1400" height="788"></a><figcaption>Forever Flex UI, Horde layout. This shows the interface, not the healing frames: the author publishes no in-game picture of Forever Heal. Image from kowarek.de.</figcaption></figure>
+      </div>
+      <div class="body">
+        <div class="head"><h3>Forever Flex UI + Forever Heal</h3><span class="tag dung">Built for Forever</span><span class="tag disc">Click healing add-on</span></div>
+        <dl>
+          <dt>What</dt><dd>Flex UI restyles the default interface with compact bars and faction artwork, and lets you move, scale or hide each element. Forever Heal is its healer add-on.</dd>
+          <dt>Version</dt><dd>Flex UI 1.5.5 and Forever Heal 1.4.1 are the approved files. Newer builds are in review.</dd>
+          <dt>Healer</dt><dd>Forever Heal adds click casting to the player, party and raid frames you already have: five mouse buttons with Shift, Ctrl and Alt. It also adds a separate movable frame for each raid tank, a group buff planner, dispel hints and range checks.</dd>
+          <dt>Install</dt><dd>Three addons: Forever Hub, Forever Flex UI, then Forever Heal. <code>/fheal</code> opens healing options. "Restore Blizzard UI" puts the default interface back.</dd>
+          <dt>Get it</dt><dd><a href="https://www.curseforge.com/wow/addons/forever-flex-ui">Flex UI</a> · <a href="https://www.curseforge.com/wow/addons/forever-heal">Forever Heal</a> · <a href="https://www.curseforge.com/wow/addons/forever-hub">Forever Hub</a> · <a href="https://kowarek.de/wow-addons/forever-heal/">Developer site</a></dd>
+          <dt>Catch</dt><dd>It keeps the default-style frames, so there is no compact grid. Flex UI and ForeverUI both use <code>/fui</code>, so do not run them together. The buff planner examples are all paladin blessings and the page names no priest spells.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <h3>Healing frames you can add to any UI</h3>
+  <p>Two newer healer frame addons made for Forever, with click casting built in. Either one sits on top of whatever interface you pick.</p>
+  <div class="ui">
+
+    <article class="pack">
+      <div class="shots">
+        <figure><a href="img/healkit-raid.jpg"><img src="img/healkit-raid.jpg" alt="HealKit raid frames: four columns of class-colored cells in bronze trim with a narrow pet column on the right, a red aggro border on one tank, faded cells for players out of range, and buff and debuff icons in the corners" loading="lazy" width="1400" height="785"></a><figcaption>HealKit raid frames with a pet column. Image by OzwaldTinker, via CurseForge.</figcaption></figure>
+      </div>
+      <div class="body">
+        <div class="head"><h3>HealKit</h3><span class="tag dung">Built for Forever</span><span class="tag disc">Healer frames</span></div>
+        <dl>
+          <dt>What</dt><dd>Party and raid frames for up to 40 in the bronze trim of Forever's own player frame, with click casting and a Quick Buff button.</dd>
+          <dt>Version</dt><dd>1.21.0, December 6.</dd>
+          <dt>Healer</dt><dd>Priests get heals bound to the mouse buttons on first login. Shows your Renew, a Power Word: Shield icon with a timer, incoming heals in green, overheal, glows for debuffs you can dispel, and fades players out of range.</dd>
+          <dt>Install</dt><dd><code>/kit</code> opens setup. <code>/kit toggle</code> hides or shows the frames.</dd>
+          <dt>Get it</dt><dd><a href="https://www.curseforge.com/wow/addons/healkit">CurseForge</a></dd>
+          <dt>Catch</dt><dd>No profile import or export is mentioned. Weakened Soul is not named.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="pack">
+      <div class="shots">
+        <figure><a href="img/healmeup-raid.jpg"><img class="fit" src="img/healmeup-raid.jpg" alt="HealMeUp Forever panels: separate Tanks and Healers rows, five group columns of class-colored cells with health percentages, green POISON highlights on several players, a Pets panel and a Raid tools panel with ready check, pull timer and raid markers" loading="lazy" width="784" height="551"></a><figcaption>HealMeUp Forever with tank, healer, group and pet panels. Image by Azulthor, via CurseForge.</figcaption></figure>
+      </div>
+      <div class="body">
+        <div class="head"><h3>HealMeUp Forever</h3><span class="tag dung">Built for Forever</span><span class="tag disc">Healer frames</span></div>
+        <dl>
+          <dt>What</dt><dd>Click-to-heal frames with separate Tanks, Healers, Pets and Spotlight panels, from solo to 40 players.</dd>
+          <dt>Version</dt><dd>1.1.1, November 26.</dd>
+          <dt>Healer</dt><dd>Mouse buttons, wheel and keyboard keys cast on the player under the cursor. Renew timers, shields and incoming heals on the bar, and dispellable debuffs glow with the type written on the frame. Profiles switch by group size and export as one line of text.</dd>
+          <dt>Install</dt><dd>A wizard opens on a healing spec and suggests bindings. <code>/hmu</code> opens config, <code>/hmu preset healer</code> applies the healer preset, <code>/hmu test 20</code> shows a fake raid.</dd>
+          <dt>Get it</dt><dd><a href="https://www.curseforge.com/wow/addons/healmeup-forever">CurseForge</a></dd>
+          <dt>Catch</dt><dd>Busier than HealKit. Weakened Soul is not named, though it lets you add tracked buffs with <code>/hmu track add</code>.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
   <h3>Raid frames, if you keep your own UI</h3>
   <div class="tw">
   <table>
@@ -538,6 +636,8 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
       <tr><td class="slot">HealBot Continued</td><td><span class="agree all">Works</span> 26.12.01</td><td class="why">Click healing built in. One guide calls it the easiest for a new healer.</td></tr>
       <tr><td class="slot">VuhDo</td><td><span class="agree all">Works</span> 3.221</td><td class="why">Frames and click casting together, for people who like to tweak. Type <code>/vd</code>.</td></tr>
       <tr><td class="slot">Grid2 + Clique</td><td><span class="agree all">Works</span> 4.1.15, 5.1.8</td><td class="why">Grid2 has no click casting of its own, so pair it with Clique.</td></tr>
+      <tr><td class="slot">HealingForever</td><td><span class="agree all">Works</span> 1.1.93 beta</td><td class="why">Adds click casting and dispel indicators to the default party and raid frames without replacing them. Opens from its minimap button.</td></tr>
+      <tr><td class="slot">Built-in frames</td><td><span class="agree all">Works</span></td><td class="why">No addon. Open Edit Mode (<code>/editmode</code>), click the party frames, tick "Use Raid-Style Party Frames" and save as a new layout. Dispel and class colour options are under Options, Gameplay, Interface, Raid Frames.</td></tr>
       <tr><td class="slot">Cell</td><td><span class="agree split">No</span></td><td class="why">No Forever version. Nucleus is a Cell-style addon that lists Forever.</td></tr>
       <tr><td class="slot">RedtuzkUI Forever</td><td><span class="agree most">Not for healers</span></td><td class="why">An ElvUI layout port, but its healer layout is disabled.</td></tr>
     </tbody>
@@ -556,9 +656,9 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
     <li><a href="https://mythicsim.com/wow-forever/bis/discipline-priest">MythicSim: Disc BiS</a> (provisional)</li>
     <li>Downranking: <a href="https://docs.google.com/spreadsheets/d/19SaCaDQJzhMFL-nIW4ryzFwI53FmsnDvaxRfLbvM-CE/edit">DoubleZug's Forever Priest 1.0 sheet</a> (spell calculator, "downranking stuff" and "Datamined Changes" tabs, read Dec 6; the per-rank table is copied from the spell calculator), <a href="https://foreverchanges.pro/downranking">ForeverChanges</a> (a second version of the rule, one level kinder), <a href="https://rankedboost.com/world-of-warcraft/forever/downranking/priest/">RankedBoost</a> and <a href="https://wowforever.wclbox.com/en/fashu/priest/priest-heal">WCLBox</a> (Heal rank costs and base healing). The Heal rows are our arithmetic from those inputs.</li>
     <li>Macros: <a href="https://endgametools.com/en/wow-forever/news/wow-forever-priest-macros">Endgame Tools</a> (Nov 14), <a href="https://eternadex.com/en/makros/priester/">Eternadex</a>, <a href="https://wowclassicforever.info/macros/priest/">WoW Classic Forever</a></li>
-    <li>UI packs: <a href="https://mmonster.co/wow-forever/guides/addons/ui">MMonster: best UI addons</a> (Dec 2), <a href="https://tukui.org/elvui">tukui.org</a>, <a href="https://github.com/Luckyone961/LuckyoneUI">LuckyoneUI on GitHub</a></li>
+    <li>UI packs: <a href="https://mmonster.co/wow-forever/guides/addons/ui">MMonster: best UI addons</a> (Dec 2), <a href="https://tukui.org/elvui">tukui.org</a>, <a href="https://github.com/Luckyone961/LuckyoneUI">LuckyoneUI on GitHub</a>. Added Dec 6 from each addon's CurseForge page (Forever Unit Frames, ToxiUI, HealKit, HealMeUp Forever, HealingForever), <a href="https://kowarek.de/wow-addons/forever-heal/">kowarek.de</a> (Flex UI and Forever Heal), <a href="https://warperia.com/addon-forever/foreverui/">Warperia</a> (ForeverUI healer features) and <a href="https://wowforeveraddons.com/articles/raid-style-party-frames-wow-forever">WoWForeverAddons</a> (built-in raid-style frames).</li>
     <li>Raid frames: <a href="https://wowforeveraddons.com/articles/best-healer-addons-wow-forever">WoW Forever Addons: healer addons</a>, <a href="https://theforeverguides.com/addons/raid-frames/">The Forever Guides: raid frames</a></li>
-    <li>Screenshots belong to their authors: tukui.org (ElvUI), Luckyone (LuckyoneUI), MMonster (ForeverUI, EllesmereUI).</li>
+    <li>Screenshots belong to their authors: tukui.org (ElvUI), Luckyone (LuckyoneUI), MMonster (ForeverUI, EllesmereUI), Solindius (ForeverUI frame settings), StephanTxC (Forever Unit Frames), Toxi (ToxiUI), kowarek.de (Forever Flex UI), OzwaldTinker (HealKit), Azulthor (HealMeUp Forever).</li>
   </ul>
 </footer>
 </main>
