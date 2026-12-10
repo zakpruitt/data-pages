@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<meta name="description" content="WoW Forever Disc priest talent builds from the first night of Warcraft Logs raid rankings: the most popular builds, talent pick rates, and the builds behind the top HPS parses.">
+<meta name="description" content="WoW Forever Disc priest talent builds from the first night of Warcraft Logs raid rankings: the most popular builds, talent pick rates, Twilight Focus against Improved Renew, and the builds behind the top HPS parses.">
 <meta name="created" content="2026-12-09">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -166,7 +166,7 @@ td.boss { font-weight: 600; white-space: nowrap; }
 </header>
 
 <nav class="jump" aria-label="Sections">
-  <a href="#short">Short answer</a><a href="#popular">Most popular</a><a href="#rates">Talent pick rates</a><a href="#top">Top HPS parses</a><a href="#topbuilds">Top parse builds</a><a href="#matter">Does it matter?</a><a href="#method">Method</a>
+  <a href="#short">Short answer</a><a href="#popular">Most popular</a><a href="#rates">Talent pick rates</a><a href="#tfir">Twilight Focus or Renew</a><a href="#top">Top HPS parses</a><a href="#topbuilds">Top parse builds</a><a href="#matter">Does it matter?</a><a href="#method">Method</a>
 </nav>
 
 <section id="short">
@@ -228,6 +228,47 @@ td.boss { font-weight: 600; white-space: nowrap; }
   </ul>
 </section>
 
+<section id="tfir">
+  <h2>Twilight Focus or Improved Renew</h2>
+  <p class="lede">Both cost 3 points in the first Holy row, and a 31 / 20 build has room for one. Improved Renew is the better default. Twilight Focus only pays on fights where you get hit a lot, or if you barely cast Renew.</p>
+  <div class="cols">
+    <article class="panel raid">
+      <span class="tag raid">Improved Renew · 121 priests</span>
+      <h3>About 3% more healing, every fight</h3>
+      <p>It adds 15% to Renew. In parses that take it, Renew is 22% of all healing on average, so the talent is worth about 3% of total healing. In top-quarter parses Renew is 29%, which makes it about 4%.</p>
+    </article>
+    <article class="panel disc">
+      <span class="tag disc">Twilight Focus · 49 priests</span>
+      <h3>Nothing on two bosses, real on two others</h3>
+      <p>It gives a 70% chance to ignore cast pushback. On Bandalar and Onyxia, Disc priests took a hit about once every two minutes, so there was almost nothing to ignore. On Old Gloomlurker they took 14 hits a minute.</p>
+    </article>
+    <article class="panel dung">
+      <span class="tag dung">What to do</span>
+      <h3>Improved Renew, unless the fight hits you</h3>
+      <p>Keep Improved Renew for a general raid build and for Onyxia. Twilight Focus is worth a respec only for fights like Old Gloomlurker and Gharalis, and only if you cast Greater Heal or Flash Heal a lot there.</p>
+    </article>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Boss</th><th class="num">Parses</th><th class="num">Hits taken / min</th><th class="num">Time hard casting</th><th class="num">Renew share</th><th>Better pick</th></tr></thead>
+    <tbody>
+      <tr><td class="boss">Onyxia</td><td class="num">71</td><td class="num">0.4</td><td class="num">10%</td><td class="num">22%</td><td>Improved Renew</td></tr>
+      <tr><td class="boss">Bandalar, Summit Guardian</td><td class="num">67</td><td class="num">0.5</td><td class="num">23%</td><td class="num">17%</td><td>Improved Renew</td></tr>
+      <tr><td class="boss">Old Gloomlurker</td><td class="num">27</td><td class="num">14.3</td><td class="num">23%</td><td class="num">21%</td><td>About even</td></tr>
+      <tr><td class="boss">Gharalis the Abyssal</td><td class="num">16</td><td class="num">8.4</td><td class="num">20%</td><td class="num">22%</td><td>About even</td></tr>
+      <tr><td class="boss">Ancient of Decay</td><td class="num">10</td><td class="num">5.5</td><td class="num">12%</td><td class="num">15%</td><td>Improved Renew, narrowly</td></tr>
+      <tr><td class="boss">Barrow Deeps, 5 bosses</td><td class="num">13</td><td class="num">5.6</td><td class="num">23%</td><td class="num">17%</td><td>Improved Renew, narrowly</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Hits taken is the median number of damaging hits on the priest per minute. Time hard casting is the average share of the fight spent casting Greater Heal, Heal, Flash Heal or Prayer of Healing. Renew share is Renew's average share of the priest's healing.</p>
+  <ul class="plain">
+    <li><b>How big Twilight Focus gets.</b> On Old Gloomlurker about 3 to 4 hits a minute land while a cast-time heal is in progress, and Twilight Focus would stop 70% of them. If a pushback costs up to a second, as it did in Classic, that is up to about 2.5 seconds a minute, or roughly 4% more casting time. That matches Improved Renew on that one fight. On Bandalar and Onyxia the same math gives under 0.3%.</li>
+    <li><b>That 4% is a ceiling.</b> Forever's pushback rules are not confirmed. Your own Power Word: Shield already blocks pushback while it holds, and Renew and shields are instant, so hits never slow them.</li>
+    <li><b>The Twilight Focus priests play differently.</b> In parses with Twilight Focus and no Improved Renew, Renew is only 9% of healing and 26% of the fight goes to cast-time heals, against 22% and 16% for the Improved Renew parses. If you play that way, Improved Renew is worth closer to 1%, and Twilight Focus is the sensible pick.</li>
+    <li><b>Neither shows up in the rankings.</b> Average percentile is 49 with Improved Renew only, 48 with Twilight Focus only and 52 with both. The one gap is Onyxia, where the 10 Twilight Focus parses average 35 against 53.</li>
+    <li><b>Taking both costs 3 points somewhere else.</b> 29 parses do it. The rank 3 Ancient of Decay parse paid with three points of Divine Fury, which slows Greater Heal and Heal by 0.3 seconds.</li>
+  </ul>
+</section>
+
 <section id="top">
   <h2>Top HPS parses</h2>
   <p class="lede">The top three Disc parses on bosses with 10 or more parses, and the top one on the rest. The build column shows how each differs from the most popular build. Names link to the log.</p>
@@ -279,6 +320,7 @@ td.boss { font-weight: 600; white-space: nowrap; }
     <li>Warcraft Logs decides who counts as Discipline. Builds with as few as 26 Discipline points are included.</li>
     <li>Talent builds come from the talent tree shown on each ranking row. Tree pictures are drawn from BrokenMeta's talent data.</li>
     <li>Parses per boss: Bandalar 67, Old Gloomlurker 27, Gharalis 16, Ancient of Decay 10, Time-Lost Battalion 5, Kathris 4, Onyxia 71, Chillhowl 6, Khalith 3, Elder Tangleclaw 2, Well of Sorrow 1, Amethrax 1. Seven other Hyjal bosses and three Barrow Deeps bosses had no Disc parse yet.</li>
+    <li>The Twilight Focus section also reads the healing, casts and damage taken tables of all 213 parses. Hits taken leaves out Demonic and Dark Rune damage. Hard casting time assumes 2.5 seconds for Greater Heal and Heal, 1.5 for Flash Heal and 3 for Prayer of Healing. The groups there count parses, so a priest with kills on several bosses counts more than once.</li>
     <li>Three priests have points in Shadow. Their Shadow points are not drawn in the pictures.</li>
     <li>Related pages: <a href="../forever-disc-priest-prep/">Disc Priest Prep</a>, <a href="../forever-disc-priest-kit/">Disc Priest Kit</a>, <a href="../doublezug-forever-priest/">DoubleZug Forever Priest</a>.</li>
   </ul>
