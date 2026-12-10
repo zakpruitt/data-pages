@@ -13,6 +13,7 @@ img{max-width:100%}
 [hidden]{display:none!important}
 </style>
 <title>Forever Disc Priest Prep</title>
+<meta name="claude:search" content="Prep page for a Discipline Priest in WoW Forever at level 60. It covers dungeon and raid healing priorities, a recommended 31/20 raid talent build with a picture of the talent tree, pre-raid best-in-slot gear, and a quest, key and attunement checklist you can tick off. Also called a Disc priest guide or raid prep sheet.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +120,10 @@ td.why { color: var(--ink-2); font-size: 13px; min-width: 220px; }
 .checks .t { font-weight: 500; }
 .checks .d { display: block; font-size: 13px; color: var(--muted); }
 .checks input:checked + span .t { text-decoration: line-through; color: var(--muted); }
+.fig { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.fig .scroll { overflow-x: auto; background: #14151c; }
+.fig img { display: block; width: 100%; min-width: 760px; height: auto; }
+.fig figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 footer { color: var(--muted); font-size: 13px; display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
 footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -127,7 +132,7 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 <body>
 <main>
 <header>
-  <div class="eyebrow">WoW Forever · Level 60 · Discipline Priest · Checked 2026-11-23</div>
+  <div class="eyebrow">WoW Forever · Level 60 · Discipline Priest · Checked 2026-11-23 · Raid build added 2026-12-09</div>
   <h1>Forever Disc Priest Prep</h1>
   <p class="lede">How to heal as Disc in dungeons and raids, the pre-raid gear to chase first, and the quests to finish before the raids open on December 9. Compiled from the current Forever guides and gear lists, with DoubleZug's sheet where it adds math.</p>
   <div class="note-box">
@@ -222,16 +227,24 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 
 <section id="talents">
   <h2>Talents and stats</h2>
+  <p class="lede">For raid night, take the 31 / 20 / 0 build below. It goes all the way down Discipline to Power Infusion and spends the other 20 points on Holy crit, cast speed and cheaper heals.</p>
+  <figure class="fig">
+    <div class="scroll"><img src="img/talents-raid.webp" width="1860" height="1569" alt="Talent tree for the recommended raid build, 31 Discipline and 20 Holy. Discipline: Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus 1, Improved Power Word: Shield 3, Meditation 3, Soul Warding 1, Penance 1, Renewed Hope 5, Divine Aegis 3, Power Infusion 1. Holy: Improved Renew 3, Holy Specialization 5, Divine Fury 5, Blessed Recovery 1, Inspiration 3, Improved Healing 3."></div>
+    <figcaption>Gold talents are maxed, grey ones are skipped, and the dashed one is a free point. The picture was drawn from the live talent data, so the positions match the in-game tree. Scroll sideways on a phone.</figcaption>
+  </figure>
   <div class="cols">
     <article class="panel raid">
-      <span class="tag raid">Raid · 31 / 20</span>
-      <h3>Deep Disc</h3>
-      <p class="small">BrokenMeta and ConquestCapped agree on the core.</p>
+      <span class="tag raid">Raid tonight · 31 / 20 / 0</span>
+      <h3>Deep Disc tank healer</h3>
+      <p class="small">This is ConquestCapped's raid build (updated December 1), point for point. BrokenMeta agrees on everything except three points.</p>
       <ul class="plain">
-        <li><b>Disc:</b> Twin Disciplines, Mental Strength, Mental Agility, Inner Focus, Improved Power Word: Shield, Meditation, Soul Warding, Penance, Renewed Hope, Divine Aegis, Power Infusion.</li>
-        <li><b>Holy:</b> Improved Renew, Holy Specialization, Divine Fury, Inspiration, Improved Healing.</li>
+        <li><b>Discipline, 31:</b> Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus 1, Improved Power Word: Shield 3, Meditation 3, Soul Warding 1, Penance 1, Renewed Hope 5, Divine Aegis 3, Power Infusion 1.</li>
+        <li><b>Holy, 20:</b> Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 3, Improved Healing 3, Blessed Recovery 1.</li>
+        <li><b>Renewed Hope 5, not 3.</b> At 5 points, heals on a tank with Weakened Soul get 10% more crit and each one cuts 5 seconds off the debuff. BrokenMeta stops at 3 and puts 2 points in Martyrdom, which only works when you are crit by a melee or ranged attack. Its build is not simulated.</li>
+        <li><b>The last Holy point is free.</b> Blessed Recovery is ConquestCapped's pick. Holy Binding (BrokenMeta's pick) and Holy Nova fit in the same spot. None of them changes your healing much.</li>
+        <li><b>This is a tank healing build.</b> DoubleZug's sheet rates Disc as a strong tank healer and the weakest Priest build for healing the whole raid. If you are assigned to the raid, Holy with Prayer of Mending does more.</li>
       </ul>
-      <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005231330011331.03505003030100000.00000000000000000" target="_blank" rel="noopener">BrokenMeta 31/20 build</a>
+      <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505013030000000.00000000000000000" target="_blank" rel="noopener">Open this build in the BrokenMeta calculator</a>
     </article>
     <article class="panel dung">
       <span class="tag dung">Dungeon · 33 / 18</span>
