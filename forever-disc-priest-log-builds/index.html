@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<meta name="description" content="WoW Forever Disc priest talent builds from the first night of Warcraft Logs raid rankings: the most popular builds, talent pick rates, Twilight Focus against Improved Renew, and the builds behind the top HPS parses.">
+<meta name="description" content="WoW Forever Disc priest talent builds from the first night of Warcraft Logs raid rankings: the most popular builds, talent pick rates, Twilight Focus against Improved Renew, Litany of Light against Power Infusion, and the builds behind the top HPS parses.">
 <meta name="created" content="2026-12-09">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -166,7 +166,7 @@ td.boss { font-weight: 600; white-space: nowrap; }
 </header>
 
 <nav class="jump" aria-label="Sections">
-  <a href="#short">Short answer</a><a href="#popular">Most popular</a><a href="#rates">Talent pick rates</a><a href="#tfir">Twilight Focus or Renew</a><a href="#top">Top HPS parses</a><a href="#topbuilds">Top parse builds</a><a href="#matter">Does it matter?</a><a href="#method">Method</a>
+  <a href="#short">Short answer</a><a href="#popular">Most popular</a><a href="#rates">Talent pick rates</a><a href="#tfir">Twilight Focus or Renew</a><a href="#litany">Litany or Power Infusion</a><a href="#top">Top HPS parses</a><a href="#topbuilds">Top parse builds</a><a href="#matter">Does it matter?</a><a href="#method">Method</a>
 </nav>
 
 <section id="short">
@@ -266,6 +266,43 @@ td.boss { font-weight: 600; white-space: nowrap; }
     <li><b>The Twilight Focus priests play differently.</b> In parses with Twilight Focus and no Improved Renew, Renew is only 9% of healing and 26% of the fight goes to cast-time heals, against 22% and 16% for the Improved Renew parses. If you play that way, Improved Renew is worth closer to 1%, and Twilight Focus is the sensible pick.</li>
     <li><b>Neither shows up in the rankings.</b> Average percentile is 49 with Improved Renew only, 48 with Twilight Focus only and 52 with both. The one gap is Onyxia, where the 10 Twilight Focus parses average 35 against 53.</li>
     <li><b>Taking both costs 3 points somewhere else.</b> 29 parses do it. The rank 3 Ancient of Decay parse paid with three points of Divine Fury, which slows Greater Heal and Heal by 0.3 seconds.</li>
+  </ul>
+</section>
+
+<section id="litany">
+  <h2>Litany of Light or Power Infusion</h2>
+  <p class="lede">You can't have both. Power Infusion needs 31 points in Discipline, and Litany of Light needs 20 points in Holy before its first rank, so the pair costs 52 points and you have 51. If you want to keep Power Infusion, skip Litany.</p>
+  <div class="cols">
+    <article class="panel raid">
+      <span class="tag raid">Litany of Light · 4 priests</span>
+      <h3>A mana talent, up to 10%</h3>
+      <p>At 2 points, each heal gives back 10% of its base mana cost if your previous heal was a different spell. That is at most 10% off your healing mana, and less whenever you cast the same spell twice in a row.</p>
+    </article>
+    <article class="panel disc">
+      <span class="tag disc">Power Infusion · 133 priests</span>
+      <h3>A raid damage cooldown</h3>
+      <p>It gives one caster 20% more spell damage for 15 seconds. It adds almost nothing to your own healing, but 9 in 10 Disc priests keep it, and it is in 12 of the 15 top-three parses.</p>
+    </article>
+    <article class="panel dung">
+      <span class="tag dung">What to do</span>
+      <h3>Keep Power Infusion</h3>
+      <p>Litany only turns into healing on fights where you run out of mana, and the top Hyjal Summit and Barrow Deeps kills ran about 3 to 5 minutes. Onyxia, at 10 minutes or more, is the one fight in this data where it could matter.</p>
+    </article>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Build</th><th>What you give up</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td class="boss">31 / 20</td><td class="src">Nothing</td><td class="src">Power Infusion, no Litany</td></tr>
+      <tr><td class="boss">30 / 21</td><td class="src">Power Infusion</td><td class="src">Litany of Light 1 of 2, which gives back 5%</td></tr>
+      <tr><td class="boss">29 / 22</td><td class="src">Power Infusion and one more Discipline point, such as the third point of Mental Agility</td><td class="src">Litany of Light 2 of 2, which gives back 10%</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="plain">
+    <li><b>Only 4 of 148 priests take it.</b> One of them is Devoid Aegis, with the top Bandalar parse and the second best on Gharalis. The four average the 50th percentile, the same as everyone else, so the logs don't show it helping or hurting.</li>
+    <li><b>The 10% is on base cost and needs a different spell each time.</b> A Penance, Renew, Greater Heal pattern gets it on every cast. Repeating one heal on the tank gets nothing.</li>
+    <li><b>It is not confirmed which spells count.</b> If Power Word: Shield doesn't count as a healing spell, the return is smaller, since shields are 27% of Disc healing here and one of the biggest mana costs. DoubleZug's sheet lists how Litany works as untested.</li>
+    <li><b>Mental Agility overlaps with it.</b> Devoid Aegis's 29 / 22 pays for the second rank with a point of Mental Agility, which already cuts the cost of instant spells, so part of the gain is given straight back.</li>
+    <li><b>If mana is the problem,</b> try consumables and rank 1 shields for Weakened Soul first. They cost no talent points, and the raid keeps its Power Infusion.</li>
   </ul>
 </section>
 
