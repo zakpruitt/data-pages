@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="WoW Forever Disc priest talent builds from the first night of Warcraft Logs raid rankings: the most popular builds, talent pick rates, and the builds behind the top HPS parses.">
+<meta name="created" content="2026-12-09">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Forever Disc Priest Log Builds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 980px column with a sticky jump bar. Short answer first, then popularity, then top parses. Indigo = Disc, gold = Holy. */
+:root {
+  --bg: #f3f4f8; --surface: #fdfdfe; --ink: #1a1b23; --ink-2: #454858; --muted: #686b7b; --line: #e0e2eb;
+  --disc: #4636a8; --disc-soft: #ecebfb;
+  --dung: #2b6f68; --dung-soft: #e1f1ee;
+  --raid: #94650a; --raid-soft: #fbf0d6;
+  --skip: #a3352a; --skip-soft: #fbe6e3;
+  --font-display: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121319; --surface: #1a1c25; --ink: #e8e9f0; --ink-2: #c1c3d0; --muted: #9597a8; --line: #2c2f3b;
+    --disc: #aa9eff; --disc-soft: #241f40; --dung: #7ccac1; --dung-soft: #15302d; --raid: #e6b656; --raid-soft: #2f2713;
+    --skip: #f08a7c; --skip-soft: #3a1c19; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121319; --surface: #1a1c25; --ink: #e8e9f0; --ink-2: #c1c3d0; --muted: #9597a8; --line: #2c2f3b;
+  --disc: #aa9eff; --disc-soft: #241f40; --dung: #7ccac1; --dung-soft: #15302d; --raid: #e6b656; --raid-soft: #2f2713;
+  --skip: #f08a7c; --skip-soft: #3a1c19; color-scheme: dark;
+}
+html { scroll-padding-top: 64px; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+main { max-width: 980px; margin: 0 auto; padding-block: 36px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+h2 { font-size: 27px; }
+h3 { font-size: 20px; }
+p { margin: 0; max-width: 70ch; }
+a { color: var(--disc); }
+a:focus-visible, button:focus-visible, input:focus-visible + span { outline: 2px solid var(--disc); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--ink-2); font-size: 16px; }
+section { display: grid; gap: 16px; }
+header { display: grid; gap: 12px; }
+
+nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; gap: 6px 18px; flex-wrap: wrap; padding-block: 10px; font-size: 14px; }
+nav.jump a { text-decoration: none; color: var(--ink-2); font-weight: 500; }
+nav.jump a:hover { color: var(--disc); }
+
+.note-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; }
+.note-box p { max-width: none; color: var(--ink-2); }
+
+.tag { display: inline-block; font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+.tag.raid { color: var(--raid); background: var(--raid-soft); }
+.tag.dung { color: var(--dung); background: var(--dung-soft); }
+.tag.disc { color: var(--disc); background: var(--disc-soft); }
+.tag.skip { color: var(--skip); background: var(--skip-soft); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.cols > * { min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+.panel.raid { --c: var(--raid); } .panel.dung { --c: var(--dung); } .panel.disc { --c: var(--disc); }
+ol.prio { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+ol.prio li::marker { font: 500 13px var(--font-mono); color: var(--muted); }
+ol.prio b, ul.plain b { font-weight: 600; }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 75ch; }
+.small { font-size: 13px; color: var(--muted); }
+
+.tw { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.src { color: var(--ink-2); font-size: 13px; }
+td.slot { font-weight: 600; white-space: nowrap; }
+td.why { color: var(--ink-2); font-size: 13px; min-width: 220px; }
+.agree { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.agree.all { color: var(--dung); } .agree.most { color: var(--raid); } .agree.split { color: var(--skip); }
+
+.prio-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; counter-reset: p; }
+.prio-item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.prio-item .rank { font: 500 12px var(--font-mono); color: var(--disc); }
+.prio-item h3 { font-size: 18px; }
+.prio-item p { font-size: 14px; color: var(--ink-2); }
+
+.farm { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.farm > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.farm ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 3px; }
+
+/* checklist */
+.ctrl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button { font: 500 13px var(--font-body); padding: 6px 14px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--disc); color: var(--surface); }
+.progress { font: 500 13px var(--font-mono); color: var(--muted); }
+.reset { font: 500 13px var(--font-body); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; color: var(--ink-2); cursor: pointer; }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; }
+.group h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.group h3 .small { font-family: var(--font-body); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks label { display: grid; grid-template-columns: 22px 1fr; gap: 8px; cursor: pointer; align-items: start; }
+.checks input { width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--disc); }
+.checks .t { font-weight: 500; }
+.checks .d { display: block; font-size: 13px; color: var(--muted); }
+.checks input:checked + span .t { text-decoration: line-through; color: var(--muted); }
+.fig { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.fig .scroll { overflow-x: auto; background: #14151c; }
+.fig img { display: block; width: 100%; min-width: 760px; height: auto; }
+.fig figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.fig { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.fig .scroll { overflow-x: auto; background: #14151c; }
+.fig img { display: block; width: 100%; min-width: 760px; height: auto; }
+.fig figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; }
+.tile b { font: 400 30px var(--font-display); color: var(--ink); }
+.tile span { font-size: 13px; color: var(--muted); }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+td.build { font-size: 13px; color: var(--ink-2); min-width: 240px; }
+td.boss { font-weight: 600; white-space: nowrap; }
+.rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+.rates > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 7px; align-content: start; min-width: 0; }
+.rate { display: grid; grid-template-columns: minmax(0, 150px) 1fr 44px; gap: 10px; align-items: center; font-size: 13px; }
+.rate .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rate .bar { height: 9px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.rate .bar i { display: block; height: 100%; background: var(--c); border-radius: 5px; }
+.rate .v { font: 500 12px var(--font-mono); color: var(--ink-2); text-align: right; }
+.rate.low .n { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">WoW Forever · Level 60 · Discipline Priest · Logs pulled 2026-12-09</div>
+  <h1>Forever Disc Priest Log Builds</h1>
+  <p class="lede">What Discipline Priests actually ran on the first night of raids, from the Warcraft Logs healing rankings: the most popular talent builds, and the builds behind the highest HPS parses on each boss.</p>
+  <div class="tiles">
+    <div class="tile"><b>213</b><span>ranked Disc parses</span></div>
+    <div class="tile"><b>148</b><span>different priests</span></div>
+    <div class="tile"><b>12</b><span>bosses across 3 raids</span></div>
+    <div class="tile"><b>74%</b><span>run a 31 / 20 split</span></div>
+  </div>
+  <div class="note-box">
+    <p><strong>Read this first.</strong> This is a few hours of data from the first raid night. Only Bandalar, Old Gloomlurker and Onyxia have more than 20 Disc parses. HPS also depends on gear, healing assignment and how fast the boss died, so treat the HPS numbers as a rough guide and the popularity numbers as the solid part.</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <a href="#short">Short answer</a><a href="#popular">Most popular</a><a href="#rates">Talent pick rates</a><a href="#top">Top HPS parses</a><a href="#topbuilds">Top parse builds</a><a href="#matter">Does it matter?</a><a href="#method">Method</a>
+</nav>
+
+<section id="short">
+  <h2>Short answer</h2>
+  <div class="cols">
+    <article class="panel disc">
+      <span class="tag disc">Most popular</span>
+      <h3>31 / 20 with Holy Binding</h3>
+      <p>30 of 148 priests run this exact build, and 109 run some 31 / 20. The top quarter of priests by rank picks the same talents as everyone else.</p>
+      <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505003030100000.00000000000000000" target="_blank" rel="noopener">Open in the BrokenMeta calculator</a>
+    </article>
+    <article class="panel raid">
+      <span class="tag raid">Highest HPS</span>
+      <h3>The same Disc tree, small Holy changes</h3>
+      <p>The best parse on a 20-player boss, 737 HPS on Old Gloomlurker, used the standard tree with Holy Nova. The top Bandalar parse dropped Power Infusion for more Holy points, but most top parses keep it.</p>
+    </article>
+    <article class="panel dung">
+      <span class="tag dung">What to do</span>
+      <h3>Keep the prep page build</h3>
+      <p>The 31 / 20 build on the <a href="../forever-disc-priest-prep/#talents">prep page</a> is the second most popular build here. It differs from the first by one point: Blessed Recovery where most priests take Holy Binding. Move that point if you want to match the crowd.</p>
+    </article>
+  </div>
+</section>
+
+<section id="popular">
+  <h2>Most popular builds</h2>
+  <p class="lede">Each priest is counted once, with the build from their latest ranked kill. Nobody in the data changed talents between bosses.</p>
+  <figure class="fig"><div class="scroll"><img src="img/logs-popular.webp" width="1860" height="1569" loading="lazy" alt="Talent tree. Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus 1, Improved Power Word: Shield 3, Meditation 3, Soul Warding 1, Penance 1, Renewed Hope 5, Divine Aegis 3, Power Infusion 1, Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 3, Improved Healing 3, Holy Binding 1."></div><figcaption>The most common build, and also the most common pick talent by talent. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505003030100000.00000000000000000" target="_blank" rel="noopener">Open in the BrokenMeta calculator</a></figcaption></figure>
+  <div class="tw"><table>
+    <thead><tr><th class="num">Priests</th><th class="num">Share</th><th>Split</th><th>Build</th><th class="num">Avg percentile</th></tr></thead>
+    <tbody><tr><td class="num">30</td><td class="num">20%</td><td>31 / 20</td><td class="build">The standard tree with the spare Holy point in Holy Binding. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505003030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td><td class="num">54</td></tr><tr><td class="num">19</td><td class="num">13%</td><td>31 / 20</td><td class="build">Same tree, spare point in Blessed Recovery. This is the build on the prep page. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505013030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td><td class="num">44</td></tr><tr><td class="num">12</td><td class="num">8%</td><td>31 / 20</td><td class="build">Same tree, spare point in Holy Nova. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505103030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td><td class="num">52</td></tr><tr><td class="num">6</td><td class="num">4%</td><td>31 / 20</td><td class="build">Twilight Focus 3 in place of Improved Renew, with Holy Nova. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.30505103030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td><td class="num">43</td></tr><tr><td class="num">6</td><td class="num">4%</td><td>31 / 20</td><td class="build">Twilight Focus 3 in place of Improved Renew, with Holy Binding. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.30505003030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td><td class="num">34</td></tr></tbody>
+  </table></div>
+  <p class="small">Average percentile is each priest's rank among Disc priests on the same boss, where 100 is the top parse. It only counts bosses with 10 or more parses. The other 75 priests are spread over 68 more builds, none with more than 3 priests.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Split</th><th class="num">Priests</th><th class="num">Share</th></tr></thead>
+    <tbody>
+      <tr><td>31 / 20 / 0</td><td class="num">109</td><td class="num">74%</td></tr>
+      <tr><td>32 / 19 / 0</td><td class="num">10</td><td class="num">7%</td></tr>
+      <tr><td>33 / 18 / 0</td><td class="num">9</td><td class="num">6%</td></tr>
+      <tr><td>26 to 30 Discipline, no Power Infusion</td><td class="num">14</td><td class="num">9%</td></tr>
+      <tr><td>Everything else</td><td class="num">6</td><td class="num">4%</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="rates">
+  <h2>Talent pick rates</h2>
+  <p class="lede">Share of the 148 priests with at least one point in each talent. Hover a bar for the counts.</p>
+  <div class="rates">
+    <div><h3>Discipline</h3><div class="rate" style="--c:var(--disc)" title="148 of 148 priests took it, 148 maxed it"><span class="n">Improved Power Word: Shield</span><span class="bar"><i style="width:100.0%"></i></span><span class="v">100%</span></div><div class="rate" style="--c:var(--disc)" title="148 of 148 priests took it, 148 maxed it"><span class="n">Meditation</span><span class="bar"><i style="width:100.0%"></i></span><span class="v">100%</span></div><div class="rate" style="--c:var(--disc)" title="148 of 148 priests took it, 148 maxed it"><span class="n">Soul Warding</span><span class="bar"><i style="width:100.0%"></i></span><span class="v">100%</span></div><div class="rate" style="--c:var(--disc)" title="147 of 148 priests took it, 143 maxed it"><span class="n">Twin Disciplines</span><span class="bar"><i style="width:99.3%"></i></span><span class="v">99%</span></div><div class="rate" style="--c:var(--disc)" title="147 of 148 priests took it, 147 maxed it"><span class="n">Penance</span><span class="bar"><i style="width:99.3%"></i></span><span class="v">99%</span></div><div class="rate" style="--c:var(--disc)" title="147 of 148 priests took it, 141 maxed it"><span class="n">Renewed Hope</span><span class="bar"><i style="width:99.3%"></i></span><span class="v">99%</span></div><div class="rate" style="--c:var(--disc)" title="145 of 148 priests took it, 139 maxed it"><span class="n">Mental Strength</span><span class="bar"><i style="width:98.0%"></i></span><span class="v">98%</span></div><div class="rate" style="--c:var(--disc)" title="145 of 148 priests took it, 145 maxed it"><span class="n">Inner Focus</span><span class="bar"><i style="width:98.0%"></i></span><span class="v">98%</span></div><div class="rate" style="--c:var(--disc)" title="143 of 148 priests took it, 136 maxed it"><span class="n">Divine Aegis</span><span class="bar"><i style="width:96.6%"></i></span><span class="v">97%</span></div><div class="rate" style="--c:var(--disc)" title="140 of 148 priests took it, 129 maxed it"><span class="n">Mental Agility</span><span class="bar"><i style="width:94.6%"></i></span><span class="v">95%</span></div><div class="rate" style="--c:var(--disc)" title="133 of 148 priests took it, 133 maxed it"><span class="n">Power Infusion</span><span class="bar"><i style="width:89.9%"></i></span><span class="v">90%</span></div><div class="rate low" style="--c:var(--disc)" title="18 of 148 priests took it, 18 maxed it"><span class="n">Wand Specialization</span><span class="bar"><i style="width:12.2%"></i></span><span class="v">12%</span></div><div class="rate low" style="--c:var(--disc)" title="17 of 148 priests took it, 12 maxed it"><span class="n">Silent Resolve</span><span class="bar"><i style="width:11.5%"></i></span><span class="v">11%</span></div><div class="rate low" style="--c:var(--disc)" title="9 of 148 priests took it, 2 maxed it"><span class="n">Holy Precision</span><span class="bar"><i style="width:6.1%"></i></span><span class="v">6%</span></div><div class="rate low" style="--c:var(--disc)" title="9 of 148 priests took it, 5 maxed it"><span class="n">Martyrdom</span><span class="bar"><i style="width:6.1%"></i></span><span class="v">6%</span></div><div class="rate low" style="--c:var(--disc)" title="6 of 148 priests took it, 5 maxed it"><span class="n">Improved Inner Fire</span><span class="bar"><i style="width:4.1%"></i></span><span class="v">4%</span></div><div class="rate low" style="--c:var(--disc)" title="3 of 148 priests took it, 2 maxed it"><span class="n">Improved Mana Burn</span><span class="bar"><i style="width:2.0%"></i></span><span class="v">2%</span></div><div class="rate low" style="--c:var(--disc)" title="1 of 148 priests took it, 1 maxed it"><span class="n">Power in Light</span><span class="bar"><i style="width:0.7%"></i></span><span class="v">1%</span></div></div>
+    <div><h3>Holy</h3><div class="rate" style="--c:var(--raid)" title="146 of 148 priests took it, 138 maxed it"><span class="n">Holy Specialization</span><span class="bar"><i style="width:98.6%"></i></span><span class="v">99%</span></div><div class="rate" style="--c:var(--raid)" title="143 of 148 priests took it, 139 maxed it"><span class="n">Inspiration</span><span class="bar"><i style="width:96.6%"></i></span><span class="v">97%</span></div><div class="rate" style="--c:var(--raid)" title="140 of 148 priests took it, 133 maxed it"><span class="n">Improved Healing</span><span class="bar"><i style="width:94.6%"></i></span><span class="v">95%</span></div><div class="rate" style="--c:var(--raid)" title="139 of 148 priests took it, 127 maxed it"><span class="n">Divine Fury</span><span class="bar"><i style="width:93.9%"></i></span><span class="v">94%</span></div><div class="rate" style="--c:var(--raid)" title="121 of 148 priests took it, 109 maxed it"><span class="n">Improved Renew</span><span class="bar"><i style="width:81.8%"></i></span><span class="v">82%</span></div><div class="rate" style="--c:var(--raid)" title="81 of 148 priests took it, 81 maxed it"><span class="n">Holy Binding</span><span class="bar"><i style="width:54.7%"></i></span><span class="v">55%</span></div><div class="rate" style="--c:var(--raid)" title="53 of 148 priests took it, 53 maxed it"><span class="n">Holy Nova</span><span class="bar"><i style="width:35.8%"></i></span><span class="v">36%</span></div><div class="rate" style="--c:var(--raid)" title="49 of 148 priests took it, 41 maxed it"><span class="n">Twilight Focus</span><span class="bar"><i style="width:33.1%"></i></span><span class="v">33%</span></div><div class="rate low" style="--c:var(--raid)" title="29 of 148 priests took it, 2 maxed it"><span class="n">Blessed Recovery</span><span class="bar"><i style="width:19.6%"></i></span><span class="v">20%</span></div><div class="rate low" style="--c:var(--raid)" title="10 of 148 priests took it, 3 maxed it"><span class="n">Spiritual Guidance</span><span class="bar"><i style="width:6.8%"></i></span><span class="v">7%</span></div><div class="rate low" style="--c:var(--raid)" title="9 of 148 priests took it, 1 maxed it"><span class="n">Holy Reach</span><span class="bar"><i style="width:6.1%"></i></span><span class="v">6%</span></div><div class="rate low" style="--c:var(--raid)" title="5 of 148 priests took it, 3 maxed it"><span class="n">Spell Warding</span><span class="bar"><i style="width:3.4%"></i></span><span class="v">3%</span></div><div class="rate low" style="--c:var(--raid)" title="4 of 148 priests took it, 4 maxed it"><span class="n">Litany of Light</span><span class="bar"><i style="width:2.7%"></i></span><span class="v">3%</span></div><div class="rate low" style="--c:var(--raid)" title="3 of 148 priests took it, 2 maxed it"><span class="n">Searing Light</span><span class="bar"><i style="width:2.0%"></i></span><span class="v">2%</span></div><div class="rate low" style="--c:var(--raid)" title="2 of 148 priests took it, 2 maxed it"><span class="n">Spirit of Redemption</span><span class="bar"><i style="width:1.4%"></i></span><span class="v">1%</span></div></div>
+  </div>
+  <ul class="plain">
+    <li><b>The Discipline tree is settled.</b> Soul Warding, Meditation and Improved Power Word: Shield are in every build. Penance, Renewed Hope and Twin Disciplines are missing from one priest each.</li>
+    <li><b>Power Infusion: 133 of 148.</b> Most of the 15 priests without it put the points into Holy.</li>
+    <li><b>Renewed Hope 5 / 5: 141 of 148.</b> Martyrdom shows up in only 9 builds.</li>
+    <li><b>The spare Holy point:</b> Holy Binding 81, Holy Nova 53, Blessed Recovery 29. Some priests take two of them.</li>
+    <li><b>Improved Renew or Twilight Focus:</b> 121 priests take Improved Renew and 49 take Twilight Focus, which stops damage from slowing your casts.</li>
+  </ul>
+</section>
+
+<section id="top">
+  <h2>Top HPS parses</h2>
+  <p class="lede">The top three Disc parses on bosses with 10 or more parses, and the top one on the rest. The build column shows how each differs from the most popular build. Names link to the log.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Boss</th><th class="num">Rank</th><th>Priest</th><th class="num">HPS</th><th class="num">Kill</th><th class="num">Split</th><th>Build compared with the most popular</th></tr></thead>
+    <tbody><tr><td class="boss" rowspan="3">Bandalar, Summit Guardian<span class="d small" style="display:block;font-weight:400">Hyjal Summit · 67 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/THrLavQRWYZJGyxV?fight=19&amp;type=healing" target="_blank" rel="noopener">Devoid Aegis</a></td><td class="num">598.7</td><td class="num">3:26</td><td class="num">29 / 22</td><td class="build">Adds Twilight Focus 3, Litany of Light 2. Drops Power Infusion, Improved Renew. Cuts to Mental Agility 2. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005021330011530.30505003030120000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">2</td><td><a href="https://forever.warcraftlogs.com/reports/MakACnDWbHm4Jj6N?fight=9&amp;type=healing" target="_blank" rel="noopener">Db Alba</a></td><td class="num">595.4</td><td class="num">3:38</td><td class="num">31 / 20</td><td class="build">Adds Blessed Recovery 1. Drops Holy Binding. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505013030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">3</td><td><a href="https://forever.warcraftlogs.com/reports/apL78wWtKqQRZX6H?fight=15&amp;type=healing" target="_blank" rel="noopener">Niddy Griddy</a></td><td class="num">595.3</td><td class="num">4:18</td><td class="num">31 / 20</td><td class="build">Adds Holy Nova 1. Cuts to Holy Specialization 4. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03405103030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="3">Old Gloomlurker<span class="d small" style="display:block;font-weight:400">Hyjal Summit · 27 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/ZTbjkKVG4nAXQhrg?fight=12&amp;type=healing" target="_blank" rel="noopener">Soimapriest Inshambles</a></td><td class="num">737.1</td><td class="num">2:29</td><td class="num">31 / 20</td><td class="build">Adds Holy Nova 1. Drops Holy Binding. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505103030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">2</td><td><a href="https://forever.warcraftlogs.com/reports/apL78wWtKqQRZX6H?fight=32&amp;type=healing" target="_blank" rel="noopener">Niddy Griddy</a></td><td class="num">723.2</td><td class="num">2:59</td><td class="num">31 / 20</td><td class="build">Adds Holy Nova 1. Cuts to Holy Specialization 4. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03405103030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">3</td><td><a href="https://forever.warcraftlogs.com/reports/6W4q9yb7P83KndvN?fight=8&amp;type=healing" target="_blank" rel="noopener">Meow Forpi</a></td><td class="num">638.0</td><td class="num">3:24</td><td class="num">32 / 19</td><td class="build">Adds Wand Specialization 2. Drops Holy Binding. Cuts to Mental Agility 2. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.025005021330011531.03505003030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="3">Gharalis the Abyssal<span class="d small" style="display:block;font-weight:400">Hyjal Summit · 16 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/6W4q9yb7P83KndvN?fight=21&amp;type=healing" target="_blank" rel="noopener">Meow Forpi</a></td><td class="num">623.0</td><td class="num">3:01</td><td class="num">32 / 19</td><td class="build">Adds Wand Specialization 2. Drops Holy Binding. Cuts to Mental Agility 2. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.025005021330011531.03505003030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">2</td><td><a href="https://forever.warcraftlogs.com/reports/THrLavQRWYZJGyxV?fight=46&amp;type=healing" target="_blank" rel="noopener">Devoid Aegis</a></td><td class="num">522.8</td><td class="num">3:06</td><td class="num">29 / 22</td><td class="build">Adds Twilight Focus 3, Litany of Light 2. Drops Power Infusion, Improved Renew. Cuts to Mental Agility 2. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005021330011530.30505003030120000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">3</td><td><a href="https://forever.warcraftlogs.com/reports/AYJGDj9M3Xyr4fHb?fight=9&amp;type=healing" target="_blank" rel="noopener">Rtu Tya</a></td><td class="num">497.5</td><td class="num">2:57</td><td class="num">31 / 20</td><td class="build">Most popular build <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505003030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="3">Ancient of Decay<span class="d small" style="display:block;font-weight:400">Hyjal Summit · 10 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/kC19nLAGhZYxQ2bR?fight=45&amp;type=healing" target="_blank" rel="noopener">Zamiri Sabletusk</a></td><td class="num">329.7</td><td class="num">4:25</td><td class="num">31 / 20</td><td class="build">Adds Twilight Focus 3, Holy Nova 1. Drops Improved Renew, Holy Binding. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.30505103030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">2</td><td><a href="https://forever.warcraftlogs.com/reports/h2yC3N7xFKqVWwDL?fight=31&amp;type=healing" target="_blank" rel="noopener">Shiina Mayuri</a></td><td class="num">307.3</td><td class="num">4:31</td><td class="num">27 / 24</td><td class="build">Adds Twilight Focus 3, Spiritual Guidance 4. Drops Divine Aegis, Power Infusion, Improved Renew. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011500.30505003030100400.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">3</td><td><a href="https://forever.warcraftlogs.com/reports/mx9fFpBZq6Ac4Nhg?fight=36&amp;type=healing" target="_blank" rel="noopener">Aleunara Moonwhisper</a></td><td class="num">301.6</td><td class="num">4:10</td><td class="num">31 / 20</td><td class="build">Adds Twilight Focus 3. Cuts to Divine Fury 2. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.33502003030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="1">Time-Lost Battalion<span class="d small" style="display:block;font-weight:400">Hyjal Summit · 5 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/h2yC3N7xFKqVWwDL?fight=41&amp;type=healing" target="_blank" rel="noopener">Shiina Mayuri</a></td><td class="num">425.9</td><td class="num">5:38</td><td class="num">27 / 24</td><td class="build">Adds Twilight Focus 3, Spiritual Guidance 4. Drops Divine Aegis, Power Infusion, Improved Renew. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011500.30505003030100400.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="1">Kathris the Haunted<span class="d small" style="display:block;font-weight:400">Hyjal Summit · 4 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/AYJGDj9M3Xyr4fHb?fight=34&amp;type=healing" target="_blank" rel="noopener">Rtu Tya</a></td><td class="num">420.0</td><td class="num">3:04</td><td class="num">31 / 20</td><td class="build">Most popular build <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505003030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="3">Onyxia<span class="d small" style="display:block;font-weight:400">Onyxia's Lair · 71 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/nhCqD1QA8b4rvzjB?fight=4&amp;type=healing" target="_blank" rel="noopener">Sameru Dingo</a></td><td class="num">263.3</td><td class="num">13:17</td><td class="num">31 / 20</td><td class="build">Adds Twilight Focus 2, Holy Nova 1. Drops Improved Renew. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.20505103030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">2</td><td><a href="https://forever.warcraftlogs.com/reports/8cb2tBhZNYC1mzvr?fight=5&amp;type=healing" target="_blank" rel="noopener">Hugo Penance</a></td><td class="num">255.5</td><td class="num">16:13</td><td class="num">31 / 20</td><td class="build">Most popular build <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505003030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="num">3</td><td><a href="https://forever.warcraftlogs.com/reports/nhCqD1QA8b4rvzjB?fight=4&amp;type=healing" target="_blank" rel="noopener">Runback Heals</a></td><td class="num">245.0</td><td class="num">13:17</td><td class="num">31 / 20</td><td class="build">Most popular build <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505003030100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="1">Chillhowl<span class="d small" style="display:block;font-weight:400">Barrow Deeps · 6 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/32D4Yt1vFQAGgRm7?fight=14&amp;type=healing" target="_blank" rel="noopener">Legic Forever</a></td><td class="num">547.1</td><td class="num">2:58</td><td class="num">31 / 20</td><td class="build">Adds Twilight Focus 3, Holy Nova 1. Drops Improved Renew, Holy Binding. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.30505103030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="1">Khalith the Dreadspinner<span class="d small" style="display:block;font-weight:400">Barrow Deeps · 3 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/kaYvLD2ytTnmQV1B?fight=56&amp;type=healing" target="_blank" rel="noopener">Father Ruca</a></td><td class="num">541.6</td><td class="num">5:17</td><td class="num">31 / 20</td><td class="build">Adds Spell Warding 1, Holy Nova 1, Holy Reach 1. Cuts to Holy Specialization 2. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03215103130100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="1">Elder Tangleclaw<span class="d small" style="display:block;font-weight:400">Barrow Deeps · 2 parses</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/kaYvLD2ytTnmQV1B?fight=40&amp;type=healing" target="_blank" rel="noopener">Father Ruca</a></td><td class="num">457.3</td><td class="num">5:39</td><td class="num">31 / 20</td><td class="build">Adds Spell Warding 1, Holy Nova 1, Holy Reach 1. Cuts to Holy Specialization 2. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03215103130100000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="1">Well of Sorrow<span class="d small" style="display:block;font-weight:400">Barrow Deeps · 1 parse</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/GLnNH2jQa8hT71DR?fight=10&amp;type=healing" target="_blank" rel="noopener">Ray Cos</a></td><td class="num">913.1</td><td class="num">4:03</td><td class="num">31 / 20</td><td class="build">Adds Blessed Recovery 1. Drops Holy Binding. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.03505013030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr><tr><td class="boss" rowspan="1">Amethrax<span class="d small" style="display:block;font-weight:400">Barrow Deeps · 1 parse</span></td><td class="num">1</td><td><a href="https://forever.warcraftlogs.com/reports/32D4Yt1vFQAGgRm7?fight=36&amp;type=healing" target="_blank" rel="noopener">Legic Forever</a></td><td class="num">650.3</td><td class="num">3:20</td><td class="num">31 / 20</td><td class="build">Adds Twilight Focus 3, Holy Nova 1. Drops Improved Renew, Holy Binding. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005031330011531.30505103030000000.00000000000000000" target="_blank" rel="noopener">Calculator</a></td></tr></tbody>
+  </table></div>
+  <ul class="plain">
+    <li><b>Power Infusion is in 12 of the 15 top-three parses.</b> The three without it belong to two priests.</li>
+    <li><b>Twilight Focus is in 6 of those 15,</b> usually in place of Improved Renew. Across all priests it is in one build in three.</li>
+    <li><b>Holy Nova is in 5 of the 15,</b> including the highest 20-player parse.</li>
+    <li><b>Onyxia numbers are low for everyone.</b> The top parses there came from kills of about 10 to 16 minutes, and the median Disc parse was 154 HPS.</li>
+  </ul>
+</section>
+
+<section id="topbuilds">
+  <h2>Top parse builds worth a look</h2>
+  <p class="lede">Two builds from the top of the rankings that move more than a point or two. Dashed borders mark where they differ from the most popular build.</p>
+  <figure class="fig"><div class="scroll"><img src="img/logs-devoid.webp" width="1860" height="1569" loading="lazy" alt="Talent tree. Twin Disciplines 5, Mental Strength 5, Mental Agility 2, Inner Focus 1, Improved Power Word: Shield 3, Meditation 3, Soul Warding 1, Penance 1, Renewed Hope 5, Divine Aegis 3, Twilight Focus 3, Holy Specialization 5, Divine Fury 5, Inspiration 3, Improved Healing 3, Holy Binding 1, Litany of Light 2."></div><figcaption>Devoid Aegis: rank 1 on Bandalar (598.7 HPS) and rank 2 on Gharalis. No Power Infusion and no Improved Renew. The points go to Twilight Focus and Litany of Light, which gives mana back when you alternate heals. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.005005021330011530.30505003030120000.00000000000000000" target="_blank" rel="noopener">Open in the BrokenMeta calculator</a></figcaption></figure>
+  <figure class="fig"><div class="scroll"><img src="img/logs-meow.webp" width="1860" height="1569" loading="lazy" alt="Talent tree. Wand Specialization 2, Twin Disciplines 5, Mental Strength 5, Mental Agility 2, Inner Focus 1, Improved Power Word: Shield 3, Meditation 3, Soul Warding 1, Penance 1, Renewed Hope 5, Divine Aegis 3, Power Infusion 1, Improved Renew 3, Holy Specialization 5, Divine Fury 5, Inspiration 3, Improved Healing 3."></div><figcaption>Meow Forpi: rank 1 on Gharalis (623 HPS) and rank 3 on Old Gloomlurker. A 32 / 19 that takes Wand Specialization and gives up Holy Binding and one point of Mental Agility. <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/#b=9dad53.025005021330011531.03505003030000000.00000000000000000" target="_blank" rel="noopener">Open in the BrokenMeta calculator</a></figcaption></figure>
+</section>
+
+<section id="matter">
+  <h2>Does the build change your HPS?</h2>
+  <p class="lede">Not in any way this data can show. The groups below are close together, and the gaps are smaller than the spread inside each group.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Group</th><th class="num">Priests</th><th class="num">Avg percentile</th></tr></thead>
+    <tbody>
+      <tr><td>Standard 31 / 20, spare point in Holy Binding</td><td class="num">29</td><td class="num">54</td></tr>
+      <tr><td>Standard 31 / 20, spare point in Holy Nova</td><td class="num">12</td><td class="num">52</td></tr>
+      <tr><td>Standard 31 / 20, spare point in Blessed Recovery</td><td class="num">17</td><td class="num">44</td></tr>
+      <tr><td>With Power Infusion</td><td class="num">127</td><td class="num">47</td></tr>
+      <tr><td>Without Power Infusion</td><td class="num">15</td><td class="num">54</td></tr>
+      <tr><td>32 / 19</td><td class="num">10</td><td class="num">61</td></tr>
+      <tr><td>33 / 18</td><td class="num">9</td><td class="num">26</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="plain">
+    <li>These counts cover the 142 priests with a parse on a boss that has 10 or more parses.</li>
+    <li>Holy Binding, Holy Nova and Blessed Recovery add almost no healing themselves, so the gap between them reflects who picked them, not the talent.</li>
+    <li>Power Infusion usually goes to a damage dealer, so it adds nothing to your own HPS. Dropping it for Holy points can raise your parse while lowering the raid's damage.</li>
+    <li>The 32 / 19 and 33 / 18 groups are about ten priests each, which is too few to read anything into.</li>
+  </ul>
+</section>
+
+<footer id="method">
+  <p><strong>Method.</strong> Read from the public <a href="https://forever.warcraftlogs.com/zone/rankings/3002?metric=hps&amp;class=Priest&amp;spec=Discipline" target="_blank" rel="noopener">Warcraft Logs Forever healing rankings</a> for Discipline Priest on the evening of December 9, 2026, a few hours after the raids opened. It covers every ranked kill at that moment in Hyjal Summit (20 players), Barrow Deeps (10) and Onyxia's Lair (40). Kills were logged between 23:00 UTC on December 9 and 02:00 UTC on December 10.</p>
+  <ul>
+    <li>Warcraft Logs decides who counts as Discipline. Builds with as few as 26 Discipline points are included.</li>
+    <li>Talent builds come from the talent tree shown on each ranking row. Tree pictures are drawn from BrokenMeta's talent data.</li>
+    <li>Parses per boss: Bandalar 67, Old Gloomlurker 27, Gharalis 16, Ancient of Decay 10, Time-Lost Battalion 5, Kathris 4, Onyxia 71, Chillhowl 6, Khalith 3, Elder Tangleclaw 2, Well of Sorrow 1, Amethrax 1. Seven other Hyjal bosses and three Barrow Deeps bosses had no Disc parse yet.</li>
+    <li>Three priests have points in Shadow. Their Shadow points are not drawn in the pictures.</li>
+    <li>Related pages: <a href="../forever-disc-priest-prep/">Disc Priest Prep</a>, <a href="../forever-disc-priest-kit/">Disc Priest Kit</a>, <a href="../doublezug-forever-priest/">DoubleZug Forever Priest</a>.</li>
+  </ul>
+</footer>
+</main>
+</body>
+</html>
