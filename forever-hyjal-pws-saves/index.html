@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="Every Power Word: Shield in a Forever Hyjal Summit log, checked against how close each tank came to dying.">
+<meta name="created" content="2026-12-10">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Hyjal Summit PW:S Saves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f3f4f8; --surface: #fdfdfe; --ink: #1a1b23; --ink-2: #454858; --muted: #686b7b; --line: #e0e2eb;
+  --disc: #4636a8; --disc-soft: #ecebfb;
+  --tank: #2b6f68; --tank-soft: #e1f1ee;
+  --warn: #94650a; --warn-soft: #fbf0d6;
+  --bad: #a3352a; --bad-soft: #fbe6e3;
+  --font-display: "Marcellus", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121319; --surface: #1a1c25; --ink: #e8e9f0; --ink-2: #c1c3d0; --muted: #9597a8; --line: #2c2f3b;
+    --disc: #aa9eff; --disc-soft: #241f40; --tank: #7ccac1; --tank-soft: #15302d; --warn: #e6b656; --warn-soft: #2f2713;
+    --bad: #f08a7c; --bad-soft: #3a1c19; color-scheme: dark;
+  }
+}
+html { scroll-padding-top: 60px; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body); padding-inline: 16px; }
+main { max-width: 980px; margin: 0 auto; padding-block: 36px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+h2 { font-size: 27px; } h3 { font-size: 20px; }
+p { margin: 0; max-width: 72ch; }
+a { color: var(--disc); }
+.eyebrow { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--ink-2); font-size: 16px; }
+section, header { display: grid; gap: 16px; }
+nav.jump { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; gap: 6px 18px; flex-wrap: wrap; padding-block: 10px; font-size: 14px; }
+nav.jump a { text-decoration: none; color: var(--ink-2); font-weight: 500; }
+nav.jump a:hover { color: var(--disc); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; }
+.tile b { font: 500 26px var(--font-mono); }
+.tile span { color: var(--muted); font-size: 13px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+.box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.tag { display: inline-block; font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+.tag.save { color: var(--disc); background: var(--disc-soft); }
+.tag.help { color: var(--tank); background: var(--tank-soft); }
+.tag.miss { color: var(--bad); background: var(--bad-soft); }
+.moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.moment { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 8px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.moment.save { --c: var(--disc); } .moment.help { --c: var(--tank); } .moment.miss { --c: var(--bad); }
+.moment .head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.moment .letter { font: 500 13px var(--font-mono); color: var(--muted); }
+.moment p { color: var(--ink-2); font-size: 14px; }
+.moment .num { font: 500 13px var(--font-mono); color: var(--ink); }
+.pull { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 8px; }
+.pull .meta { color: var(--muted); font-size: 13px; }
+.lane-label { font: 500 12px var(--font-mono); color: var(--ink-2); }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font: 11px var(--font-mono); fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+th { font: 500 12px var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+td.n { font-family: var(--font-mono); text-align: right; } th.n { text-align: right; }
+.barcell { width: 40%; }
+.bar { height: 10px; border-radius: 3px; background: var(--disc); }
+.bar.tank { background: var(--tank); }
+.fine { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Hyjal Summit · Forever · Dec 9, 2026 · Disc review</div>
+  <h1>Did Power Word: Shield save anyone?</h1>
+  <p class="lede">Every Power Word: Shield from Spuggies Noblerot in this log, checked against how close each target came to dying. Covers 3 boss pulls: Bandalar kill, Old Gloomlurker wipe, Old Gloomlurker kill.</p>
+  <p><a href="https://forever.warcraftlogs.com/reports/Dvgxnt27PrWJz3YQ">Open the report on Warcraft Logs</a></p>
+</header>
+
+<nav class="jump">
+  <a href="#answer">Short answer</a>
+  <a href="#moments">The moments</a>
+  <a href="#pulls">Every pull</a>
+  <a href="#targets">Who got shielded</a>
+  <a href="#method">How this was measured</a>
+</nav>
+
+<div class="tiles" id="tiles"></div>
+
+<section id="answer">
+  <h2>Short answer</h2>
+  <div class="box">
+    <ul>
+      <li><b>Yes, twice.</b> Ilove Kelly on the Gloomlurker wipe (1:23) would have been left with about 100 health without the shield. Ironfang, mid-Last Stand on the Bandalar kill (3:38 and 3:47), took two full shields while missing more than his normal max health.</li>
+      <li><b>Two more were real help</b> but not life or death: Ironfang at 3:43 on the Gloomlurker kill and Kelly at 2:50 on Bandalar each had a shield eat about 1k while they sat around 75% health missing.</li>
+      <li><b>One shield wasn't enough:</b> Ironfang's death on the Gloomlurker wipe (1:47). The shield absorbed everything it could and broke; two hits of 3.6k and 3.0k landed after it, and Weakened Soul blocks a second shield anyway.</li>
+      <li>Shields went where they mattered: <span id="tankShare"></span> of all absorbs were on the two tanks.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="moments">
+  <h2>The moments</h2>
+  <p class="fine">Each chart is the tank's estimated health (100% = full, 0% = dead at normal max). Purple diamonds are shield absorbs, sized by amount. Hover a diamond for the numbers. Each card links to that exact window in the log.</p>
+  <div class="moments" id="momentCards"></div>
+</section>
+
+<section id="pulls">
+  <h2>Every pull</h2>
+  <div class="legend">
+    <span><i style="background:var(--tank)"></i>Estimated health</span>
+    <span><i style="background:var(--disc)"></i>Shield absorb</span>
+    <span><i style="background:var(--bad)"></i>Death</span>
+    <span><i style="background:var(--warn-soft);border:1px solid var(--warn)"></i>Under 25% health</span>
+  </div>
+  <div id="pullCharts" style="display:grid;gap:14px"></div>
+</section>
+
+<section id="targets">
+  <h2>Who got shielded</h2>
+  <p class="fine">Total Power Word: Shield absorbed per target, all 3 pulls.</p>
+  <div class="box"><table id="targetTable"><thead><tr><th>Target</th><th class="n">Absorbed</th><th class="n">Share</th><th></th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="method">
+  <h2>How this was measured</h2>
+  <div class="box">
+    <ul>
+      <li>This log doesn't record health values, so health is <b>estimated</b>: damage taken minus healing received, reset to full whenever a heal overheals. It can drift between overheals, so treat every number as close, not exact.</li>
+      <li>Max health comes from each tank's death on the Gloomlurker wipe: about <b>10,160</b> for Ironfang and <b>8,730</b> for Ilove Kelly. Last Stand adds about 30% for 20s, which is why Ironfang's line goes below 0% on Bandalar and he lives.</li>
+      <li>"Would have died" means the shield's absorb plus the damage already missing came to roughly the target's max health. The margin of error is a few hundred to about 1k health.</li>
+      <li>Other high-looking spots were left out on purpose: Silvey (Gloomlurker wipe, 3:15) and Spuggies (Bandalar, 4:41) died seconds later as the pull fell apart, and the Cloudz and Krillass estimates rest on max-health guesses that aren't reliable.</li>
+      <li>Each Power Word: Shield here absorbs up to 1,169.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script>
+const DATA = {"1":{"n":"Bandalar, Summit Guardian","k":true,"dur":294,"start":271876,"de":"1:45~Nebula Wobblegut~Hellfire|4:38~Drewid Forever~Melee|4:41~Spuggies Noblerot~Melee|4:46~Toasted Ravs~Thorns Aura|4:52~Throg Meatfist~Thorns Aura","c":"10.8~9|29.3~15|35~9|40.3~4|41.9~5|45.1~16|54~9|57.6~15|65.7~9|76.8~9|78.3~15|86.5~6|90.1~16|96.6~9|101.4~17|102.9~15|115.6~9|120.8~15|127.6~9|139.4~9|155~9|156.6~12|169.6~15|171.1~9|176.8~12|178.5~16|184.7~9|195.7~9|214~16|217.7~9|225.6~15|227.1~9|241~1|244~9|253.3~9|257.5~15|267.2~9|273.2~6|274.7~11|276.2~15|277.7~12|283.8~9|291.8~12|293.3~9","a":"0.7~9~108~0|0.8~9~123~0|1.3~9~938~2070|1.4~1~143~0|2.1~15~139~0|3.6~1~156~0|3.9~15~79~0|3.9~1~124~0|4~1~140~0|5.6~15~137~0|7.3~15~147~0|7.4~1~163~0|7.5~1~126~0|7.5~1~156~0|9~15~137~0|9.3~15~135~0|9.5~1~161~9|10.7~15~152~0|10.8~15~120~0|11.3~9~1169~4233|12.4~15~123~14|36.2~9~146~3312|36.2~9~131~3312|36.8~9~147~3312|37~9~745~4337|41.1~4~1154~3231|41.9~4~15~1912|43.7~15~625~0|45.6~16~509~3344|46~15~544~116|46.1~16~660~2277|48.3~5~140~0|48.3~5~211~0|55.4~9~112~4012|56.3~9~129~3454|57.6~15~623~5711|58.1~9~17~0|58.5~15~546~5414|59.3~5~138~0|59.3~5~178~0|59.4~9~95~0|59.4~9~131~0|59.6~9~99~0|59.6~9~126~0|60.1~9~460~1658|66.7~9~106~2849|67.7~5~172~0|68~5~155~0|68~5~152~0|68.3~9~94~2849|68.7~9~969~3967|69.1~5~23~0|77.4~9~12~0|77.8~9~39~0|78.8~15~55~0|79.4~9~45~0|79.5~9~750~0|80.5~15~125~0|81~15~70~0|81.4~9~43~0|82.2~15~135~0|82.6~9~57~0|83.4~9~48~0|83.4~9~37~0|83.9~15~111~0|84.1~9~48~0|85.4~9~90~38|85.7~15~77~0|87.3~6~138~0|87.4~6~119~0|87.4~6~144~0|87.4~15~138~0|90.1~6~184~0|90.1~6~135~0|90.1~6~137~0|91~15~458~200|92.9~6~127~0|93.9~6~179~0|95.7~6~6~112|97.4~9~113~1544|97.8~9~1056~2479|102.1~17~1169~1959|104.9~15~543~931|105.1~15~626~931|116.8~9~112~4635|117.5~9~113~1323|118.4~9~944~2313|121~15~270~0|121~15~582~0|122.5~15~317~251|129.5~9~133~1392|129.5~9~110~1392|131.1~9~123~0|133.1~9~121~0|133.2~9~119~0|135.1~9~145~0|135.2~9~118~0|135.5~9~300~3685|140.2~9~132~1203|141.1~9~108~639|141.8~9~929~1296|156.2~9~1169~3108|169.7~15~599~6071|170.2~15~445~6071|170.3~15~125~6547|171.6~9~112~2962|173.6~9~123~889|174.4~9~934~4470|179~16~1169~1436|179~12~1169~1657|186.1~9~1169~2664|196.1~9~106~6062|196.1~9~112~6062|196.3~9~128~6062|198.1~9~108~6062|198.2~9~120~6062|199.9~9~595~731|218.8~9~1169~9481|227.4~9~1169~11155|228~15~545~5808|229.5~15~556~5785|229.5~16~809~0|230.8~15~68~3817|231.9~16~360~495|244.2~9~109~6413|244.9~9~122~6413|245.9~9~938~6427|248.6~1~162~1511|248.7~1~147~1511|252.1~1~151~768|253.8~9~1169~4288|254.7~1~157~0|255.6~1~160~0|257.5~15~511~2971|259.7~15~22~1250|260.7~1~159~0|262.3~15~636~1215|262.6~1~118~0|264.9~1~115~37|267.4~9~110~2428|267.4~9~128~2428|267.6~9~105~2428|269.6~9~137~2194|269.6~9~127~2194|271.6~9~119~1620|273.3~6~140~2316|274.6~9~443~1214|276.2~11~1169~517|276.9~6~119~1933|277.1~15~566~1682|277.9~12~1169~3884|278.2~15~603~1707|280.5~6~157~1549|280.9~6~152~857|281~6~154~857|284.3~9~1161~6508|287.8~6~144~857|288.9~6~163~857|289~6~140~1219","t9":"0,20,22,42,28,14,1,24,26,42,39,43,37,47,48,39,40,22,16,10,10,1,3,0,3,3,3,3,4,2,2,3,48,48,43,33,33,44,29,17,18,2,2,26,26,48,48,49,49,50,44,27,60,62,40,39,34,0,0,0,16,14,34,28,49,39,28,28,39,26,18,41,77,77,54,39,2,0,0,0,0,0,0,0,0,0,0,3,1,2,2,3,46,48,40,63,57,24,23,25,9,9,29,30,30,32,33,34,19,22,10,7,7,53,48,46,46,19,23,19,22,21,21,41,61,62,52,64,54,19,0,0,0,0,0,36,36,55,51,52,12,13,13,15,15,9,9,12,12,13,13,15,15,11,8,3,32,31,54,54,55,51,29,31,28,29,29,33,33,36,36,29,29,9,44,41,41,42,37,60,62,77,77,78,87,87,26,15,20,13,17,17,17,15,17,62,60,60,60,21,20,16,16,1,2,1,2,2,3,3,3,0,2,23,70,70,71,82,93,88,89,91,110,101,102,124,110,110,78,79,72,43,43,8,5,44,46,44,45,45,42,58,49,63,63,63,60,49,44,64,41,38,77,54,41,40,35,16,22,21,40,39,26,24,25,24,24,24,22,22,16,16,0,0,12,65,62,64,85,79,75,77,79,56,64,58,59,59,59,50,50,16,0,0,0","t15":"0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,7,7,8,8,8,5,6,10,12,11,10,10,13,13,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,16,16,23,23,23,40,31,54,61,75,59,65,62,55,48,48,11,18,20,20,13,16,12,8,3,1,1,4,1,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,10,8,13,11,9,20,26,24,30,43,46,67,62,62,11,0,0,0,0,0,0,0,6,26,22,44,44,54,67,0,0,3,0,6,18,15,16,13,25,21,28,22,13,0,1,1,2,2,2,2,1,1,2,3,3,3,3,3,3,11,11,18,18,18,18,29,28,28,28,34,34,41,47,41,53,60,51,63,75,75,45,50,16,69,81,85,81,76,43,51,6,11,8,20,11,11,7,17,13,15,7,8,4,3,3,1,0,0,0,1,2,1,3,4,4,6,6,7,7,7,15,15,15,15,21,21,24,32,54,62,68,81,62,62,73,73,73,66,66,44,39,32,37,58,63,63,63,69,65,65,65,62,62,62,62,50,46,51,38,34,29,32,33,34,40,35,34,34,30,8,2,14,14,16,16,17,17,17,17,17,17,17,13,13,19,19,19,20,33,40,54,61,75,62,17,17,17,17,10,16,23,36,36,36"},"9":{"n":"Old Gloomlurker","k":false,"dur":212,"start":1088455,"de":"1:47~Ironfang Bloodaxe~Melee|2:31~Saren Vll~Gruesome Wail|3:10~Ilove Kelly~Melee|3:13~Void Creation~Melee|3:15~Silvey Silverson~Melee|3:15~Drewid Forever~Melee|3:20~Xolten Lockedin~Melee|3:24~Zildha Hunt~Melee|3:25~Throg Meatfist~Gruesome Wail|3:27~Chowchow Healmane~Melee","c":"1.7~15|6.5~12|8~9|23.3~15|27.4~9|44.6~1|46.1~9|54.3~9|55.9~12|69.6~15|83.6~15|85.2~9|103.6~9|105.1~15|113.1~15|124.7~15|137.8~15|145.6~15|158~15|159.8~5|170.2~15|181.5~15|183.7~12|205.7~4","a":"8.4~9~1139~0|9.7~9~30~1839|11.4~15~1169~163|18.2~12~1169~459|29.5~9~780~0|32.5~9~389~776|35.4~15~42~0|37.4~15~201~0|37.6~15~675~0|39.4~15~236~0|41.4~15~15~208|45.4~1~237~1180|47.4~9~195~2874|47.4~1~237~1180|47.5~9~974~3148|49.4~1~324~802|51.4~1~302~400|53.4~1~69~560|55.9~9~1169~4524|70.9~15~1169~2329|79.1~12~243~0|81.1~12~252~0|83.1~12~234~0|83.7~15~1169~7436|85.1~12~288~0|85.6~9~1169~420|105.5~9~1169~4184|106.2~15~1169~3880|113.7~15~1169~3029|124.8~15~253~2115|125.3~15~916~3290|137.8~15~1169~122|145.8~15~1169~3818|158.5~15~1169~1915|160.6~5~53~1236|166.5~5~60~254|170.4~15~1041~0|170.5~15~128~45|172.5~8~239~1835|174.5~8~266~953|176.5~8~231~517|178.5~8~215~256|182.2~15~1169~0|184.5~12~266~281|195.2~8~951~5632|205.2~12~903~757|210.2~4~319~2257","t9":"25,25,51,51,24,17,41,24,0,18,12,32,24,17,12,0,0,32,19,13,13,0,0,11,31,24,33,19,8,0,0,0,8,4,19,54,54,43,32,2,0,0,0,19,18,12,32,31,31,33,49,51,38,70,55,45,58,58,87,71,71,71,71,59,59,41,41,30,30,20,20,20,27,46,46,34,18,5,1,3,3,2,2,3,0,4,4,2,23,25,46,48,48,50,40,30,30,30,50,52,72,62,62,58,58,76,71,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100","t15":"0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,1,1,8,44,44,44,72,72,50,43,24,14,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,5,5,2,2,4,4,6,6,7,7,8,16,16,16,16,16,16,16,16,15,15,15,15,29,29,29,44,27,7,0,0,0,0,11,11,11,27,22,54,74,85,85,44,44,2,16,18,18,31,31,26,22,41,41,43,33,35,35,53,53,60,44,44,44,44,62,62,50,65,43,35,58,11,25,8,8,8,26,26,46,71,24,38,24,21,14,2,17,38,50,68,75,25,19,1,21,0,56,56,62,50,40,46,46,67,46,83,56,72,57,57,51,20,15,11,22,22,17,17,30,23,23,16,17,30,19,16,24,24,50,43,88,94,85,85,81,56,25,22,0,0,25,40,56,57,88,65,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100"},"10":{"n":"Old Gloomlurker","k":true,"dur":288,"start":1559181,"de":"0:13~Throg Meatfist~Melee|2:26~Zildha Hunt~Gruesome Wail|3:04~Saren Vll~Gruesome Wail","c":"5.5~9|8.7~10|22.5~15|31.6~9|33.1~15|43.4~9|53.4~9|62.6~15|71.5~9|73~15|74.6~6|88.4~9|91.6~15|104.1~9|107.1~15|117.4~9|122.4~15|133.3~9|139.3~16|145.8~15|158.9~9|160.5~6|170.2~9|178.2~16|179.7~2|181.2~13|182.7~18|184.2~9|185.7~15|198.1~9|208.9~9|210.4~15|221.7~9|232.6~9|244.7~9|255.3~15|256.8~9|267~9|278.2~9","a":"1.2~9~1169~1469|7.2~9~1169~607|17~15~875~0|19.5~15~294~1288|25.5~15~1169~2598|35.2~9~1169~2721|35.4~10~248~0|36.4~10~921~627|36.4~15~600~0|37.5~15~569~940|45.4~9~188~1471|45.4~9~981~2440|54~9~1169~3657|70.3~15~1140~0|71.5~15~29~725|79~6~104~0|79~9~224~0|79~15~266~702|79.3~15~903~1175|79.4~9~945~1165|81~6~252~0|83~6~237~0|85~6~237~0|89~6~281~0|89~9~85~1166|90.5~9~814~812|91~6~58~1486|91~9~241~472|91~9~29~472|91.9~15~1169~502|105.9~9~1169~3495|108.8~15~1169~162|122.7~9~90~0|122.7~15~324~0|123.1~9~1079~827|125.6~15~845~689|134.7~9~192~3201|135.1~9~977~4434|140.7~16~268~3034|142.7~16~242~3034|144.7~16~288~3011|146.8~16~371~3737|146.8~15~816~5529|147.2~15~353~6619|159.6~9~1169~2353|166.2~6~1169~2162|170.3~9~236~2284|172.3~9~190~694|173~9~743~1328|178.3~16~249~2290|180.3~2~234~1394|180.3~16~301~1597|182.3~13~245~3494|182.3~2~284~1124|182.3~16~286~1330|184.3~9~245~1201|184.3~18~281~1901|184.3~2~287~1124|184.3~13~262~3494|184.3~16~277~946|184.4~18~888~2650|185.6~9~924~2463|186.3~2~276~1124|186.3~15~216~0|186.3~13~246~3111|186.8~15~953~637|188.3~16~56~299|188.3~13~278~2728|199~9~1169~2372|200.1~2~88~1542|210~9~176~361|210~8~252~1265|210~13~138~67|211.1~9~993~2785|212~15~244~0|212~8~201~955|212.2~15~925~475|214~8~287~705|216~8~214~737|222~9~206~5205|223.8~9~963~7335|233.2~9~1169~4662|246.4~9~1169~3318|255.4~15~1169~764|257.7~9~220~593|259.7~9~255~229|261.2~9~694~1687|267.7~9~223~2242|267.9~9~946~3537|279~9~1169~3822","t9":"0,14,14,45,4,25,0,6,2,2,2,19,19,19,15,4,23,0,19,0,0,0,0,0,0,0,18,18,13,6,0,0,0,0,0,29,29,27,41,0,0,1,20,18,18,24,21,33,33,35,35,47,42,28,42,64,62,70,70,67,67,52,48,0,19,17,13,29,27,23,20,6,3,0,0,0,0,0,0,11,13,13,15,0,22,22,27,7,11,11,8,8,13,10,10,5,2,21,42,40,40,40,25,36,28,34,24,18,15,22,22,19,16,33,46,41,34,24,0,0,0,0,0,8,7,24,24,22,29,9,20,20,32,32,32,44,38,38,29,29,69,63,65,61,63,63,59,59,59,56,55,42,30,2,2,0,0,0,19,23,23,42,38,38,38,36,43,43,40,22,22,12,13,8,4,34,34,20,20,35,41,39,12,12,12,24,17,49,52,67,62,32,32,66,26,43,31,44,31,23,21,20,3,22,22,15,11,11,4,4,4,27,27,29,29,30,64,62,34,57,55,76,49,72,61,60,42,8,8,27,40,40,39,46,15,9,0,19,18,18,37,32,32,26,35,35,33,22,15,9,9,9,2,4,1,7,6,6,3,2,2,19,19,43,37,34,28,35,31,55,55,52,59,61,96,96,60,59,59,38,36,70,56,75,50,59,0,0,0","t15":"0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,15,15,33,33,26,30,30,9,25,25,0,0,0,0,0,0,0,11,11,13,26,29,29,35,35,38,43,32,32,24,24,24,43,32,32,32,32,27,42,37,22,22,22,22,22,22,20,0,0,0,0,8,8,8,8,8,8,8,8,13,16,16,38,33,36,19,6,0,4,0,2,6,1,1,18,14,30,30,23,18,18,18,32,32,28,38,38,33,2,11,7,20,20,16,28,28,23,33,33,29,38,11,0,0,0,8,9,8,21,21,23,23,45,45,47,67,55,13,24,0,0,16,19,19,63,63,63,76,63,35,26,25,25,50,50,50,62,62,44,41,41,41,41,41,41,49,62,62,65,34,37,20,4,0,2,2,3,0,3,0,23,21,22,1,1,1,7,7,10,24,24,24,41,41,41,36,32,31,30,30,19,19,19,34,32,31,31,31,31,33,32,0,5,8,7,28,25,27,27,23,0,3,0,3,3,0,0,19,16,16,16,16,33,33,33,18,28,47,46,46,49,49,43,39,23,19,17,21,15,15,14,7,22,25,19,21,18,35,33,35,49,48,45,48,48,32,4,3,0,3,0,2,16,15,6,6,2,19,19,14,26,24,22,22,22,21,21,21,21"}};
+const CODE = 'Dvgxnt27PrWJz3YQ';
+const NAMES = {1:'Chrisayder',2:'Xolten',4:'Krillass',5:'Throg',6:'Nation Five',8:'Silvey',9:'Ironfang',10:'Chowchow',11:'Revalate',12:'Spuggies',13:'Toasted',15:'Ilove Kelly',16:'Cloudz',17:'Popo',18:'Nebula'};
+const MAXHP = {9:10157, 15:8727};
+const PULLS = [
+  {id:1, label:'Bandalar, Summit Guardian · Kill'},
+  {id:9, label:'Old Gloomlurker · Wipe (pull 1)'},
+  {id:10, label:'Old Gloomlurker · Kill (pull 2)'}
+];
+const MOMENTS = [
+  {key:'A', kind:'save', tag:'Near-save', fight:1, tg:9, a:205, b:236, title:'Ironfang during Last Stand, Bandalar kill, 3:34–3:48',
+   text:'Hits of 2.1k, 4.6k and 2.2k, then Last Stand at 3:36. At 3:38.8 a shield ate 1,169 while he was ~9.5k down. By 3:45 he was ~12.6k down, past his normal max, alive only on Last Stand. At 3:47.4 a second shield ate another 1,169 at ~11.2k down. Without it: roughly 900 health left even with Last Stand.',
+   ls:[216,236]},
+  {key:'B', kind:'save', tag:'Near-save', fight:9, tg:15, a:76, b:89, title:'Ilove Kelly, Gloomlurker wipe, 1:21–1:24',
+   text:'2.7k + 1.8k + 0.25k + 0.9k in about 2 seconds. The shield absorbed 1,169 with Kelly ~7.4k down out of ~8.7k. Without it they\'d have been about 100 health from dying. Heals of 2.8k and 2.6k landed right after. Closest call in the log.'},
+  {key:'C', kind:'help', tag:'Assist', fight:10, tg:9, a:214, b:229, title:'Ironfang, Gloomlurker kill, 3:41–3:44',
+   text:'The shield ate 963 of a 2.5k hit while he was ~7.3k down. It kept him at about 72% missing instead of 82%.'},
+  {key:'D', kind:'help', tag:'Assist', fight:1, tg:15, a:160, b:176, title:'Ilove Kelly, Bandalar kill, 2:44–2:50',
+   text:'A steady stream of ~600 melee hits. Shields took about 1.1k while Kelly sat ~6.5k down, keeping them near 75% missing rather than ~88%.'},
+  {key:'E', kind:'miss', tag:'Not enough', fight:9, tg:9, a:96, b:109, title:'Ironfang\'s death, Gloomlurker wipe, 1:47',
+   text:'Shielded at 1:44, the shield absorbed its full 1,169 at 1:45.5 and broke. Then 3.6k and 3.0k landed about 2 seconds apart and killed him. The shield did its whole job; Weakened Soul blocks another.'}
+];
+
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const parse = id => {
+  const d = DATA[id];
+  return {
+    dur: d.dur, start: d.start, name: d.n, kill: d.k,
+    trace: {9: d.t9.split(',').map(Number), 15: d.t15.split(',').map(Number)},
+    abs: d.a.split('|').map(r => { const [t, tg, a, def] = r.split('~').map(Number); return {t, tg, a, def}; }),
+    casts: d.c.split('|').map(r => { const [t, tg] = r.split('~').map(Number); return {t, tg}; }),
+    deaths: d.de.split('|').map(r => { const [t, n, kb] = r.split('~'); const [m, s] = t.split(':').map(Number); return {t: m * 60 + s, n, kb}; })
+  };
+};
+const P = Object.fromEntries(PULLS.map(p => [p.id, parse(p.id)]));
+const link = (fight, tg, a, b) => `https://forever.warcraftlogs.com/reports/${CODE}?fight=${fight}&type=damage-taken&view=events&target=${tg}&start=${P[fight].start + a * 1000}&end=${P[fight].start + b * 1000}`;
+const fullName = {9:'Ironfang Bloodaxe', 15:'Ilove Kelly'};
+
+// One health lane. opts: {fight, tg, a, b, w, h, marks}
+function lane(parent, o) {
+  const p = P[o.fight], tr = p.trace[o.tg];
+  const W = o.w, H = o.h, L = 34, R = 6, T = 6, B = 18;
+  const a = o.a ?? 0, b = o.b ?? p.dur;
+  const x = s => L + (s - a) / (b - a) * (W - L - R);
+  const lo = -30, hi = 100;
+  const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${fullName[o.tg]} estimated health, ${fmt(a)} to ${fmt(b)}`}, parent);
+  // death time for this tank in this pull
+  const death = p.deaths.find(d => d.n === fullName[o.tg]);
+  const end = death ? Math.min(b, death.t) : b;
+  // danger band
+  el('rect', {x: L, y: y(25), width: W - L - R, height: y(lo) - y(25), fill: 'var(--warn-soft)'}, svg);
+  for (const v of [100, 50, 0]) {
+    el('line', {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)', 'stroke-dasharray': v === 0 ? '' : '2 3'}, svg);
+    const t = el('text', {x: L - 4, y: y(v) + 4, 'text-anchor': 'end'}, svg); t.textContent = v + '%';
+  }
+  if (o.ls) el('rect', {x: x(Math.max(a, o.ls[0])), width: x(Math.min(b, o.ls[1])) - x(Math.max(a, o.ls[0])), y: T, height: H - T - B, fill: 'var(--tank-soft)', opacity: .6}, svg);
+  if (o.ls) { const t = el('text', {x: x(Math.max(a, o.ls[0])) + 3, y: T + 10}, svg); t.textContent = 'Last Stand'; }
+  if (o.marks) for (const m of o.marks) {
+    el('rect', {x: x(m.a), width: x(m.b) - x(m.a), y: T, height: H - T - B, fill: 'none', stroke: 'var(--muted)', 'stroke-dasharray': '3 3'}, svg);
+    const t = el('text', {x: x(m.a) + 3, y: H - B - 4, style: 'fill:var(--ink)'}, svg); t.textContent = m.key;
+  }
+  // health line
+  let d = '';
+  for (let s = Math.floor(a); s <= Math.ceil(end) && s < tr.length; s++) {
+    const v = Math.max(lo, 100 - tr[s]);
+    d += (d ? 'L' : 'M') + x(s).toFixed(1) + ' ' + y(v).toFixed(1);
+  }
+  el('path', {d, fill: 'none', stroke: 'var(--tank)', 'stroke-width': 1.6, 'stroke-linejoin': 'round'}, svg);
+  // x ticks
+  const step = (b - a) > 120 ? 60 : (b - a) > 40 ? 10 : 5;
+  for (let s = Math.ceil(a / step) * step; s <= b; s += step) {
+    const t = el('text', {x: x(s), y: H - 4, 'text-anchor': 'middle'}, svg); t.textContent = fmt(s);
+  }
+  // shield absorbs
+  for (const ab of p.abs) {
+    if (ab.tg !== o.tg || ab.t < a || ab.t > b) continue;
+    const v = Math.max(lo, 100 - 100 * ab.def / MAXHP[o.tg]);
+    const r = 2 + 4 * Math.sqrt(ab.a / 1169);
+    const g = el('path', {d: `M${x(ab.t)} ${y(v) - r}l${r} ${r}l${-r} ${r}l${-r} ${-r}z`, fill: 'var(--disc)', opacity: .9}, svg);
+    el('title', {}, g).textContent = `${fmt(ab.t)}.${Math.round((ab.t % 1) * 10)} shield absorbed ${ab.a.toLocaleString()} · ~${ab.def.toLocaleString()} health missing after the hit`;
+  }
+  if (death && death.t >= a && death.t <= b) {
+    const cx = x(death.t), cy = y(lo) - 6;
+    el('path', {d: `M${cx - 5} ${cy - 5}L${cx + 5} ${cy + 5}M${cx + 5} ${cy - 5}L${cx - 5} ${cy + 5}`, stroke: 'var(--bad)', 'stroke-width': 2.4}, svg);
+    el('title', {}, el('circle', {cx, cy, r: 7, fill: 'transparent'}, svg)).textContent = `${fmt(death.t)} died (${death.kb})`;
+  }
+  return svg;
+}
+
+// Tiles
+const allAbs = PULLS.flatMap(p => P[p.id].abs);
+const total = allAbs.reduce((s, x) => s + x.a, 0);
+const tankAbs = allAbs.filter(x => x.tg === 9 || x.tg === 15).reduce((s, x) => s + x.a, 0);
+const casts = PULLS.reduce((s, p) => s + P[p.id].casts.length, 0);
+const share = Math.round(100 * tankAbs / total) + '%';
+document.getElementById('tankShare').textContent = share;
+const tiles = [
+  [casts, 'shields cast (3 pulls)'],
+  [Math.round(total / 1000) + 'k', 'damage absorbed'],
+  [share, 'of absorbs on the tanks'],
+  ['2', 'near-saves (A, B)'],
+  ['2', 'big assists (C, D)']
+];
+document.getElementById('tiles').innerHTML = tiles.map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+
+// Moment cards
+const mc = document.getElementById('momentCards');
+for (const m of MOMENTS) {
+  const card = document.createElement('article');
+  card.className = 'moment ' + m.kind;
+  card.innerHTML = `<div class="head"><span class="letter">${m.key}</span><span class="tag ${m.kind}">${m.tag}</span></div><h3>${m.title}</h3>`;
+  lane(card, {fight: m.fight, tg: m.tg, a: m.a, b: m.b, w: 420, h: 150, ls: m.ls});
+  const p = document.createElement('p'); p.textContent = m.text; card.appendChild(p);
+  const l = document.createElement('a'); l.href = link(m.fight, m.tg, m.a, m.b); l.textContent = 'Open this window in Warcraft Logs →'; l.target = '_blank'; l.rel = 'noopener';
+  card.appendChild(l);
+  mc.appendChild(card);
+}
+
+// Pull charts
+const pc = document.getElementById('pullCharts');
+for (const pull of PULLS) {
+  const p = P[pull.id];
+  const box = document.createElement('div'); box.className = 'pull';
+  const nShield = p.casts.length, nTank = p.casts.filter(c => c.tg === 9 || c.tg === 15).length;
+  const absd = p.abs.reduce((s, x) => s + x.a, 0);
+  box.innerHTML = `<h3>${pull.label}</h3><div class="meta">${fmt(p.dur)} · ${nShield} shields cast (${nTank} on tanks) · ${absd.toLocaleString()} absorbed · ${p.deaths.length} deaths</div>`;
+  for (const tg of [9, 15]) {
+    const lab = document.createElement('div'); lab.className = 'lane-label'; lab.textContent = fullName[tg]; box.appendChild(lab);
+    lane(box, {fight: pull.id, tg, w: 940, h: 120, marks: MOMENTS.filter(m => m.fight === pull.id && m.tg === tg), ls: pull.id === 1 && tg === 9 ? [216, 236] : null});
+  }
+  const lnk = document.createElement('a');
+  lnk.href = `https://forever.warcraftlogs.com/reports/${CODE}?fight=${pull.id}&type=healing&view=events&ability=10901`;
+  lnk.textContent = 'All shields this pull in Warcraft Logs →'; lnk.target = '_blank'; lnk.rel = 'noopener';
+  box.appendChild(lnk);
+  pc.appendChild(box);
+}
+
+// Target table
+const byT = {};
+for (const x of allAbs) byT[x.tg] = (byT[x.tg] || 0) + x.a;
+const rows = Object.entries(byT).sort((a, b) => b[1] - a[1]);
+const maxV = rows[0][1];
+document.querySelector('#targetTable tbody').innerHTML = rows.map(([tg, v]) => {
+  const tank = tg === '9' || tg === '15';
+  return `<tr><td>${NAMES[tg] || tg}${tank ? ' <span class="tag help">tank</span>' : ''}</td><td class="n">${v.toLocaleString()}</td><td class="n">${(100 * v / total).toFixed(1)}%</td><td class="barcell"><div class="bar ${tank ? 'tank' : ''}" style="width:${(100 * v / maxV).toFixed(1)}%"></div></td></tr>`;
+}).join('');
+</script>
+</body>
+</html>
