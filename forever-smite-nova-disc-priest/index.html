@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<meta name="description" content="WoW Forever Smite and Holy Nova Discipline priest: three 31-point Discipline damage builds that can still heal, the full damage rotation with Mind Blast and Shadow Word: Pain, a damage and mana calculator, and what it costs your healing after the December 15 changes.">
+<meta name="description" content="WoW Forever Smite and Holy Nova Discipline priest: three 31-point Discipline damage builds that can still heal, the full damage rotation, and calculators for Holy Nova, one-target loops, dungeon packs and free Nova procs.">
 <meta name="created" content="2026-12-18">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -117,6 +117,16 @@ footer p { max-width: none; }
 <style>
 .inputs select { font: 500 14px var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; width: 100%; box-sizing: border-box; }
 .trees { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.strip-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; }
+.strip { display: flex; gap: 2px; min-width: 760px; }
+.blk { flex: 1 1 0; min-width: 0; border-radius: 4px; padding: 9px 2px; font: 500 11px var(--font-mono); text-align: center; white-space: nowrap; overflow: hidden; border: 1px solid; }
+.b-swp, .b-mb { background: var(--disc-soft); border-color: var(--disc); color: var(--disc); }
+.b-hf, .b-smite { background: var(--raid-soft); border-color: var(--raid); color: var(--raid); }
+.b-pen { background: var(--skip-soft); border-color: var(--skip); color: var(--skip); }
+.blk.gap { border: 1px dashed var(--line); background: transparent; }
+ol.seq { margin: 0; padding-left: 26px; columns: 190px 4; column-gap: 28px; font-size: 13.5px; color: var(--ink-2); }
+ol.seq li { break-inside: avoid; padding-block: 2px; white-space: pre-wrap; }
+ol.seq li::marker { font: 500 12px var(--font-mono); color: var(--muted); }
 </style>
 </head>
 <body>
@@ -128,7 +138,7 @@ footer p { max-width: none; }
 </header>
 
 <nav class="jump" aria-label="Sections">
-  <a href="#short">Short answer</a><a href="#builds">Builds</a><a href="#talents">Damage talents</a><a href="#play">How to play</a><a href="#nova">Damage math</a><a href="#cost">What it costs</a><a href="#where">Where it works</a><a href="#unsure">Unverified</a>
+  <a href="#short">Short answer</a><a href="#builds">Builds</a><a href="#talents">Damage talents</a><a href="#play">How to play</a><a href="#nova">Your numbers</a><a href="#novacalc">Nova calculator</a><a href="#rot">Rotation planner</a><a href="#pack">Pack planner</a><a href="#procs">Free Novas</a><a href="#guide">Openers</a><a href="#cost">What it costs</a><a href="#where">Where it works</a><a href="#unsure">Unverified</a>
 </nav>
 
 <section id="short">
@@ -213,6 +223,7 @@ footer p { max-width: none; }
         <li><b>Penance</b> on the enemy when nobody will need it as a heal in the next 12 seconds.</li>
         <li><b>Smite</b> as filler.</li>
         <li><b>Shadow Word: Death</b> only as a killing blow. If the target survives you take 30% of your maximum health.</li>
+        <li><b>Devouring Plague</b> only with Inner Focus, or to dump mana at the end of a fight.</li>
       </ol>
     </div>
     <div class="panel dung">
@@ -251,33 +262,172 @@ footer p { max-width: none; }
   <div class="note-box">
     <p><b>Holy Fire on a lone target is a mana choice.</b> With Pain already switching on Power in Light, replacing Smites with Holy Fire costs about 5% damage per second on one target and saves about 9% mana. With any adds in Nova range, the free Novas put it ahead.</p>
     <p><b>The rank 1 Holy Fire trick.</b> DoubleZug's sheet points out that Searing Light procs come from Holy Fire's ticks, and rank 1 ticks just as often as rank 8 for about a third of the mana (77 against 232 in the sheet). When mana is tight, rank 1 Holy Fire on a long-lived mob is the cheapest way to earn free Novas.</p>
-    <p><b>Skip Devouring Plague.</b> 985 mana for 848 damage over 24 seconds is less than half the damage per mana of Pain.</p>
+    <p><b>Devouring Plague is an Inner Focus button.</b> It costs 985 mana (886 with Mental Agility) for 848 damage over 24 seconds, which is the worst damage per mana in the kit and less than half of Pain's. Raid buffs don't fix that: they add spell damage, and Pain gains more from spell damage than Plague does. But it does about as much per cast as Pain, so on one target it is the best thing to make free with Inner Focus, and it is fine in the last 24 seconds of a fight when leftover mana is worth nothing. It also heals you for the damage it does.</p>
   </div>
 </section>
 
 <section id="nova">
-  <h2>Damage math</h2>
-  <p class="lede">Change the numbers to match your character. Everything assumes the 31 / 20 build with 3 / 3 Holy Precision and Power in Light active.</p>
+  <h2>Your numbers</h2>
+  <p class="lede">Set these once. Every calculator below uses them. Everything assumes the 31 / 20 build with 3 / 3 Holy Precision.</p>
   <div class="calc">
     <div class="inputs">
       <label>Spell damage<input id="i-sp" type="number" min="0" max="2000" step="10" value="350" inputmode="numeric"></label>
       <label>Holy crit chance %<input id="i-crit" type="number" min="0" max="100" step="1" value="15" inputmode="numeric"></label>
-      <label>Enemies in Nova range<input id="i-n" type="number" min="1" max="30" step="1" value="5" inputmode="numeric"></label>
       <label>Mana pool<input id="i-mana" type="number" min="500" max="30000" step="100" value="6500" inputmode="numeric"></label>
+      <label>Mana per 5 sec while casting<input id="i-mp5" type="number" min="0" max="1000" step="5" value="90" inputmode="numeric"></label>
       <label>Target<select id="i-tgt"><option value="0">Dungeon mob, no misses</option><option value="17">Raid boss, Shadow misses 17%</option><option value="14">Raid boss with Shadow Focus 3</option></select></label>
     </div>
-    <div class="facts" id="facts"></div>
     <div class="tw"><table>
       <thead><tr><th>Spell</th><th class="num">Damage</th><th class="num">Cast</th><th class="num">Mana</th><th class="num">Damage / sec</th><th class="num">Damage / mana</th></tr></thead>
       <tbody id="calc-rows"></tbody>
     </table></div>
-    <p class="small">Damage is the average per cast, including crits at 150% and misses on the chosen target. Damage per second counts only the time spent casting that spell. Base values and coefficients are from ForeverDB: Shadow Word: Pain 762 over 18 seconds with 0.2 a tick, Mind Blast 477 to 503 with 0.429, Smite 160 to 180 with 0.714, Holy Fire 184 to 232 plus 75 over 10 seconds with 0.75 on the hit, Shadow Word: Death 444 to 472 with 0.429, Holy Nova 174 to 200 with 0.107. Penance uses 92 a hit with a guessed 0.571 total coefficient. Shadow spells get 5% less crit because Holy Specialization does not cover them.</p>
+    <p class="small">Damage is the average per cast with Power in Light active, including crits at 150% and misses on the chosen target. Damage per second counts only the time spent casting that spell. Base values and coefficients are from ForeverDB: Shadow Word: Pain 762 over 18 seconds with 0.2 a tick, Mind Blast 477 to 503 with 0.429, Smite 160 to 180 with 0.714, Holy Fire 184 to 232 plus 75 over 10 seconds with 0.75 on the hit, Shadow Word: Death 444 to 472 with 0.429, Holy Nova 174 to 200 with 0.107. Penance uses 92 a hit with a guessed 0.571 total coefficient. Devouring Plague uses its base 848 with a guessed 0.8, its Classic value. Shadow spells get 5% less crit because Holy Specialization does not cover them. Mana per 5 seconds while casting is the second regen number on your character sheet.</p>
+  </div>
+</section>
+
+<section id="novacalc">
+  <h2>Holy Nova calculator</h2>
+  <div class="calc">
+    <div class="inputs">
+      <label>Enemies in Nova range<input id="i-n" type="number" min="1" max="30" step="1" value="5" inputmode="numeric"></label>
+    </div>
+    <div class="facts" id="facts"></div>
   </div>
   <ul class="plain">
     <li><b>Nova barely scales with gear.</b> Its coefficient is 0.107, so 100 more spell damage adds about 13 damage per enemy. Smite gains about 89 and Pain about 126 from the same gear.</li>
-    <li><b>Free Novas are slow to arrive.</b> Holy Fire ticks 5 times, every 2 seconds. At 10% a tick, one Holy Fire gives at least one proc about 41% of the time. Keeping it up on one mob averages a free Nova about every 20 seconds.</li>
     <li><b>Nova as a heal.</b> DoubleZug's sheet puts rank 6 Nova at about 640 healing per party member in raid buffs, 5.9 healing per mana across 5 people. That is close to Prayer of Healing's efficiency and instant, but only within 10 yards.</li>
   </ul>
+</section>
+
+<section id="rot">
+  <h2>Rotation planner, one target</h2>
+  <p class="lede">Five loops, from cheapest to heaviest. Each adds one spell to the one before. The planner plays each loop for your fight length and shows what it does, what it costs, and how much of your time it leaves for healing.</p>
+  <div class="calc">
+    <div class="inputs">
+      <label>Fight length, seconds<input id="i-len" type="number" min="20" max="900" step="10" value="180" inputmode="numeric"></label>
+      <label>Mana kept for healing %<input id="i-res" type="number" min="0" max="95" step="5" value="40" inputmode="numeric"></label>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Loop</th><th class="num">DPS</th><th class="num">Mana / min</th><th class="num">Time casting</th><th class="num">Mana lasts</th><th>For this fight</th></tr></thead>
+      <tbody id="tier-rows"></tbody>
+    </table></div>
+    <div class="note-box" id="tier-pick"></div>
+    <div class="inputs">
+      <label>Show the first 30 seconds of<select id="i-loop"></select></label>
+    </div>
+    <div class="strip-wrap"><div class="strip" id="strip" role="img" aria-label="Cast order for the first 30 seconds"></div></div>
+    <ol class="seq" id="seq"></ol>
+    <p class="small">The planner follows a fixed priority: refresh Pain when it falls off, Mind Blast when it is ready, Holy Fire so it lands as its burn ends, Penance when it is ready, then Smite. Loops without Smite wait between casts, and that waiting time is yours for healing. Mind Blast's cooldown starts when the cast finishes. "Mana lasts" is how long the loop runs before you reach the mana you set aside, after regen. Free Novas are not included.</p>
+  </div>
+</section>
+
+<section id="pack">
+  <h2>Pack planner</h2>
+  <p class="lede">Tell it about the pull and how much mana you are willing to spend. It picks casts one at a time, either for the most damage per second or the most damage per mana.</p>
+  <div class="calc">
+    <div class="inputs">
+      <label>Mobs in the pack<input id="p-n" type="number" min="1" max="20" step="1" value="5" inputmode="numeric"></label>
+      <label>Seconds the pack lives<input id="p-life" type="number" min="3" max="120" step="1" value="20" inputmode="numeric"></label>
+      <label>Mana to spend on it<input id="p-mana" type="number" min="0" max="30000" step="50" value="2000" inputmode="numeric"></label>
+      <label>Goal<select id="p-mode"><option value="mana">Most damage per mana</option><option value="time">Most damage, fast</option></select></label>
+    </div>
+    <div class="facts" id="pack-facts"></div>
+    <ol class="seq" id="pack-seq"></ol>
+    <div class="tw"><table>
+      <thead><tr><th>Option at the start of this pull</th><th class="num">Damage</th><th class="num">Mana</th><th class="num">Damage / sec</th><th class="num">Damage / mana</th></tr></thead>
+      <tbody id="pack-rows"></tbody>
+    </table></div>
+    <p class="small">Assumes every mob lives the full time and stays within Nova range. Pain only counts the ticks that fit before the pack dies, one tick every 3 seconds. Holy Fire includes the average value of the free Novas its ticks earn. Mind Blast and Smite go on one mob. When no cast fits the mana left, the plan stops and you wand.</p>
+  </div>
+</section>
+
+<section id="procs">
+  <h2>Free Nova odds</h2>
+  <p class="lede">Searing Light gives each Holy Fire tick a 10% chance to make your next Nova free. Holy Fire ticks 5 times over 10 seconds, so each one you keep rolling is worth about 3 free Novas a minute.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Holy Fires kept rolling</th><th class="num">Free Novas / min</th><th class="num">Chance of one within 10 sec</th><th class="num">Time casting Holy Fire</th><th class="num">Rank 1 mana / min</th><th class="num">Mana saved / min</th><th class="num">Nova DPS</th></tr></thead>
+    <tbody id="proc-rows"></tbody>
+  </table></div>
+  <p class="small">Nova DPS uses the enemy count from the Nova calculator. Mana saved is 675 for each free Nova. Rank 1 Holy Fire costs 77 mana and takes the same 3 second cast. This assumes procs don't stack, you spend each one before the next arrives, and every tick can proc. Three rolling Holy Fires fill 90% of your casting time, so one or two is the practical number.</p>
+</section>
+
+<section id="guide">
+  <h2>Openers and rules</h2>
+  <div class="cols">
+    <div class="panel disc">
+      <span class="tag disc">Boss opener</span>
+      <ol class="prio">
+        <li>Shield the tank before the pull.</li>
+        <li><b>Holy Fire</b> as the tank pulls. It is your long cast, so start it while nothing needs healing.</li>
+        <li><b>Shadow Word: Pain.</b></li>
+        <li>Wait for the tank's first few hits, then <b>Mind Blast</b>.</li>
+        <li><b>Power Infusion</b> on your caster, then <b>Penance</b> and <b>Smite</b> while it runs.</li>
+        <li>Settle into the heaviest loop the planner says you can hold.</li>
+      </ol>
+    </div>
+    <div class="panel dung">
+      <span class="tag dung">Dungeon pack opener</span>
+      <ol class="prio">
+        <li>Shield the tank and let them gather the pack.</li>
+        <li><b>Holy Fire</b> on the mob that will die last.</li>
+        <li>Walk into melee range while you put <b>Pain</b> on two or three mobs.</li>
+        <li><b>Nova</b> every time it lights up free.</li>
+        <li>On a big pull: <b>Power Infusion</b>, <b>Inner Focus</b>, then Nova until you reach your mana line.</li>
+        <li><b>Shadow Word: Death</b> a mob that is about to die.</li>
+      </ol>
+    </div>
+    <div class="panel raid">
+      <span class="tag raid">Healing first, damage in the gaps</span>
+      <ol class="prio">
+        <li>Keep the shield and Penance for the tank.</li>
+        <li><b>Pain</b> is instant. Refresh it whenever you have a spare global.</li>
+        <li><b>Mind Blast</b> is 1.5 seconds. Cast it right after a heal lands.</li>
+        <li>Start <b>Holy Fire</b> or <b>Smite</b> only when the tank is topped and shielded.</li>
+        <li>Stop your cast to heal. A cancelled Smite costs nothing.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="note-box">
+      <p><b>Press a paid Nova when all of these are true.</b></p>
+      <ul class="plain">
+        <li>5 or more enemies within 10 yards, or 3 or more that will die before a dot pays off.</li>
+        <li>Nobody is about to need a big heal.</li>
+        <li>You are above the mana you set aside for healing.</li>
+        <li>You are already in melee range. Don't run in for one Nova.</li>
+      </ul>
+      <p>A free Nova needs only one of them: anything in range.</p>
+    </div>
+    <div class="note-box">
+      <p><b>Put these where you can see them.</b></p>
+      <ul class="plain">
+        <li>Your Shadow Word: Pain and Holy Fire timers on the target. One of them must be up for Power in Light.</li>
+        <li>The free Nova proc from Searing Light, as a big icon or a sound.</li>
+        <li>Mind Blast and Penance cooldowns.</li>
+        <li>Your mana, with a mark at the line where you stop paying for damage.</li>
+      </ul>
+    </div>
+    <div class="note-box">
+      <p><b>Mana rules.</b></p>
+      <ul class="plain">
+        <li>Spend from the cheap end: Pain, then Mind Blast, then Holy Fire. Smite is the first thing to drop.</li>
+        <li>Meditation keeps half your Spirit regen going while you cast, so short pauses help less than in Classic. Cut spells, don't wait around.</li>
+        <li>Below your mana line, wand between heals.</li>
+        <li>Drink after every pack you Nova.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Hit you still need</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Target</th><th class="num">Base miss</th><th class="num">Holy, 1 / 3 Precision</th><th class="num">Holy, 3 / 3 Precision</th><th class="num">Shadow, no talents</th><th class="num">Shadow, Focus 3</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Level 60 mob</td><td class="num">4%</td><td class="num">1%</td><td class="num">1%</td><td class="num">4%</td><td class="num">1%</td></tr>
+      <tr><td class="k">Level 61 mob</td><td class="num">5%</td><td class="num">1%</td><td class="num">1%</td><td class="num">5%</td><td class="num">2%</td></tr>
+      <tr><td class="k">Level 62 mob</td><td class="num">6%</td><td class="num">1%</td><td class="num">1%</td><td class="num">6%</td><td class="num">3%</td></tr>
+      <tr><td class="k">Raid boss</td><td class="num">17%</td><td class="num">11%</td><td class="num">1%</td><td class="num">17%</td><td class="num">14%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Miss chance left after talents, under Classic rules, where 1% always misses. Each 1% of hit on gear takes 1% off the Shadow columns. Forever has not confirmed its hit table.</p>
 </section>
 
 <section id="cost">
@@ -326,6 +476,7 @@ footer p { max-width: none; }
     <li><b>Nova's coefficient.</b> ForeverDB lists 0.107 for damage. DoubleZug's sheet uses 0.05. The calculator uses 0.107.</li>
     <li><b>Searing Light proc rate.</b> The talent says 10% per Holy Fire tick, which is about 0.5 procs per Holy Fire. DoubleZug's sheet assumes 0.75. The rank 6 Nova tooltip on ForeverDB still shows 5%.</li>
     <li><b>Whether free Novas stack</b> or a second proc is wasted while the first is unused. Spend procs quickly to be safe.</li>
+    <li><b>Devouring Plague's coefficient</b> is not listed on ForeverDB, so the calculator borrows Classic's 0.8.</li>
     <li><b>Penance's damage coefficient</b> and whether Twin Disciplines or Mental Agility count it as an instant spell. DoubleZug lists both as untested.</li>
     <li><b>Downranked Nova.</b> Rank 1 costs 185 mana, but DoubleZug found Forever's downranking penalty is harsher than Classic's, so cheap low-rank Novas may do almost nothing.</li>
     <li><b>No log data here.</b> This page is built from talent data, tooltips and guides. Damage rankings for Disc priests on Warcraft Logs were not checked.</li>
@@ -397,51 +548,195 @@ footer p { max-width: none; }
   });
   show(0);
 
-  // ---- damage calculator ----
+  // ---- calculators ----
   var f0 = function (x) { return Math.round(x).toLocaleString("en-US"); };
   var f2 = function (x) { return x.toFixed(2); };
-  function num(id, lo, hi, dflt) { var v = parseFloat(document.getElementById(id).value); if (!isFinite(v)) v = dflt; return Math.min(hi, Math.max(lo, v)); }
-  function plural(n) { return n + (n === 1 ? " enemy" : " enemies"); }
+  function $(id) { return document.getElementById(id); }
+  function num(id, lo, hi, dflt) { var v = parseFloat($(id).value); if (!isFinite(v)) v = dflt; return Math.min(hi, Math.max(lo, v)); }
+  function plural(n, w) { w = w || "enemy"; return n + " " + (n === 1 ? w : (w === "enemy" ? "enemies" : w + "s")); }
+  function clock(s) { if (!isFinite(s)) return "whole fight"; s = Math.round(s); return s < 60 ? s + " s" : Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function row(tb, cells, firstCls) {
+    var tr = el("tr");
+    cells.forEach(function (c, i) { tr.appendChild(el("td", i === 0 ? (firstCls || "k") : (typeof c === "object" ? c.cls : "num"), typeof c === "object" ? c.t : c)); });
+    tb.appendChild(tr);
+  }
+  var NAMES = { swp: "Shadow Word: Pain", mb: "Mind Blast", hf: "Holy Fire", pen: "Penance", smite: "Smite", swd: "Shadow Word: Death", nova: "Holy Nova" };
+  var SHORT = { swp: "Pain", mb: "Mind Blast", hf: "Holy Fire", pen: "Penance", smite: "Smite", nova: "Nova" };
 
-  function calc() {
-    var sp = num("i-sp", 0, 2000, 350), crit = num("i-crit", 0, 100, 15) / 100, n = Math.round(num("i-n", 1, 30, 5)), mana = num("i-mana", 500, 30000, 6500);
-    var miss = +document.getElementById("i-tgt").value / 100;
+  // Per-cast numbers for every spell, from the shared inputs.
+  function spells() {
+    var sp = num("i-sp", 0, 2000, 350), crit = num("i-crit", 0, 100, 15) / 100, miss = +$("i-tgt").value / 100;
     var hitS = 1 - miss, hitH = miss ? 0.99 : 1;          // Holy Precision 3 / 3 leaves the 1% that always misses on bosses
     var cm = 1 + 0.5 * crit, cmS = 1 + 0.5 * Math.max(0, crit - 0.05), SL = 1.05, PIL = 1.10, TWIN = 1.05;
-    var swp = { n: "Shadow Word: Pain", d: (762 + 1.2 * sp) * TWIN * hitS, t: 1.5, m: 423 };
-    var mb = { n: "Mind Blast", d: (490 + 0.429 * sp) * cmS * hitS, t: 1.5, m: 350 };
-    var hf = { n: "Holy Fire", d: ((208 + 0.75 * sp) * cm + 75) * SL * hitH, t: 3.0, m: 230 };
-    var pen = { n: "Penance", d: (276 + 0.571 * sp) * SL * PIL * cm * hitH, t: 2.0, m: 385 };
-    var smite = { n: "Smite", d: (170 + 0.714 * sp) * SL * PIL * cm * hitH, t: 2.0, m: 252 };
-    var swd = { n: "Shadow Word: Death, killing blow", d: (458 + 0.429 * sp) * TWIN * cmS * hitS, t: 1.5, m: 306 };
-    var nova1 = (187 + 0.107 * sp) * SL * TWIN * cm * hitH;
-    var nova = { n: "Holy Nova, " + plural(n), d: nova1 * n, t: 1.5, m: 675 };
-    var rows = [swp, mb, hf, pen, smite, swd, nova], tb = document.getElementById("calc-rows");
-    tb.textContent = "";
-    rows.forEach(function (r) {
-      var tr = el("tr");
-      tr.appendChild(el("td", "k", r.n));
-      [f0(r.d), r.t.toFixed(1) + " s", f0(r.m), f0(r.d / r.t), f2(r.d / r.m)].forEach(function (v) { tr.appendChild(el("td", "num", v)); });
-      tb.appendChild(tr);
-    });
-    var nDps = Math.ceil((smite.d / smite.t) / (nova1 / 1.5)), nMana = Math.ceil((smite.d / smite.m) / (nova1 / 675)), nSwp = Math.ceil(swp.d / nova1);
-    var paid = Math.floor(mana / 675);
-    // one minute of nonstop single target: Pain every 18 s, Mind Blast every 8 s, Holy Fire every 10 s, Penance every 12 s, Smite in the gaps
-    var cSwp = 60 / 18, cMb = 7.5, cHf = 6, cPen = 5, cSm = (60 - cSwp * 1.5 - cMb * 1.5 - cHf * 3 - cPen * 2) / 2;
-    var rotD = cSwp * swp.d + cMb * mb.d + cHf * hf.d + cPen * pen.d + cSm * smite.d, rotM = cSwp * swp.m + cMb * mb.m + cHf * hf.m + cPen * pen.m + cSm * smite.m;
+    return {
+      swp: { d: (762 + 1.2 * sp) * TWIN * hitS, t: 1.5, m: 423 },
+      mb: { d: (490 + 0.429 * sp) * cmS * hitS, t: 1.5, m: 350 },
+      hf: { d: ((208 + 0.75 * sp) * cm + 75) * SL * hitH, t: 3.0, m: 230, hit: (208 + 0.75 * sp) * cm * SL * hitH, tick: 15 * SL * hitH },
+      pen: { d: (276 + 0.571 * sp) * SL * PIL * cm * hitH, t: 2.0, m: 385 },
+      smite: { d: (170 + 0.714 * sp) * SL * PIL * cm * hitH, t: 2.0, m: 252 },
+      swd: { d: (458 + 0.429 * sp) * TWIN * cmS * hitS, t: 1.5, m: 306 },
+      dp: { d: (848 + 0.8 * sp) * TWIN * hitS, t: 1.5, m: 886 },
+      nova1: (187 + 0.107 * sp) * SL * TWIN * cm * hitH
+    };
+  }
+
+  // Play a fixed priority on one target for T seconds. o says which spells the loop uses.
+  function sim(S, o, T) {
+    var t = 0, swpEnd = -1, hfEnd = -1, mbR = 0, penR = 0, dmg = 0, mana = 0, busy = 0, casts = [], by = {};
+    while (t < T - 0.01) {
+      var a = null;
+      if (o.swp && swpEnd <= t) a = "swp";
+      else if (o.mb && mbR <= t) a = "mb";
+      else if (o.hf && hfEnd <= t + 3) a = "hf";
+      else if (o.pen && penR <= t) a = "pen";
+      else if (o.smite) a = "smite";
+      if (!a) {
+        var next = Math.min(o.swp ? swpEnd : 1e9, o.mb ? mbR : 1e9, o.hf ? hfEnd - 3 : 1e9, o.pen ? penR : 1e9);
+        t = Math.min(T, next > t ? next : t + 0.5); continue;
+      }
+      var s = S[a]; if (t + s.t > T + 0.01) break;
+      var d = s.d;
+      if ((a === "smite" || a === "pen") && !(swpEnd > t || hfEnd > t)) d /= 1.10;
+      if (a === "swp") { d *= Math.min(6, Math.floor((T - t) / 3)) / 6; swpEnd = t + 18; }
+      if (a === "hf") { d = s.hit + s.tick * Math.min(5, Math.floor((T - t - 3) / 2)); hfEnd = t + 13; }
+      if (a === "mb") mbR = t + 1.5 + 8;
+      if (a === "pen") penR = t + 12;
+      casts.push([t, a]); dmg += d; mana += s.m; busy += s.t; by[a] = (by[a] || 0) + d; t += s.t;
+    }
+    return { dmg: dmg, mana: mana, busy: busy, casts: casts, by: by };
+  }
+
+  var LOOPS = [
+    { n: "Pain only", o: { swp: 1 } },
+    { n: "Pain, Mind Blast", o: { swp: 1, mb: 1 } },
+    { n: "Pain, Mind Blast, Holy Fire", o: { swp: 1, mb: 1, hf: 1 } },
+    { n: "Pain, Mind Blast, Holy Fire, Penance", o: { swp: 1, mb: 1, hf: 1, pen: 1 } },
+    { n: "Everything, Smite filler", o: { swp: 1, mb: 1, hf: 1, pen: 1, smite: 1 } }
+  ];
+  LOOPS.forEach(function (L, i) { var op = el("option", null, L.n); op.value = i; $("i-loop").appendChild(op); });
+  $("i-loop").value = 4;
+
+  function drawSpells(S, n) {
+    var tb = $("calc-rows"); tb.textContent = "";
+    var list = ["swp", "mb", "hf", "pen", "smite"].map(function (k) { return { n: NAMES[k], s: S[k] }; });
+    list.push({ n: "Shadow Word: Death, killing blow", s: S.swd });
+    list.push({ n: "Devouring Plague, 24 sec cooldown", s: S.dp });
+    list.push({ n: "Holy Nova, " + plural(n), s: { d: S.nova1 * n, t: 1.5, m: 675 } });
+    list.forEach(function (x) { row(tb, [x.n, f0(x.s.d), x.s.t.toFixed(1) + " s", f0(x.s.m), f0(x.s.d / x.s.t), f2(x.s.d / x.s.m)]); });
+  }
+
+  function drawNova(S, n, pool) {
+    var nova = S.nova1 * n, sm = S.smite;
+    var nDps = Math.ceil((sm.d / sm.t) / (S.nova1 / 1.5)), nMana = Math.ceil((sm.d / sm.m) / (S.nova1 / 675)), nSwp = Math.ceil(S.swp.d / S.nova1);
+    var paid = Math.floor(pool / 675);
     var facts = [
-      [f0(rotD / 60) + " DPS", "nonstop on one target, which empties your mana in about " + f0(mana / (rotM / 60)) + " seconds before regen"],
-      [f0(100 * (cSwp * swp.d + cMb * mb.d) / rotD) + "% Shadow", "share of that damage from Pain and Mind Blast"],
+      [f0(nova) + " damage", "from one Nova on " + plural(n) + ", " + f0(S.nova1) + " each"],
       [plural(nDps), "where Nova passes Smite on damage per second"],
       [plural(nMana), "where Nova matches Smite on damage per mana"],
       [plural(nSwp), "where one Nova out-damages one full Shadow Word: Pain"],
-      [paid + " Novas", "from a full mana bar: " + f0(paid * nova.d) + " damage on " + plural(n) + " in " + f0(paid * 1.5) + " seconds"],
-      [f0(nova.d / 20) + " DPS", "from free Novas alone, at one proc every 20 seconds"]
+      [paid + " Novas", "from a full mana bar: " + f0(paid * nova) + " damage on " + plural(n) + " in " + f0(paid * 1.5) + " seconds"],
+      [f0(nova * 1.2) + " damage", "from one Nova during Power Infusion"],
+      [f0(nova / 20) + " DPS", "from free Novas alone, with one Holy Fire rolling"]
     ];
-    var fe = document.getElementById("facts"); fe.textContent = "";
+    var fe = $("facts"); fe.textContent = "";
     facts.forEach(function (x) { var d = el("div", "fact"); d.appendChild(el("div", "v", x[0])); d.appendChild(el("div", "l", x[1])); fe.appendChild(d); });
   }
-  ["i-sp", "i-crit", "i-n", "i-mana", "i-tgt"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+
+  function drawLoops(S, pool, mp5) {
+    var T = num("i-len", 20, 900, 180), res = num("i-res", 0, 95, 40) / 100, budget = pool * (1 - res);
+    var tb = $("tier-rows"); tb.textContent = "";
+    var best = -1, rows = LOOPS.map(function (L) {
+      var r = sim(S, L.o, T), net = r.mana / T - mp5 / 5, lasts = net <= 0 ? Infinity : budget / net;
+      return { L: L, r: r, dps: r.dmg / T, mpm: r.mana / T * 60, busy: r.busy / T, lasts: lasts, ok: lasts >= T };
+    });
+    rows.forEach(function (x, i) {
+      if (x.ok) best = i;
+      row(tb, [x.L.n, f0(x.dps), f0(x.mpm), f0(x.busy * 100) + "%", clock(x.lasts >= T ? Infinity : x.lasts),
+        { cls: "why", t: x.ok ? "Holds for the whole fight" : "Runs dry at " + clock(x.lasts) + ", then stop" }]);
+    });
+    var pick = $("tier-pick"); pick.textContent = "";
+    var p = el("p"), b = el("b");
+    if (best < 0) {
+      b.textContent = "None of these loops lasts the whole fight on that mana. ";
+      p.appendChild(b); p.appendChild(document.createTextNode("Keep Pain up while your damage mana lasts (" + clock(rows[0].lasts) + "), take free Novas, and wand."));
+    } else {
+      var x = rows[best];
+      b.textContent = "Heaviest loop you can hold for " + clock(T) + ": " + x.L.n + ". ";
+      p.appendChild(b);
+      p.appendChild(document.createTextNode("About " + f0(x.dps) + " DPS for " + f0(x.r.mana) + " mana, with " + f0((1 - x.busy) * 100) + "% of your time left for healing." +
+        (best < rows.length - 1 ? " The next loop up adds " + f0(rows[best + 1].dps - x.dps) + " DPS but runs dry at " + clock(rows[best + 1].lasts) + ". Use it for the last " + clock(rows[best + 1].lasts) + " of the fight, or with Power Infusion." : "")));
+    }
+    pick.appendChild(p);
+
+    var show = rows[+$("i-loop").value] || rows[4], r30 = sim(S, show.L.o, 30);
+    var strip = $("strip"), seq = $("seq"); strip.textContent = ""; seq.textContent = "";
+    var t = 0;
+    r30.casts.forEach(function (c) {
+      if (c[0] > t + 0.01) { var g = el("span", "blk gap"); g.style.flexGrow = (c[0] - t); g.title = "Free for healing, " + (c[0] - t).toFixed(1) + " s"; strip.appendChild(g); }
+      var s = S[c[1]], k = el("span", "blk b-" + c[1], SHORT[c[1]]); k.style.flexGrow = s.t; k.title = c[0].toFixed(1) + " s: " + NAMES[c[1]];
+      strip.appendChild(k); t = c[0] + s.t;
+      seq.appendChild(el("li", null, c[0].toFixed(1) + " s  " + NAMES[c[1]]));
+    });
+    if (t < 30) { var g2 = el("span", "blk gap"); g2.style.flexGrow = 30 - t; strip.appendChild(g2); }
+  }
+
+  function drawPack(S) {
+    var n = Math.round(num("p-n", 1, 20, 5)), life = num("p-life", 3, 120, 20), budget = num("p-mana", 0, 30000, 2000), byMana = $("p-mode").value === "mana";
+    function options(t, dotted, mbR, hfUp) {
+      var left = life - t, o = [], ticks;
+      if (dotted < n && left >= 3) { ticks = Math.min(6, Math.floor(left / 3)); o.push({ k: "swp", d: S.swp.d * ticks / 6, t: 1.5, m: 423 }); }
+      if (left >= 1.5) o.push({ k: "nova", d: S.nova1 * n, t: 1.5, m: 675 });
+      if (mbR <= t && left >= 1.5) o.push({ k: "mb", d: S.mb.d, t: 1.5, m: 350 });
+      if (!hfUp && left >= 3) { ticks = Math.min(5, Math.floor((left - 3) / 2)); o.push({ k: "hf", d: S.hf.hit + ticks * (S.hf.tick + 0.1 * S.nova1 * n), t: 3, m: 230 }); }
+      if (left >= 2) o.push({ k: "smite", d: S.smite.d / (dotted || hfUp ? 1 : 1.10), t: 2, m: 252 });
+      return o;
+    }
+    function score(x) { return byMana ? x.d / x.m : x.d / x.t; }
+    function plan(mode) {
+      var t = 0, dotted = 0, mbR = 0, hfUp = false, left = budget, dmg = 0, used = 0, seq = [];
+      while (t < life) {
+        var o = options(t, dotted, mbR, hfUp).filter(function (x) { return x.m <= left; });
+        if (!o.length) break;
+        o.sort(function (a, b) { return (mode ? b.d / b.m - a.d / a.m : b.d / b.t - a.d / a.t); });
+        var c = o[0];
+        if (c.k === "swp") dotted++; if (c.k === "mb") mbR = t + 9.5; if (c.k === "hf") hfUp = true;
+        dmg += c.d; left -= c.m; used += c.m; t += c.t;
+        if (seq.length && seq[seq.length - 1][0] === c.k) seq[seq.length - 1][1]++; else seq.push([c.k, 1]);
+      }
+      return { dmg: dmg, used: used, time: t, seq: seq };
+    }
+    var p = plan(byMana), alt = plan(!byMana);
+    var pf = $("pack-facts"); pf.textContent = "";
+    [[f0(p.dmg) + " damage", "from this plan, " + f0(p.dmg / life) + " DPS over the pull"],
+     [f0(p.used) + " mana", "spent in " + f0(p.time) + " seconds of casting" + (p.used ? ", " + f2(p.dmg / p.used) + " damage per mana" : "")],
+     [f0(alt.dmg) + " damage", "from the other goal (" + (byMana ? "most damage, fast" : "most damage per mana") + ") for " + f0(alt.used) + " mana"]
+    ].forEach(function (x) { var d = el("div", "fact"); d.appendChild(el("div", "v", x[0])); d.appendChild(el("div", "l", x[1])); pf.appendChild(d); });
+    var ps = $("pack-seq"); ps.textContent = "";
+    if (!p.seq.length) ps.appendChild(el("li", null, "Nothing fits that mana. Wand, and use free Novas."));
+    p.seq.forEach(function (s) {
+      var txt = s[0] === "swp" ? "Shadow Word: Pain on " + plural(s[1], "mob") : s[0] === "nova" ? "Holy Nova" + (s[1] > 1 ? " × " + s[1] : "") : NAMES[s[0]] + (s[1] > 1 ? " × " + s[1] : "");
+      ps.appendChild(el("li", null, txt));
+    });
+    if (p.seq.length && p.time < life - 1.5) ps.appendChild(el("li", null, "Then wand and take free Novas for the last " + f0(life - p.time) + " seconds."));
+    var tb = $("pack-rows"); tb.textContent = "";
+    var label = { swp: "Shadow Word: Pain on one mob", nova: "Holy Nova on " + plural(n, "mob"), mb: "Mind Blast", hf: "Holy Fire, with its free Nova chance", smite: "Smite" };
+    options(0, 0, 0, false).sort(function (a, b) { return score(b) - score(a); }).forEach(function (x) {
+      row(tb, [label[x.k], f0(x.d), f0(x.m), f0(x.d / x.t), f2(x.d / x.m)]);
+    });
+  }
+
+  function drawProcs(S, n) {
+    var tb = $("proc-rows"); tb.textContent = "";
+    [1, 2, 3].forEach(function (k) {
+      row(tb, [String(k), String(3 * k), f0((1 - Math.pow(0.9, 5 * k)) * 100) + "%", (30 * k) + "%", f0(77 * 6 * k), f0(675 * 3 * k), f0(S.nova1 * n * 3 * k / 60)]);
+    });
+  }
+
+  function calc() {
+    var S = spells(), n = Math.round(num("i-n", 1, 30, 5)), pool = num("i-mana", 500, 30000, 6500), mp5 = num("i-mp5", 0, 1000, 90);
+    drawSpells(S, n); drawNova(S, n, pool); drawLoops(S, pool, mp5); drawPack(S); drawProcs(S, n);
+  }
+  ["i-sp", "i-crit", "i-n", "i-mana", "i-mp5", "i-tgt", "i-len", "i-res", "i-loop", "p-n", "p-life", "p-mana", "p-mode"].forEach(function (id) { $(id).addEventListener("input", calc); });
   calc();
 })();
 </script>
