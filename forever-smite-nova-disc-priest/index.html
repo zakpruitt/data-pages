@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<meta name="description" content="WoW Forever Smite and Holy Nova Discipline priest: two 31 / 20 damage builds that can still heal, what each damage talent does, how to play it, a Holy Nova damage and mana calculator, and what it costs your healing.">
+<meta name="description" content="WoW Forever Smite and Holy Nova Discipline priest: three 31-point Discipline damage builds that can still heal, the full damage rotation with Mind Blast and Shadow Word: Pain, a damage and mana calculator, and what it costs your healing after the December 15 changes.">
 <meta name="created" content="2026-12-18">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -114,17 +114,21 @@ pre.macro { margin: 0; background: var(--bg); border: 1px solid var(--line); bor
 footer { color: var(--muted); font-size: 13px; display: grid; gap: 8px; }
 footer p { max-width: none; }
 </style>
+<style>
+.inputs select { font: 500 14px var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; width: 100%; box-sizing: border-box; }
+.trees { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+</style>
 </head>
 <body>
 <main>
 <header>
   <div class="eyebrow">WoW Forever · Level 60 · Discipline Priest · Researched 2026-12-18</div>
   <h1>Smite Nova Disc Priest</h1>
-  <p class="lede">A Discipline build that puts its points into Smite, Holy Fire, Penance and Holy Nova damage, and keeps enough healing talents to heal 5-mans and easy raid fights. Talent data is from the live talent calculator, spell numbers from ForeverDB, and the damage math is worked out here.</p>
+  <p class="lede">A Discipline build that puts its points into damage and keeps enough healing talents to heal 5-mans and easy raid fights. This version covers the whole damage spellbook, including Mind Blast and Shadow Word: Pain, and the December 15 Discipline changes. Talent data is from the live talent calculator, spell numbers from ForeverDB, and the damage math is worked out here.</p>
 </header>
 
 <nav class="jump" aria-label="Sections">
-  <a href="#short">Short answer</a><a href="#builds">Builds</a><a href="#talents">Damage talents</a><a href="#play">How to play</a><a href="#nova">Nova math</a><a href="#cost">What it costs</a><a href="#where">Where it works</a><a href="#unsure">Unverified</a>
+  <a href="#short">Short answer</a><a href="#builds">Builds</a><a href="#talents">Damage talents</a><a href="#play">How to play</a><a href="#nova">Damage math</a><a href="#cost">What it costs</a><a href="#where">Where it works</a><a href="#unsure">Unverified</a>
 </nav>
 
 <section id="short">
@@ -132,25 +136,28 @@ footer p { max-width: none; }
   <div class="cols">
     <div class="panel disc">
       <span class="tag disc">The build</span>
-      <div class="big">31 / 20 with Power in Light, Holy Precision, Searing Light and Holy Nova</div>
-      <p>The damage package costs 26 Discipline points and 19 Holy points. You still get Penance, Power Infusion, Improved Power Word: Shield, Soul Warding and Inspiration for healing.</p>
+      <div class="big">Still 31 / 20. Mind Blast doesn't move the points</div>
+      <p>Mind Blast and Shadow Word: Pain need no talents, so the points stay in Power in Light, Holy Precision, Searing Light and Holy Nova. The one swap worth knowing: on pure boss fights, 3 points of Shadow Focus beat Holy Reach.</p>
     </div>
     <div class="panel dung">
-      <span class="tag dung">Holy Nova</span>
-      <div class="big">Strong on packs, and very expensive</div>
-      <p>Rank 6 costs 750 mana, more than a max rank Greater Heal. It out-damages Smite from 2 targets up, but only matches Smite's damage per mana at about 5 or 6 targets. A full mana bar buys about 9 of them.</p>
+      <span class="tag dung">The rotation</span>
+      <div class="big">Pain and Mind Blast first, Smite as filler</div>
+      <p>Forever cut Smite and Holy Fire to about half their Classic damage and barely touched the Shadow spells. Shadow Word: Pain is your best spell per mana and per cast. Mind Blast hits about 30% harder than Smite in less time.</p>
     </div>
     <div class="panel raid">
-      <span class="tag raid">The catch</span>
-      <div class="big">Mana decides how much you can pad</div>
-      <p>Smite and Holy Fire do about half their Classic damage for the same mana cost. Casting damage nonstop empties a full bar in under a minute, so treat damage as something you weave between heals, with free Novas from Searing Light on top.</p>
+      <span class="tag raid">Holy Nova</span>
+      <div class="big">Strong on big packs, and very expensive</div>
+      <p>Rank 6 costs 750 mana, more than a max rank Greater Heal. It passes Smite from 2 targets up but only matches its damage per mana at 5 or 6, and a full bar buys about 9. Free Novas from Searing Light and Pain on every mob are the cheap ways to pad.</p>
     </div>
+  </div>
+  <div class="note-box">
+    <p><b>December 15 helped this build.</b> Soul Warding now cuts Power Word: Shield's cost by 60% (200 mana at top rank), Penance's healing was doubled, and Power Infusion now also applies to you when you cast it on someone else. All three are in every build below, so the healing you keep got stronger and Power Infusion became a damage cooldown for your own Novas.</p>
   </div>
 </section>
 
 <section id="builds">
   <h2>Builds</h2>
-  <p class="lede">Two versions of the same idea. Both keep Power Infusion. Hover or tap a talent to read it.</p>
+  <p class="lede">Three versions of the same idea. All keep Power Infusion, Penance and the shield talents. Hover or tap a talent to read it.</p>
   <div class="seg" role="group" aria-label="Choose a build" id="seg"></div>
   <div class="build-head">
     <div>
@@ -162,9 +169,9 @@ footer p { max-width: none; }
   <div class="trees" id="trees"></div>
   <div class="legend"><span><i class="l-dmg"></i>Damage pick</span><span><i class="l-heal"></i>Healing, mana or utility pick</span></div>
   <div class="note-box">
-    <p><b>The fixed part.</b> Power in Light 5, Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus, Meditation 3 and Penance in Discipline. Holy Specialization 5, Divine Fury 5, Holy Nova and Searing Light 2 in Holy.</p>
-    <p><b>The flexible part.</b> Holy Precision (3 for raid bosses, 1 for dungeons), Holy Reach, the shield talents, and one spare Holy point in the first three rows. Twilight Focus, Improved Renew and Blessed Recovery all fit that spare point.</p>
-    <p><b>Searing Light needs 17 Holy points.</b> It sits in row 4 and requires 5 / 5 Divine Fury. With Power Infusion at 31 Discipline, that leaves 3 Holy points to choose.</p>
+    <p><b>The fixed part, 45 points.</b> Power in Light 5, Twin Disciplines 5, Mental Strength 5, Mental Agility 3, Inner Focus, Meditation 3, Improved Power Word: Shield 3, Soul Warding, Penance and Power Infusion in Discipline. Holy Specialization 5, Divine Fury 5, Holy Nova, Inspiration 3 and Searing Light 2 in Holy.</p>
+    <p><b>The flexible part, 6 points.</b> Holy Precision (3 for raid bosses, 1 for dungeons), one spare Holy point in the first three rows, and three last points: Holy Reach and Holy Binding for Nova, Shadow Focus for bosses, or Improved Healing for dungeons.</p>
+    <p><b>Searing Light needs 17 Holy points.</b> It sits in row 4 and requires 5 / 5 Divine Fury. With Power Infusion at 31 Discipline, that leaves 3 points to choose.</p>
   </div>
 </section>
 
@@ -173,20 +180,25 @@ footer p { max-width: none; }
   <div class="tw"><table>
     <thead><tr><th>Talent</th><th>Tree</th><th>Points</th><th>Effect</th><th>Why take it</th></tr></thead>
     <tbody>
-      <tr><td class="k">Power in Light</td><td>Disc, row 1</td><td>5</td><td>Smite and Penance deal 10% more damage to targets with your Holy Fire or Shadow Word: Pain.</td><td class="why">The main Smite talent. Shadow Word: Pain is instant and lasts 18 seconds, so it is the easy way to switch this on.</td></tr>
-      <tr><td class="k">Holy Precision</td><td>Disc, row 2</td><td>1 to 3</td><td>6 / 12 / 18% chance to hit with Holy spells.</td><td class="why">By far the biggest damage talent on raid bosses if Forever uses the Classic hit table, where a caster misses a boss 17% of the time. One point covers dungeon mobs. Holy Nova benefits too.</td></tr>
-      <tr><td class="k">Twin Disciplines</td><td>Disc, row 1</td><td>5</td><td>Instant spells do 5% more damage and healing.</td><td class="why">Applies to Holy Nova and Shadow Word: Pain, and to Renew and Power Word: Shield. You take it in the healing build already.</td></tr>
-      <tr><td class="k">Mental Agility</td><td>Disc, row 3</td><td>3</td><td>Smite, Holy Fire and instant spells cost 10% less mana.</td><td class="why">Takes Smite from 280 to 252 and Holy Nova from 750 to 675.</td></tr>
+      <tr><td class="k">Holy Precision</td><td>Disc, row 2</td><td>1 to 3</td><td>6 / 12 / 18% chance to hit with Holy spells.</td><td class="why">The best damage per point on raid bosses if Forever uses the Classic hit table, where a caster misses a boss 17% of the time. About 3.5% more total damage per point there. One point covers dungeon mobs.</td></tr>
+      <tr><td class="k">Power in Light</td><td>Disc, row 1</td><td>5</td><td>Smite and Penance deal 10% more damage to targets with your Holy Fire or Shadow Word: Pain.</td><td class="why">Worth about 3 to 5% of your single-target damage for 5 points now that Mind Blast and Pain share the load. Still the best use of those points. Pain lasts 18 seconds and switches it on.</td></tr>
+      <tr><td class="k">Twin Disciplines</td><td>Disc, row 1</td><td>5</td><td>Instant spells do 5% more damage and healing.</td><td class="why">Applies to Shadow Word: Pain, Holy Nova and Shadow Word: Death, and to Renew and Power Word: Shield.</td></tr>
+      <tr><td class="k">Mental Agility</td><td>Disc, row 3</td><td>3</td><td>Smite, Holy Fire and instant spells cost 10% less mana.</td><td class="why">Pain 470 to 423, Smite 280 to 252, Nova 750 to 675. Mind Blast is a cast, so it stays at 350.</td></tr>
       <tr><td class="k">Inner Focus</td><td>Disc, row 3</td><td>1</td><td>Next spell is free with 25% more crit chance. 3 minute cooldown.</td><td class="why">A free Holy Nova, or a free emergency heal.</td></tr>
-      <tr><td class="k">Penance</td><td>Disc, row 5</td><td>1</td><td>92 Holy damage three times over 2 seconds, or 425 healing three times. 12 second cooldown.</td><td class="why">One button for both jobs. Each cast is damage or healing, never both.</td></tr>
-      <tr><td class="k">Holy Specialization</td><td>Holy, row 1</td><td>5</td><td>5% crit chance with Holy spells.</td><td class="why">Counts for Smite, Holy Fire, Penance and Nova, and for heals.</td></tr>
+      <tr><td class="k">Penance</td><td>Disc, row 5</td><td>1</td><td>92 Holy damage three times over 2 seconds, or 850 healing three times since December 15. 12 second cooldown.</td><td class="why">One button for both jobs. Each cast is damage or healing, never both. Its damage per mana is the worst in the kit, so it is a heal first.</td></tr>
+      <tr><td class="k">Power Infusion</td><td>Disc, row 7</td><td>1</td><td>20% more spell damage and healing for 15 seconds. 3 minute cooldown.</td><td class="why">Since December 15 it also applies to you when you cast it on someone else. Give it to a mage and Nova a pack while it runs.</td></tr>
+      <tr><td class="k">Holy Specialization</td><td>Holy, row 1</td><td>5</td><td>5% crit chance with Holy spells.</td><td class="why">Counts for Smite, Holy Fire, Penance and Nova, and for heals. Not for Mind Blast.</td></tr>
       <tr><td class="k">Divine Fury</td><td>Holy, row 2</td><td>5</td><td>Smite, Holy Fire, Heal and Greater Heal cast 0.5 seconds faster.</td><td class="why">Smite goes from 2.5 to 2.0 seconds, which is 25% more Smite damage per second. Required for Searing Light.</td></tr>
       <tr><td class="k">Holy Nova</td><td>Holy, row 3</td><td>1</td><td>174 to 200 Holy damage to enemies within 10 yards and 288 to 334 healing to your party within 10 yards. Instant, no threat.</td><td class="why">Your only area damage. It also heals, so in a melee group it does both jobs at once.</td></tr>
-      <tr><td class="k">Searing Light</td><td>Holy, row 4</td><td>2</td><td>5% more Holy damage. Each Holy Fire tick has a 10% chance to make your next Holy Nova free.</td><td class="why">The damage bonus covers everything Holy. The free Novas are where padding without going out of mana comes from.</td></tr>
-      <tr><td class="k">Holy Reach</td><td>Holy, row 4</td><td>0 to 2</td><td>20% more range on Smite and Holy Fire and 20% more radius on Holy Nova and Prayer of Healing.</td><td class="why">Nova goes from 10 to 12 yards, which is about 44% more area. Good for raid adds where you can't stand in the middle. Skip it for healing points in dungeons.</td></tr>
+      <tr><td class="k">Searing Light</td><td>Holy, row 4</td><td>2</td><td>5% more Holy damage. Each Holy Fire tick has a 10% chance to make your next Holy Nova free.</td><td class="why">The damage bonus covers everything Holy. The free Novas let you pad without spending mana.</td></tr>
+      <tr><td class="k">Holy Reach</td><td>Holy, row 4</td><td>0 or 2</td><td>20% more range on Smite and Holy Fire and 20% more radius on Holy Nova and Prayer of Healing.</td><td class="why">Nova goes from 10 to 12 yards, which is about 44% more area. Take it for add packs.</td></tr>
+      <tr><td class="k">Shadow Focus</td><td>Shadow, row 1</td><td>0 or 3</td><td>1% chance to hit with Shadow spells per point.</td><td class="why">Mind Blast and Pain are close to half your single-target damage and Holy Precision doesn't cover them. Three points add about 1.5% damage. Take it instead of Holy Reach for boss fights.</td></tr>
     </tbody>
   </table></div>
-  <p class="small">Spiritual Guidance (row 5 Holy) turns 8% of Spirit into spell damage at 5 points. It costs Power Infusion and adds only about 25 spell damage at 300 Spirit, so neither build takes it.</p>
+  <div class="note-box">
+    <p><b>Did Mind Blast change the build?</b> Only at the edges. Mind Blast and Pain have no damage talents within reach: Improved Mind Blast needs 10 Shadow points, which costs either Power Infusion or Searing Light. Shadow Focus is the only cheap pick, and at about 0.5% damage per point it ranks below Holy Precision (about 3.5% per point on bosses) and Power in Light (up to 1% per point). So the core stays, and Shadow Focus competes only with Holy Reach for the last three points.</p>
+    <p>Spiritual Guidance (row 5 Holy) turns 8% of Spirit into spell damage at 5 points. It costs Power Infusion and adds only about 25 spell damage at 300 Spirit, so no build takes it.</p>
+  </div>
 </section>
 
 <section id="play">
@@ -195,30 +207,32 @@ footer p { max-width: none; }
     <div class="panel disc">
       <span class="tag disc">One target</span>
       <ol class="prio">
-        <li><b>Shadow Word: Pain</b> on anything that will live 18 seconds. It turns on Power in Light.</li>
-        <li><b>Holy Fire</b> and keep its 10 second burn rolling. It is your best damage per mana, and each tick can give a free Nova.</li>
-        <li><b>Mind Blast</b> on its 8 second cooldown. It hits much harder than Smite for a 1.5 second cast. It is Shadow, so none of the Holy talents help it and it can miss raid bosses, and it causes high threat, so give the tank a moment first.</li>
+        <li><b>Shadow Word: Pain</b>, kept up. Instant, 18 seconds, your best damage per mana and per cast, and it turns on Power in Light.</li>
+        <li><b>Mind Blast</b> on its 8 second cooldown. High threat, so give the tank a moment first.</li>
+        <li><b>Holy Fire</b> to keep its 10 second burn rolling. Cheap damage, and each tick can give a free Nova.</li>
         <li><b>Penance</b> on the enemy when nobody will need it as a heal in the next 12 seconds.</li>
-        <li><b>Smite</b> as filler while one of your two debuffs is on the target.</li>
+        <li><b>Smite</b> as filler.</li>
+        <li><b>Shadow Word: Death</b> only as a killing blow. If the target survives you take 30% of your maximum health.</li>
       </ol>
     </div>
     <div class="panel dung">
       <span class="tag dung">Packs</span>
       <ol class="prio">
+        <li><b>Shadow Word: Pain</b> on each mob that will live most of 18 seconds. One cast does more than a Nova on 4 mobs, for less mana.</li>
         <li><b>Holy Fire</b> the mob that will die last, so it ticks the longest.</li>
         <li><b>Free Holy Nova</b> every time Searing Light procs. Stand within 10 yards of the pack. Nova causes no threat.</li>
-        <li><b>Paid Holy Nova</b> at 3 or more enemies, only while the group is healthy and you are above about half mana.</li>
-        <li><b>Inner Focus</b> into Nova on a big pull, if you won't need it for a heal.</li>
+        <li><b>Paid Holy Nova</b> at 5 or more enemies, or on packs that die too fast for dots, while the group is healthy and you are above about half mana.</li>
+        <li><b>Power Infusion and Inner Focus</b> for a Nova burst on the biggest pull.</li>
       </ol>
     </div>
     <div class="panel raid">
       <span class="tag raid">Healing with it</span>
       <ul class="plain">
-        <li>Shield the tank before the pull. Soul Warding and Improved Power Word: Shield are still in the build.</li>
-        <li>Penance and Greater Heal are your main heals. Divine Fury makes Greater Heal a 2.0 second cast.</li>
+        <li>Power Word: Shield is 200 mana with Soul Warding since December 15. It is now one of your cheapest heals, so use it freely.</li>
+        <li>Penance heals for twice what it did. Keep it for healing when damage is coming.</li>
+        <li>Greater Heal is a 2.0 second cast with Divine Fury.</li>
         <li>Nova heals your party within 10 yards, so it tops up melee while it does damage.</li>
         <li>Under about 40% mana, stop paying for damage. Wand, or use free Novas only.</li>
-        <li>Give Power Infusion to a caster, or keep it for your own Nova burst on a big pack.</li>
       </ul>
     </div>
   </div>
@@ -229,35 +243,38 @@ footer p { max-width: none; }
 /cast [@mouseover,help,nodead][help][harm][@targettarget,harm] Penance</pre>
     </div>
     <div class="note-box">
-      <p><b>Smite without dropping the tank.</b> Casts on your enemy target, or on whatever the friendly player you have targeted is attacking.</p>
+      <p><b>Damage without dropping the tank.</b> Casts on your enemy target, or on whatever the friendly player you have targeted is attacking. Swap the spell name for Mind Blast and Shadow Word: Pain.</p>
       <pre class="macro">#showtooltip Smite
 /cast [harm][@targettarget,harm] Smite</pre>
     </div>
   </div>
   <div class="note-box">
-    <p><b>The rank 1 Holy Fire trick.</b> DoubleZug's sheet points out that Searing Light procs come from Holy Fire's ticks, and rank 1 Holy Fire ticks just as often as rank 8 for about a third of the mana (77 against 232 in the sheet). When mana is tight, rank 1 Holy Fire on a long-lived mob is the cheapest way to earn free Novas. Use rank 8 when you want the damage.</p>
+    <p><b>Holy Fire on a lone target is a mana choice.</b> With Pain already switching on Power in Light, replacing Smites with Holy Fire costs about 5% damage per second on one target and saves about 9% mana. With any adds in Nova range, the free Novas put it ahead.</p>
+    <p><b>The rank 1 Holy Fire trick.</b> DoubleZug's sheet points out that Searing Light procs come from Holy Fire's ticks, and rank 1 ticks just as often as rank 8 for about a third of the mana (77 against 232 in the sheet). When mana is tight, rank 1 Holy Fire on a long-lived mob is the cheapest way to earn free Novas.</p>
+    <p><b>Skip Devouring Plague.</b> 985 mana for 848 damage over 24 seconds is less than half the damage per mana of Pain.</p>
   </div>
 </section>
 
 <section id="nova">
-  <h2>Holy Nova math</h2>
-  <p class="lede">Change the numbers to match your character. Everything assumes the 31 / 20 build above, Power in Light active and no misses.</p>
+  <h2>Damage math</h2>
+  <p class="lede">Change the numbers to match your character. Everything assumes the 31 / 20 build with 3 / 3 Holy Precision and Power in Light active.</p>
   <div class="calc">
     <div class="inputs">
       <label>Spell damage<input id="i-sp" type="number" min="0" max="2000" step="10" value="350" inputmode="numeric"></label>
       <label>Holy crit chance %<input id="i-crit" type="number" min="0" max="100" step="1" value="15" inputmode="numeric"></label>
       <label>Enemies in Nova range<input id="i-n" type="number" min="1" max="30" step="1" value="5" inputmode="numeric"></label>
       <label>Mana pool<input id="i-mana" type="number" min="500" max="30000" step="100" value="6500" inputmode="numeric"></label>
+      <label>Target<select id="i-tgt"><option value="0">Dungeon mob, no misses</option><option value="17">Raid boss, Shadow misses 17%</option><option value="14">Raid boss with Shadow Focus 3</option></select></label>
     </div>
     <div class="facts" id="facts"></div>
     <div class="tw"><table>
       <thead><tr><th>Spell</th><th class="num">Damage</th><th class="num">Cast</th><th class="num">Mana</th><th class="num">Damage / sec</th><th class="num">Damage / mana</th></tr></thead>
       <tbody id="calc-rows"></tbody>
     </table></div>
-    <p class="small">Damage is the average per cast including crits at 150%. Damage per second counts only the time spent casting that spell. Base values and coefficients are from ForeverDB: Smite 160 to 180 with 0.714, Holy Fire 184 to 232 plus 75 over 10 seconds with 0.75 on the hit, Holy Nova 174 to 200 with 0.107. Penance uses 92 a hit with a guessed 0.571 total coefficient. Mind Blast is 477 to 503 with 0.429, with 5% less crit because Holy Specialization does not cover Shadow. Shadow Word: Pain is shown at its base 762 with no spell damage added.</p>
+    <p class="small">Damage is the average per cast, including crits at 150% and misses on the chosen target. Damage per second counts only the time spent casting that spell. Base values and coefficients are from ForeverDB: Shadow Word: Pain 762 over 18 seconds with 0.2 a tick, Mind Blast 477 to 503 with 0.429, Smite 160 to 180 with 0.714, Holy Fire 184 to 232 plus 75 over 10 seconds with 0.75 on the hit, Shadow Word: Death 444 to 472 with 0.429, Holy Nova 174 to 200 with 0.107. Penance uses 92 a hit with a guessed 0.571 total coefficient. Shadow spells get 5% less crit because Holy Specialization does not cover them.</p>
   </div>
   <ul class="plain">
-    <li><b>Nova barely scales with gear.</b> Its coefficient is 0.107, so 100 more spell damage adds about 12 damage per enemy. Smite gains about 82 from the same gear. Nova's damage comes from the number of targets.</li>
+    <li><b>Nova barely scales with gear.</b> Its coefficient is 0.107, so 100 more spell damage adds about 13 damage per enemy. Smite gains about 89 and Pain about 126 from the same gear.</li>
     <li><b>Free Novas are slow to arrive.</b> Holy Fire ticks 5 times, every 2 seconds. At 10% a tick, one Holy Fire gives at least one proc about 41% of the time. Keeping it up on one mob averages a free Nova about every 20 seconds.</li>
     <li><b>Nova as a heal.</b> DoubleZug's sheet puts rank 6 Nova at about 640 healing per party member in raid buffs, 5.9 healing per mana across 5 people. That is close to Prayer of Healing's efficiency and instant, but only within 10 yards.</li>
   </ul>
@@ -265,7 +282,7 @@ footer p { max-width: none; }
 
 <section id="cost">
   <h2>What it costs your healing</h2>
-  <p class="lede">Compared with the standard 31 / 20 healing build from the <a href="../forever-disc-priest-log-builds/">log builds page</a>.</p>
+  <p class="lede">Compared with the standard 31 / 20 healing build from the <a href="../forever-disc-priest-log-builds/">log builds page</a>. The Nova build drops these four talents.</p>
   <div class="tw"><table>
     <thead><tr><th>You drop</th><th>Points</th><th>What it did</th><th class="num">DoubleZug's estimate</th></tr></thead>
     <tbody>
@@ -276,10 +293,10 @@ footer p { max-width: none; }
     </tbody>
   </table></div>
   <ul class="plain">
-    <li><b>Roughly 15% less healing</b> if you add up DoubleZug's loose per-talent estimates. Those were made for a Holy build, so treat the total as a ballpark.</li>
-    <li><b>What stays:</b> Penance, Power Infusion, Improved Power Word: Shield, Soul Warding, Meditation, Mental Agility, Inner Focus, Inspiration, Holy Specialization and Divine Fury.</li>
-    <li><b>The dungeon version buys some back:</b> it trades two points of Holy Precision and both points of Holy Reach for Improved Healing 3 and Renewed Hope 2.</li>
-    <li><b>The bigger cost is mana you spend on damage.</b> One paid Nova is more mana than a Greater Heal. The talents matter less than how often you press it.</li>
+    <li><b>Roughly 15% less healing</b> if you add up DoubleZug's loose per-talent estimates. They were made for a Holy build before December 15, so treat the total as a ballpark.</li>
+    <li><b>The gap is probably smaller now.</b> The December 15 buffs landed on Soul Warding, Penance and Power Infusion, and this build keeps all three. ForeverDB's simulator has Discipline healing 17% more after the patch, mostly from those talents. Renewed Hope did gain value, since it brings the cheap shield back sooner.</li>
+    <li><b>The dungeon version buys some back:</b> it trades two points of Holy Precision and the three Nova points for Improved Healing 3 and Renewed Hope 2.</li>
+    <li><b>The bigger cost is mana you spend on damage.</b> One paid Nova is more mana than three shields. The talents matter less than how often you press it.</li>
   </ul>
 </section>
 
@@ -288,22 +305,24 @@ footer p { max-width: none; }
   <div class="tw"><table>
     <thead><tr><th>Content</th><th>Verdict</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td class="k">5-man dungeons</td><td><span class="tag dung">Good fit</span></td><td class="why">Packs are 3 to 6 mobs in melee range of the tank, which is where Nova is worth its mana. It heals the melee at the same time. DoubleZug's sheet also labels its Nova hybrid as the 5-man build.</td></tr>
-      <tr><td class="k">Raid fights with little healing</td><td><span class="tag raid">Works</span></td><td class="why">Smite, Holy Fire and Penance on the boss between heals. Take 3 / 3 Holy Precision. Budget mana for the whole fight, since full-time damage empties a bar in under a minute.</td></tr>
-      <tr><td class="k">Raid add packs</td><td><span class="tag raid">Works, in bursts</span></td><td class="why">Inner Focus, free procs and a few paid Novas on a big pack. You need to stand within 10 yards (12 with Holy Reach), and Nova only heals your own party.</td></tr>
-      <tr><td class="k">Raid fights with real healing</td><td><span class="tag skip">Respec</span></td><td class="why">The standard healing build is about 15% ahead, and Holy is further ahead again.</td></tr>
+      <tr><td class="k">5-man dungeons</td><td><span class="tag dung">Good fit</span></td><td class="why">Packs are 3 to 6 mobs in melee range of the tank. Pain on the long-lived ones, free Novas, and paid Novas on the big pulls. Nova heals the melee at the same time. DoubleZug's sheet also labels its Nova hybrid as the 5-man build.</td></tr>
+      <tr><td class="k">Raid fights with little healing</td><td><span class="tag raid">Works</span></td><td class="why">Pain, Mind Blast, Holy Fire and Smite on the boss between heals. Take 3 / 3 Holy Precision, and Shadow Focus if there are no adds. Budget mana for the whole fight, since full-time damage empties a bar in under a minute.</td></tr>
+      <tr><td class="k">Raid add packs</td><td><span class="tag raid">Works, in bursts</span></td><td class="why">Power Infusion, Inner Focus, free procs and a few paid Novas on a big pack. You need to stand within 10 yards (12 with Holy Reach), and Nova only heals your own party.</td></tr>
+      <tr><td class="k">Raid fights with real healing</td><td><span class="tag skip">Respec</span></td><td class="why">The standard healing build is ahead, and the points in Power in Light and Holy Precision do nothing while you heal.</td></tr>
       <tr><td class="k">Raid DPS slot</td><td><span class="tag skip">Not yet</span></td><td class="why">Simplified Forever's December 10 tier list has Discipline DPS in C tier and calls it experimental.</td></tr>
     </tbody>
   </table></div>
   <div class="note-box">
-    <p><b>Gear notes.</b> With 3 / 3 Holy Precision you should not need hit on gear, so your healing set works if its pieces say "damage and healing". Pieces with healing only do nothing for Smite. Intellect feeds the mana that limits this build, and Mental Strength adds 10% to it. The Virtuous set's 4-piece bonus gives each spellcast a 5% chance to return 200 mana, and nobody has confirmed yet whether one Nova hitting several targets can trigger it more than once.</p>
+    <p><b>Gear notes.</b> With 3 / 3 Holy Precision your Holy spells should not need hit on gear, so your healing set works if its pieces say "damage and healing". Pieces with healing only do nothing for damage. Hit on gear now helps Mind Blast and Pain on bosses. Intellect feeds the mana that limits this build, and Mental Strength adds 10% to it. The Virtuous set's 4-piece bonus gives each spellcast a 5% chance to return 200 mana, and nobody has confirmed yet whether one Nova hitting several targets can trigger it more than once.</p>
   </div>
 </section>
 
 <section id="unsure">
   <h2>Not verified yet</h2>
   <ul class="plain">
-    <li><b>The spell hit table.</b> The Holy Precision advice assumes Classic rules: 4 to 6% miss on dungeon mobs, 17% on raid bosses, 1% always misses. Forever has not confirmed this. Holy Precision does not cover Mind Blast or Shadow Word: Pain, so under those rules they miss a raid boss about 1 time in 6.</li>
+    <li><b>The spell hit table.</b> The hit advice assumes Classic rules: 4 to 6% miss on dungeon mobs, 17% on raid bosses, 1% always misses. Forever has not confirmed this. The calculator treats dungeon mobs as no misses.</li>
+    <li><b>Shadow Word: Pain's coefficient.</b> ForeverDB lists 0.2 against Classic's 0.167, which reads as per tick, so 1.2 times spell damage over the full 18 seconds. If it is lower, Pain is still the most mana-efficient spell at its base damage.</li>
+    <li><b>The December 15 changes</b> are taken from ForeverDB's write-up of Blizzard's post. The talent tooltips in the trees above come from data that predates the patch, with Soul Warding and Power Infusion corrected by hand.</li>
     <li><b>Nova's coefficient.</b> ForeverDB lists 0.107 for damage. DoubleZug's sheet uses 0.05. The calculator uses 0.107.</li>
     <li><b>Searing Light proc rate.</b> The talent says 10% per Holy Fire tick, which is about 0.5 procs per Holy Fire. DoubleZug's sheet assumes 0.75. The rank 6 Nova tooltip on ForeverDB still shows 5%.</li>
     <li><b>Whether free Novas stack</b> or a second proc is wasted while the first is unused. Spend procs quickly to be safe.</li>
@@ -314,37 +333,41 @@ footer p { max-width: none; }
 </section>
 
 <footer>
-  <p><b>Sources.</b> Talent trees: <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/" target="_blank" rel="noopener">BrokenMeta priest calculator</a>, data revision 9dad53. Spell values: ForeverDB pages for <a href="https://foreverdb.net/spell/10934" target="_blank" rel="noopener">Smite</a>, <a href="https://foreverdb.net/spell/15261" target="_blank" rel="noopener">Holy Fire</a>, <a href="https://foreverdb.net/spell/27801" target="_blank" rel="noopener">Holy Nova</a> and <a href="https://foreverdb.net/spell/1316995" target="_blank" rel="noopener">Penance</a>. Guides: <a href="https://simplifiedforever.gg/guides/priest/discipline/dps/build/" target="_blank" rel="noopener">Simplified Forever Discipline DPS</a> (reviewed December 10, a 31 / 17 / 3 build) and <a href="https://classicwow.gg/forever/guides/priest/discipline" target="_blank" rel="noopener">ClassicWoW.gg Discipline overview</a>. Healing estimates and the Holy Fire trick: <a href="https://docs.google.com/spreadsheets/d/19SaCaDQJzhMFL-nIW4ryzFwI53FmsnDvaxRfLbvM-CE/edit" target="_blank" rel="noopener">DoubleZug's Forever Priest sheet</a>.</p>
-  <p>The two builds, the damage math and the verdicts are our own and have not been tested in game. Related pages: <a href="../forever-disc-priest-prep/">Disc Priest Prep</a>, <a href="../forever-disc-priest-kit/">Disc Priest Kit</a>, <a href="../forever-disc-priest-log-builds/">Disc Priest Log Builds</a>, <a href="../doublezug-forever-priest/">DoubleZug Forever Priest</a>.</p>
+  <p><b>Sources.</b> Talent trees: <a href="https://brokenmeta.gg/en/wow-forever/talents/priest/" target="_blank" rel="noopener">BrokenMeta priest calculator</a>, data revision 9dad53. Spell values: ForeverDB pages for <a href="https://foreverdb.net/spell/10894" target="_blank" rel="noopener">Shadow Word: Pain</a>, <a href="https://foreverdb.net/spell/10947" target="_blank" rel="noopener">Mind Blast</a>, <a href="https://foreverdb.net/spell/10934" target="_blank" rel="noopener">Smite</a>, <a href="https://foreverdb.net/spell/15261" target="_blank" rel="noopener">Holy Fire</a>, <a href="https://foreverdb.net/spell/27801" target="_blank" rel="noopener">Holy Nova</a>, <a href="https://foreverdb.net/spell/1316995" target="_blank" rel="noopener">Penance</a>, <a href="https://foreverdb.net/spell/1309636" target="_blank" rel="noopener">Shadow Word: Death</a> and <a href="https://foreverdb.net/spell/19280" target="_blank" rel="noopener">Devouring Plague</a>. December 15 changes: <a href="https://foreverdb.net/article/class-tuning-december-15-holy-paladin-restoration-shaman-priest-healing-warrior" target="_blank" rel="noopener">ForeverDB class tuning article</a>. Guides: <a href="https://simplifiedforever.gg/guides/priest/discipline/dps/build/" target="_blank" rel="noopener">Simplified Forever Discipline DPS</a> (reviewed December 10, a 31 / 17 / 3 build with Shadow Focus) and <a href="https://classicwow.gg/forever/guides/priest/discipline" target="_blank" rel="noopener">ClassicWoW.gg Discipline overview</a>. Healing estimates and the Holy Fire trick: <a href="https://docs.google.com/spreadsheets/d/19SaCaDQJzhMFL-nIW4ryzFwI53FmsnDvaxRfLbvM-CE/edit" target="_blank" rel="noopener">DoubleZug's Forever Priest sheet</a>.</p>
+  <p>The three builds, the damage math and the verdicts are our own and have not been tested in game. Related pages: <a href="../forever-disc-priest-prep/">Disc Priest Prep</a>, <a href="../forever-disc-priest-kit/">Disc Priest Kit</a>, <a href="../forever-disc-priest-log-builds/">Disc Priest Log Builds</a>, <a href="../doublezug-forever-priest/">DoubleZug Forever Priest</a>.</p>
 </footer>
 </main>
 
 <script>
 (function () {
   // [name, row, col, max, description at max rank]
-  var TREES = {"discipline": [["Power in Light", 1, 1, 5, "Your Smite and Penance spells deal 10% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain."], ["Wand Specialization", 1, 2, 2, "Increases your damage with Wands by 25%."], ["Twin Disciplines", 1, 3, 5, "Increases the damage and healing of your instant cast spells by 5%."], ["Silent Resolve", 2, 1, 3, "Reduces the threat generated by your spells by 30% and reduces the duration of Stun, Fear, and Silence effects inflicted on you by 15%."], ["Holy Precision", 2, 2, 3, "Improves your chance to hit with Holy spells by 18%."], ["Mental Strength", 2, 3, 5, "Increases your total Intellect by 10%."], ["Martyrdom", 2, 4, 2, "Gives you a 100% chance to gain Focused Casting for 6 sec after being the victim of a melee or ranged critical strike. The Focused Casting effect prevents you from losing casting time when taking damage and increases your resistance to Interrupt effects by 20%."], ["Mental Agility", 3, 1, 3, "Reduces the mana cost of your Smite, Holy Fire, and instant cast spells by 10%."], ["Inner Focus", 3, 2, 1, "When activated, reduces the Mana cost of your next spell by 100% and increases its critical effect chance by 25% if it is a non-periodic spell and capable of a critical effect."], ["Improved Power Word: Shield", 3, 3, 3, "Increases the damage absorbed by your Power Word: Shield by 20%."], ["Meditation", 3, 4, 3, "Allows 50% of your Mana regeneration to continue while casting."], ["Improved Inner Fire", 4, 1, 3, "Increases the Armor bonus of your Inner Fire spell by 45% and increases its total charges by 12."], ["Improved Mana Burn", 4, 2, 2, "Reduces the casting time of your Mana Burn spell by 1.0 sec."], ["Soul Warding", 4, 3, 1, "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%."], ["Penance", 5, 2, 1, "Launches a volley of holy light at the target, damaging an enemy or healing an ally instantly and every 1 sec for 2 sec. Rank 4: 92 damage or 425 healing per hit, 385 mana, 12 sec cooldown."], ["Renewed Hope", 5, 3, 5, "Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 10% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 5 sec."], ["Divine Aegis", 6, 3, 3, "Your non-periodic critical heals create a protective shield on the target, absorbing 15% of the amount healed. Shield lasts 12 sec."], ["Power Infusion", 7, 2, 1, "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec."]], "holy": [["Twilight Focus", 1, 1, 3, "Gives your spells a 70% chance to not lose casting time when you take damage."], ["Improved Renew", 1, 2, 3, "Increases the amount healed by your Renew spell by 15%."], ["Holy Specialization", 1, 3, 5, "Increases the critical effect chance of your Holy spells by 5%."], ["Spell Warding", 2, 2, 5, "Reduces all spell damage taken by 10%."], ["Divine Fury", 2, 3, 5, "Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.5 sec."], ["Holy Nova", 3, 1, 1, "Causes an explosion of holy light around the caster, damaging all enemies within 10 yards and healing all party members within 10 yards. Rank 6: 174 to 200 damage and 288 to 334 healing for 750 mana. These effects cause no threat."], ["Blessed Recovery", 3, 2, 3, "After being struck by a melee or ranged critical hit, or suffering more than 30% of your maximum Health from a single attack, heal 25% of the damage taken over 6 sec. Refreshing this effect carries over any remaining healing."], ["Inspiration", 3, 4, 3, "Your non-periodic critical heals increase your target's Armor by 25% for 15 sec."], ["Holy Reach", 4, 1, 2, "Increases the range of your Smite and Holy Fire spells and the radius of your Prayer of Healing and Holy Nova spells by 20%."], ["Improved Healing", 4, 2, 3, "Reduces the Mana cost of your Lesser Heal, Heal, Greater Heal, Penance, and Prayer of Mending spells by 15%."], ["Searing Light", 4, 3, 2, "Increases your Holy damage done by 5%, and gives a 10% chance each time your Holy Fire spell deals periodic damage for your next Holy Nova to cost no Mana."], ["Holy Binding", 4, 4, 1, "Each time you heal a target other than yourself with Flash Heal, you are healed for 50% as much. This healing generates no threat."], ["Litany of Light", 5, 1, 2, "When you cast a healing spell, gain Mana equal to 10% of the base cost of the spell if your previous heal was a different spell."], ["Spirit of Redemption", 5, 2, 1, "Upon death, the priest becomes the Spirit of Redemption for 15 sec. The Spirit of Redemption cannot move, attack, be attacked or targeted by any spells or effects. While in this form the priest can cast any healing spell free of cost. When the effect ends, the priest dies."], ["Spiritual Guidance", 5, 3, 5, "Increases your spell healing by up to 25% of your total Spirit and your spell damage by up to 8% of your total Spirit."], ["Spiritual Healing", 6, 3, 3, "Increases the amount healed by your spells by 10%."], ["Prayer of Mending", 7, 2, 1, "Places a spell on the target that heals them the next time they take damage or receive non-periodic healing. When the heal occurs, Prayer of Mending jumps to a party or raid member within 20 yards. Jumps up to 5 times and lasts 30 sec after each jump. This spell can only be placed on one target at a time per caster."]]};
-  var DMG = { "Power in Light": 1, "Holy Precision": 1, "Twin Disciplines": 1, "Mental Agility": 1, "Inner Focus": 1, "Penance": 1,
-    "Holy Specialization": 1, "Divine Fury": 1, "Holy Nova": 1, "Searing Light": 1, "Holy Reach": 1 };
+  var TREES = {"discipline": [["Power in Light", 1, 1, 5, "Your Smite and Penance spells deal 10% increased damage to targets afflicted with your Holy Fire or Shadow Word: Pain."], ["Wand Specialization", 1, 2, 2, "Increases your damage with Wands by 25%."], ["Twin Disciplines", 1, 3, 5, "Increases the damage and healing of your instant cast spells by 5%."], ["Silent Resolve", 2, 1, 3, "Reduces the threat generated by your spells by 30% and reduces the duration of Stun, Fear, and Silence effects inflicted on you by 15%."], ["Holy Precision", 2, 2, 3, "Improves your chance to hit with Holy spells by 18%."], ["Mental Strength", 2, 3, 5, "Increases your total Intellect by 10%."], ["Martyrdom", 2, 4, 2, "Gives you a 100% chance to gain Focused Casting for 6 sec after being the victim of a melee or ranged critical strike. The Focused Casting effect prevents you from losing casting time when taking damage and increases your resistance to Interrupt effects by 20%."], ["Mental Agility", 3, 1, 3, "Reduces the mana cost of your Smite, Holy Fire, and instant cast spells by 10%."], ["Inner Focus", 3, 2, 1, "When activated, reduces the Mana cost of your next spell by 100% and increases its critical effect chance by 25% if it is a non-periodic spell and capable of a critical effect."], ["Improved Power Word: Shield", 3, 3, 3, "Increases the damage absorbed by your Power Word: Shield by 20%."], ["Meditation", 3, 4, 3, "Allows 50% of your Mana regeneration to continue while casting."], ["Improved Inner Fire", 4, 1, 3, "Increases the Armor bonus of your Inner Fire spell by 45% and increases its total charges by 12."], ["Improved Mana Burn", 4, 2, 2, "Reduces the casting time of your Mana Burn spell by 1.0 sec."], ["Soul Warding", 4, 3, 1, "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 60% (15% before December 15)."], ["Penance", 5, 2, 1, "Launches a volley of holy light at the target, damaging an enemy or healing an ally instantly and every 1 sec for 2 sec. Rank 4: 92 damage or 850 healing per hit since December 15, 385 mana, 12 sec cooldown."], ["Renewed Hope", 5, 3, 5, "Your heals from Flash Heal, Lesser Heal, Heal, Greater Heal, and Penance gain 10% increased critical strike chance when cast on targets with Weakened Soul, and reduce the remaining duration of Weakened Soul on their target by 5 sec."], ["Divine Aegis", 6, 3, 3, "Your non-periodic critical heals create a protective shield on the target, absorbing 15% of the amount healed. Shield lasts 12 sec."], ["Power Infusion", 7, 2, 1, "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec. Since December 15 it always also applies to the Priest."]], "holy": [["Twilight Focus", 1, 1, 3, "Gives your spells a 70% chance to not lose casting time when you take damage."], ["Improved Renew", 1, 2, 3, "Increases the amount healed by your Renew spell by 15%."], ["Holy Specialization", 1, 3, 5, "Increases the critical effect chance of your Holy spells by 5%."], ["Spell Warding", 2, 2, 5, "Reduces all spell damage taken by 10%."], ["Divine Fury", 2, 3, 5, "Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.5 sec."], ["Holy Nova", 3, 1, 1, "Causes an explosion of holy light around the caster, damaging all enemies within 10 yards and healing all party members within 10 yards. Rank 6: 174 to 200 damage and 288 to 334 healing for 750 mana. These effects cause no threat."], ["Blessed Recovery", 3, 2, 3, "After being struck by a melee or ranged critical hit, or suffering more than 30% of your maximum Health from a single attack, heal 25% of the damage taken over 6 sec. Refreshing this effect carries over any remaining healing."], ["Inspiration", 3, 4, 3, "Your non-periodic critical heals increase your target's Armor by 25% for 15 sec."], ["Holy Reach", 4, 1, 2, "Increases the range of your Smite and Holy Fire spells and the radius of your Prayer of Healing and Holy Nova spells by 20%."], ["Improved Healing", 4, 2, 3, "Reduces the Mana cost of your Lesser Heal, Heal, Greater Heal, Penance, and Prayer of Mending spells by 15%."], ["Searing Light", 4, 3, 2, "Increases your Holy damage done by 5%, and gives a 10% chance each time your Holy Fire spell deals periodic damage for your next Holy Nova to cost no Mana."], ["Holy Binding", 4, 4, 1, "Each time you heal a target other than yourself with Flash Heal, you are healed for 50% as much. This healing generates no threat."], ["Litany of Light", 5, 1, 2, "When you cast a healing spell, gain Mana equal to 10% of the base cost of the spell if your previous heal was a different spell."], ["Spirit of Redemption", 5, 2, 1, "Upon death, the priest becomes the Spirit of Redemption for 15 sec. The Spirit of Redemption cannot move, attack, be attacked or targeted by any spells or effects. While in this form the priest can cast any healing spell free of cost. When the effect ends, the priest dies."], ["Spiritual Guidance", 5, 3, 5, "Increases your spell healing by up to 25% of your total Spirit and your spell damage by up to 8% of your total Spirit."], ["Spiritual Healing", 6, 3, 3, "Increases the amount healed by your spells by 10%."], ["Prayer of Mending", 7, 2, 1, "Places a spell on the target that heals them the next time they take damage or receive non-periodic healing. When the heal occurs, Prayer of Mending jumps to a party or raid member within 20 yards. Jumps up to 5 times and lasts 30 sec after each jump. This spell can only be placed on one target at a time per caster."]], "shadow": [["Shadow Focus", 1, 1, 5, "Improves your chance to hit with Shadow spells by 5%."], ["Blackout", 1, 2, 5, "Gives your Shadow damage spells a 10% chance to stun the target for 3 sec."], ["Spirit Tap", 1, 3, 5, "Gives you a 100% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting."], ["Improved Mind Blast", 2, 1, 5, "Reduces the cooldown of your Mind Blast spell by 2.5 sec."], ["Improved Shadow Word: Pain", 2, 3, 2, "Increases the duration of your Shadow Word: Pain spell by 6 sec."], ["Shadow Reach", 2, 4, 2, "Increases the range of your offensive Shadow spells by 20%."], ["Improved Psychic Scream", 3, 2, 2, "Reduces the cooldown of your Psychic Scream spell by 4 sec."], ["Mind Flay", 3, 3, 1, "Assault the target's mind with Shadow energy, causing 63 Shadow damage over 3 sec and slowing their movement speed by 50%."], ["Improved Mind Flay", 3, 4, 2, "Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage."], ["Dark Inspiration", 4, 1, 5, "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 15% for 10 sec."], ["Vampiric Embrace", 4, 2, 1, "Afflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 30 sec."], ["Shadow Weaving", 4, 3, 3, "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times."], ["Silence", 5, 1, 1, "Silences the target, preventing them from casting spells for 5 sec and interrupting their spellcasts for 3 sec."], ["Devouring Contagion", 5, 3, 2, "Reduces the mana cost of your Devouring Plague by 50%. Targets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration."], ["Early Demise", 6, 1, 2, "Increases Shadow Word: Death's critical strike chance on targets at or below 20% health by 30%."], ["Darkness", 6, 3, 5, "Increases your Shadow damage done by 10%."], ["Shadowform", 7, 2, 1, "Assume Shadowform, increasing your Shadow damage by 10%, reducing the Mana cost of all Shadow spells by 50%, increasing the critical strike damage bonus of your Shadow spells by 100%, and reducing Physical damage taken by you by 15%. However, you may not cast healing spells while in this form."]]};
+  var DMG = { "Power in Light": 1, "Holy Precision": 1, "Twin Disciplines": 1, "Mental Agility": 1, "Inner Focus": 1, "Penance": 1, "Power Infusion": 1,
+    "Holy Specialization": 1, "Divine Fury": 1, "Holy Nova": 1, "Searing Light": 1, "Holy Reach": 1, "Shadow Focus": 1 };
+  var ZERO = "00000000000000000";
   var BUILDS = [
-    { label: "Raid and all-round", name: "31 / 20 Smite Nova, raid version",
-      note: "Full Holy Precision for raid bosses and Holy Reach for a 12 yard Nova. The spare Holy point is in Twilight Focus and the last one in Holy Binding.",
-      disc: "505035031330011001", holy: "10505103202100000" },
+    { label: "Nova and packs", name: "31 / 20 Smite Nova",
+      note: "The default. Full Holy Precision, Holy Reach for a 12 yard Nova, the spare Holy point in Twilight Focus and the last one in Holy Binding.",
+      disc: "505035031330011001", holy: "10505103202100000", shadow: ZERO },
+    { label: "Raid boss", name: "31 / 17 / 3 with Shadow Focus",
+      note: "For fights with no add packs. Holy Reach and Holy Binding become 3 points of Shadow Focus, so Mind Blast and Shadow Word: Pain miss less. About 1.5% more boss damage.",
+      disc: "505035031330011001", holy: "10505103002000000", shadow: "30000000000000000" },
     { label: "Dungeon healer", name: "31 / 20 Smite Nova, dungeon version",
       note: "One point of Holy Precision is enough for dungeon mobs. The freed points go to Improved Healing 3 and Renewed Hope 2, and Holy Reach is dropped.",
-      disc: "505015031330011201", holy: "10505103032000000" }
+      disc: "505015031330011201", holy: "10505103032000000", shadow: ZERO }
   ];
-  var REV = "9dad53", SHADOW = "00000000000000000";
+  var REV = "9dad53";
   var seg = document.getElementById("seg"), treesEl = document.getElementById("trees");
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   function drawTree(title, talents, digits) {
-    var total = 0, byPos = {};
-    talents.forEach(function (t, i) { var p = +digits.charAt(i); total += p; byPos[t[1] + "-" + t[2]] = { t: t, p: p }; });
+    var total = 0, byPos = {}, maxRow = 1;
+    talents.forEach(function (t, i) { var p = +digits.charAt(i); total += p; byPos[t[1] + "-" + t[2]] = { t: t, p: p }; if (p && t[1] > maxRow) maxRow = t[1]; });
     var box = el("div", "tree"), h = el("h3", null, title);
     h.appendChild(el("span", null, total + " points")); box.appendChild(h);
-    var grid = el("div", "grid");
-    for (var r = 1; r <= 7; r++) for (var c = 1; c <= 4; c++) {
+    var grid = el("div", "grid"), rows = title === "Shadow" ? maxRow : 7;
+    for (var r = 1; r <= rows; r++) for (var c = 1; c <= 4; c++) {
       var x = byPos[r + "-" + c];
       if (!x) { grid.appendChild(el("div", "cell empty")); continue; }
       var cell = el("div", "cell" + (x.p ? " on" : "") + (x.p && DMG[x.t[0]] ? " dmg" : ""));
@@ -362,10 +385,11 @@ footer p { max-width: none; }
     Array.prototype.forEach.call(seg.children, function (btn, j) { btn.setAttribute("aria-pressed", j === i ? "true" : "false"); });
     document.getElementById("b-name").textContent = b.name;
     document.getElementById("b-note").textContent = b.note;
-    document.getElementById("b-link").href = "https://brokenmeta.gg/en/wow-forever/talents/priest/#b=" + REV + "." + b.disc + "." + b.holy + "." + SHADOW;
+    document.getElementById("b-link").href = "https://brokenmeta.gg/en/wow-forever/talents/priest/#b=" + REV + "." + b.disc + "." + b.holy + "." + b.shadow;
     treesEl.textContent = "";
     treesEl.appendChild(drawTree("Discipline", TREES.discipline, b.disc));
     treesEl.appendChild(drawTree("Holy", TREES.holy, b.holy));
+    if (b.shadow !== ZERO) treesEl.appendChild(drawTree("Shadow", TREES.shadow, b.shadow));
   }
   BUILDS.forEach(function (b, i) {
     var btn = el("button", null, b.label); btn.type = "button";
@@ -373,22 +397,26 @@ footer p { max-width: none; }
   });
   show(0);
 
-  // ---- Nova calculator ----
+  // ---- damage calculator ----
   var f0 = function (x) { return Math.round(x).toLocaleString("en-US"); };
   var f2 = function (x) { return x.toFixed(2); };
   function num(id, lo, hi, dflt) { var v = parseFloat(document.getElementById(id).value); if (!isFinite(v)) v = dflt; return Math.min(hi, Math.max(lo, v)); }
+  function plural(n) { return n + (n === 1 ? " enemy" : " enemies"); }
 
   function calc() {
     var sp = num("i-sp", 0, 2000, 350), crit = num("i-crit", 0, 100, 15) / 100, n = Math.round(num("i-n", 1, 30, 5)), mana = num("i-mana", 500, 30000, 6500);
-    var cm = 1 + 0.5 * crit, SL = 1.05, PIL = 1.10, TWIN = 1.05;
-    var smite = { n: "Smite", d: (170 + 0.714 * sp) * SL * PIL * cm, t: 2.0, m: 252 };
-    var hf = { n: "Holy Fire", d: ((208 + 0.75 * sp) * cm + 75) * SL, t: 3.0, m: 230 };
-    var pen = { n: "Penance", d: (276 + 0.571 * sp) * SL * PIL * cm, t: 2.0, m: 385 };
-    var swp = { n: "Shadow Word: Pain", d: 762 * TWIN, t: 1.5, m: 423 };
-    var mb = { n: "Mind Blast", d: (490 + 0.429 * sp) * (1 + 0.5 * Math.max(0, crit - 0.05)), t: 1.5, m: 350 };
-    var nova1 = (187 + 0.107 * sp) * SL * TWIN * cm;
-    var nova = { n: "Holy Nova, " + n + (n === 1 ? " enemy" : " enemies"), d: nova1 * n, t: 1.5, m: 675 };
-    var rows = [smite, hf, mb, pen, swp, nova], tb = document.getElementById("calc-rows");
+    var miss = +document.getElementById("i-tgt").value / 100;
+    var hitS = 1 - miss, hitH = miss ? 0.99 : 1;          // Holy Precision 3 / 3 leaves the 1% that always misses on bosses
+    var cm = 1 + 0.5 * crit, cmS = 1 + 0.5 * Math.max(0, crit - 0.05), SL = 1.05, PIL = 1.10, TWIN = 1.05;
+    var swp = { n: "Shadow Word: Pain", d: (762 + 1.2 * sp) * TWIN * hitS, t: 1.5, m: 423 };
+    var mb = { n: "Mind Blast", d: (490 + 0.429 * sp) * cmS * hitS, t: 1.5, m: 350 };
+    var hf = { n: "Holy Fire", d: ((208 + 0.75 * sp) * cm + 75) * SL * hitH, t: 3.0, m: 230 };
+    var pen = { n: "Penance", d: (276 + 0.571 * sp) * SL * PIL * cm * hitH, t: 2.0, m: 385 };
+    var smite = { n: "Smite", d: (170 + 0.714 * sp) * SL * PIL * cm * hitH, t: 2.0, m: 252 };
+    var swd = { n: "Shadow Word: Death, killing blow", d: (458 + 0.429 * sp) * TWIN * cmS * hitS, t: 1.5, m: 306 };
+    var nova1 = (187 + 0.107 * sp) * SL * TWIN * cm * hitH;
+    var nova = { n: "Holy Nova, " + plural(n), d: nova1 * n, t: 1.5, m: 675 };
+    var rows = [swp, mb, hf, pen, smite, swd, nova], tb = document.getElementById("calc-rows");
     tb.textContent = "";
     rows.forEach(function (r) {
       var tr = el("tr");
@@ -396,22 +424,24 @@ footer p { max-width: none; }
       [f0(r.d), r.t.toFixed(1) + " s", f0(r.m), f0(r.d / r.t), f2(r.d / r.m)].forEach(function (v) { tr.appendChild(el("td", "num", v)); });
       tb.appendChild(tr);
     });
-    var nDps = Math.ceil((smite.d / smite.t) / (nova1 / 1.5)), nMana = Math.ceil((smite.d / smite.m) / (nova1 / 675));
+    var nDps = Math.ceil((smite.d / smite.t) / (nova1 / 1.5)), nMana = Math.ceil((smite.d / smite.m) / (nova1 / 675)), nSwp = Math.ceil(swp.d / nova1);
     var paid = Math.floor(mana / 675);
-    // one minute of nonstop single target: SW:P every 18 s, Holy Fire every 10 s, Mind Blast every 8 s, Penance every 12 s, Smite in the gaps
-    var cSwp = 60 / 18, cHf = 6, cPen = 5, cMb = 7.5, cSm = (60 - cSwp * 1.5 - cHf * 3 - cPen * 2 - cMb * 1.5) / 2;
-    var rotD = cSwp * swp.d + cHf * hf.d + cPen * pen.d + cMb * mb.d + cSm * smite.d, rotM = cSwp * swp.m + cHf * hf.m + cPen * pen.m + cMb * mb.m + cSm * smite.m;
+    // one minute of nonstop single target: Pain every 18 s, Mind Blast every 8 s, Holy Fire every 10 s, Penance every 12 s, Smite in the gaps
+    var cSwp = 60 / 18, cMb = 7.5, cHf = 6, cPen = 5, cSm = (60 - cSwp * 1.5 - cMb * 1.5 - cHf * 3 - cPen * 2) / 2;
+    var rotD = cSwp * swp.d + cMb * mb.d + cHf * hf.d + cPen * pen.d + cSm * smite.d, rotM = cSwp * swp.m + cMb * mb.m + cHf * hf.m + cPen * pen.m + cSm * smite.m;
     var facts = [
-      [nDps + (nDps === 1 ? " enemy" : " enemies"), "where Nova passes Smite on damage per second"],
-      [nMana + (nMana === 1 ? " enemy" : " enemies"), "where Nova matches Smite on damage per mana"],
-      [paid + " Novas", "from a full mana bar: " + f0(paid * nova.d) + " damage on " + n + (n === 1 ? " enemy" : " enemies") + " in " + f0(paid * 1.5) + " seconds"],
-      [f0(nova.d / 20) + " DPS", "from free Novas alone, at one proc every 20 seconds"],
-      [f0(rotD / 60) + " DPS", "nonstop on one target, which empties your mana in about " + f0(mana / (rotM / 60)) + " seconds before regen"]
+      [f0(rotD / 60) + " DPS", "nonstop on one target, which empties your mana in about " + f0(mana / (rotM / 60)) + " seconds before regen"],
+      [f0(100 * (cSwp * swp.d + cMb * mb.d) / rotD) + "% Shadow", "share of that damage from Pain and Mind Blast"],
+      [plural(nDps), "where Nova passes Smite on damage per second"],
+      [plural(nMana), "where Nova matches Smite on damage per mana"],
+      [plural(nSwp), "where one Nova out-damages one full Shadow Word: Pain"],
+      [paid + " Novas", "from a full mana bar: " + f0(paid * nova.d) + " damage on " + plural(n) + " in " + f0(paid * 1.5) + " seconds"],
+      [f0(nova.d / 20) + " DPS", "from free Novas alone, at one proc every 20 seconds"]
     ];
     var fe = document.getElementById("facts"); fe.textContent = "";
     facts.forEach(function (x) { var d = el("div", "fact"); d.appendChild(el("div", "v", x[0])); d.appendChild(el("div", "l", x[1])); fe.appendChild(d); });
   }
-  ["i-sp", "i-crit", "i-n", "i-mana"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+  ["i-sp", "i-crit", "i-n", "i-mana", "i-tgt"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
   calc();
 })();
 </script>
