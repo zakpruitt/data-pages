@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="My Penn Engineering Online MSE-SSC plan: onboarding checklist, term-by-term class path, cost against an employer tuition benefit, and the full course catalogue.">
+<meta name="created" content="2026-12-18">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Penn MSE-SSC Online Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* One 980px column, sticky jump bar. Navy = core, teal = technical elective, amber = free elective, red = deadline / out of pocket. */
+:root {
+  --bg: #f3f4f7; --surface: #fdfdfe; --ink: #171a24; --ink-2: #414657; --muted: #666b7c; --line: #dfe2ea;
+  --core: #1f3f8f; --core-soft: #e6ecfa;
+  --tech: #1f6f66; --tech-soft: #dff1ee;
+  --free: #8f6208; --free-soft: #fbf0d4;
+  --warn: #a8322a; --warn-soft: #fbe5e2;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111319; --surface: #191c25; --ink: #e8eaf1; --ink-2: #c0c4d1; --muted: #9499aa; --line: #2b2f3c;
+    --core: #9db6ff; --core-soft: #1b2545; --tech: #7ccac1; --tech-soft: #14302d;
+    --free: #e6b656; --free-soft: #2f2713; --warn: #f08a7c; --warn-soft: #3a1c19; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 64px; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 980px; margin: 0 auto; padding-block: 36px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.01em; }
+h2 { font-size: 26px; }
+h3 { font-size: 17px; font-family: var(--font-body); }
+p { margin: 0; }
+a { color: var(--core); }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--ink-2); font-size: 17px; max-width: 62ch; margin-top: 12px; }
+.sub { color: var(--muted); margin-top: 6px; max-width: 70ch; }
+section { display: grid; gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+
+nav.jump { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  margin-inline: -16px; padding: 10px 16px; display: flex; gap: 6px; overflow-x: auto; }
+nav.jump a { flex: none; text-decoration: none; color: var(--ink-2); font-weight: 500; font-size: 13px;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+nav.jump a:hover { color: var(--core); border-color: var(--core); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 22px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.stat b { display: block; font: 600 26px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+
+/* checklist */
+.todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.todo li { display: grid; grid-template-columns: auto 92px 1fr; gap: 12px; align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.todo input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--core); }
+.todo .when { font: 500 12px/1.5 var(--font-mono); color: var(--muted); }
+.todo .when.hot { color: var(--warn); }
+.todo small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.todo li.done { opacity: .55; }
+.todo li.done b { text-decoration: line-through; }
+@media (max-width: 560px) { .todo li { grid-template-columns: auto 1fr; } .todo .when { grid-column: 2; grid-row: 1; } .todo .what { grid-column: 2; } }
+
+/* legend + chips */
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.k-core { background: var(--core); } .k-tech { background: var(--tech); } .k-free { background: var(--free); } .k-warn { background: var(--warn); }
+
+/* degree slots */
+.slots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.slot { border-radius: 8px; padding: 10px 6px; text-align: center; font: 500 12px/1.3 var(--font-mono); min-width: 0; }
+.slot span { display: block; font: 400 11px/1.3 var(--font-body); opacity: .85; }
+.core { background: var(--core-soft); color: var(--core); }
+.tech { background: var(--tech-soft); color: var(--tech); }
+.free { background: var(--free-soft); color: var(--free); }
+@media (max-width: 720px) { .slots { grid-template-columns: repeat(5, 1fr); } }
+
+/* path grid */
+.path { display: grid; grid-template-columns: 64px repeat(3, 1fr); gap: 8px; }
+.path .hd { font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 4px 2px; }
+.path .yr { font: 600 20px/1 var(--font-display); align-self: center; }
+.term { border-radius: 10px; padding: 12px; min-height: 84px; border: 1px solid transparent; }
+.term b { display: block; font: 500 12px/1.2 var(--font-mono); }
+.term em { display: block; font-style: normal; font-weight: 600; margin-top: 4px; line-height: 1.3; }
+.term small { display: block; margin-top: 4px; font-size: 12px; opacity: .85; }
+.term.off { background: transparent; border: 1px dashed var(--line); color: var(--muted); display: grid; place-items: center; font-size: 13px; }
+.term.first { outline: 2px solid var(--free); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .path { grid-template-columns: 1fr; }
+  .path .hd { display: none; }
+  .path .yr { margin-top: 10px; }
+  .term { min-height: 0; }
+  .term.off { display: none; }
+}
+
+/* cost bars */
+.bars { display: grid; gap: 14px; }
+.bar-row { display: grid; grid-template-columns: 52px 1fr 150px; gap: 12px; align-items: center; }
+.bar-row .y { font: 600 18px/1 var(--font-display); }
+.track { position: relative; height: 30px; background: var(--line); border-radius: 6px; overflow: visible; display: flex; }
+.track .cov { background: var(--core); border-radius: 6px 0 0 6px; height: 100%; }
+.track .oop { background: var(--warn); border-radius: 0 6px 6px 0; height: 100%; }
+.track .cap { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+.track .cap::after { content: "$11k cap"; position: absolute; top: -17px; left: -22px; font: 500 10px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
+.bar-row:not(:first-child) .cap::after { content: none; }
+.bar-row .n { font: 400 13px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.bar-row .n b { color: var(--warn); font-weight: 500; }
+@media (max-width: 560px) { .bar-row { grid-template-columns: 44px 1fr; } .bar-row .n { grid-column: 2; } }
+
+.pace { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.pace .card.pick { border-color: var(--core); box-shadow: 0 0 0 1px var(--core); }
+.pace .tag { font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--core); }
+.pace b.big { display: block; font: 600 24px/1.2 var(--font-display); margin: 6px 0 2px; }
+.pace p { color: var(--ink-2); font-size: 14px; }
+
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--ink-2); }
+
+/* catalogue */
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tools input { flex: 1 1 220px; font: inherit; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.tools button { font: 500 13px/1 var(--font-body); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.tools button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cat { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.course { background: var(--surface); border: 1px solid var(--line); border-left-width: 4px; border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.course.core { border-left-color: var(--core); background: var(--surface); color: inherit; }
+.course.tech { border-left-color: var(--tech); background: var(--surface); color: inherit; }
+.course.free { border-left-color: var(--free); background: var(--surface); color: inherit; }
+.course .num { font: 500 12px/1.2 var(--font-mono); color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.course .ttl { font-weight: 600; line-height: 1.3; }
+.course .meta { font-size: 13px; color: var(--muted); }
+.pill { font: 500 10px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; }
+.pill.plan { background: var(--ink); color: var(--bg); }
+.pill.flag { background: var(--warn-soft); color: var(--warn); }
+.pill.half { background: var(--line); color: var(--ink-2); }
+.empty { color: var(--muted); }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Penn Engineering Online · Spring 2027 cohort</p>
+    <h1>MSE in Software Systems and Cybersecurity: my plan</h1>
+    <p class="lede">Ten courses, one per term, finished by Fall 2030. An $11,000-a-year employer tuition benefit covers all but about $1,900 of a $40,270 degree.</p>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>courses to graduate</span></div>
+      <div class="stat"><b>$4,027</b><span>per course (tuition + fee)</span></div>
+      <div class="stat"><b>$40,270</b><span>total at 2026-27 rates</span></div>
+      <div class="stat"><b>~$1,860</b><span>out of pocket on this plan</span></div>
+      <div class="stat"><b>Fall 2030</b><span>last term, a year inside the limit</span></div>
+    </div>
+  </header>
+
+  <nav class="jump" aria-label="Sections">
+    <a href="#todo">To do</a><a href="#degree">Degree</a><a href="#path">Class path</a><a href="#cost">Cost</a><a href="#catalogue">Catalogue</a><a href="#unknowns">Open items</a>
+  </nav>
+
+  <section id="todo">
+    <div>
+      <h2>Before classes start</h2>
+      <p class="sub">Classes begin January 11, 2027. Ticks are saved in this browser.</p>
+    </div>
+    <ul class="todo" id="todoList">
+      <li data-id="transcript"><input type="checkbox" aria-label="Done"><span class="when hot">By Jan 4</span><span class="what"><b>Official undergrad transcript received by Penn</b><small>Sent through Parchment to University of Pennsylvania, Dept: SEAS Graduate Admissions (Engineering), online-admissions@seas.upenn.edu. Watch the application checklist for the green tick; verification can take up to two weeks after the deadline.</small></span></li>
+      <li data-id="pennkey"><input type="checkbox" aria-label="Done"><span class="when">Now</span><span class="what"><b>Claim PennKey and enroll in Two-Step Verification</b><small>The setup code in the Dec 13 email expires after 30 days.</small></span></li>
+      <li data-id="seas"><input type="checkbox" aria-label="Done"><span class="when">PennKey + 5 days</span><span class="what"><b>Create the SEAS account and activate Google@SEAS</b><small>This gives the Penn email address. Use it, with the Penn ID, for all email to the program.</small></span></li>
+      <li data-id="canvas"><input type="checkbox" aria-label="Done"><span class="when">~Dec 23</span><span class="what"><b>Check Canvas login works</b><small>canvas.upenn.edu with the PennKey. If there is still no account, email pennengonline@engineering.upenn.edu.</small></span></li>
+      <li data-id="address"><input type="checkbox" aria-label="Done"><span class="when">Before registering</span><span class="what"><b>Confirm the Learning From Address in Path@Penn</b><small>My Profile → Update my personal information. Skipping this puts a hold on registration. Needed again before every term.</small></span></li>
+      <li data-id="register"><input type="checkbox" aria-label="Done"><span class="when">ASAP</span><span class="what"><b>Register for CIT 5950 in Path@Penn</b><small>path.at.upenn.edu. Then submit the course to the employer benefit for pre-approval.</small></span></li>
+      <li data-id="plan"><input type="checkbox" aria-label="Done"><span class="when">By Jan 5</span><span class="what"><b>Optional: four-month payment plan</b><small>$50 fee, four installments Jan 15 to Apr 15. Only useful if reimbursement arrives after the bill is due. Must be registered first.</small></span></li>
+      <li data-id="qa"><input type="checkbox" aria-label="Done"><span class="when">Jan 4, 10 AM ET</span><span class="what"><b>Q&amp;A with the program directors</b><small>Ask which courses run in which terms, and how exams are proctored.</small></span></li>
+      <li data-id="onboard"><input type="checkbox" aria-label="Done"><span class="when hot">By Jan 11</span><span class="what"><b>Finish the Onboarding Course on Canvas</b><small>Required, non-credit. It holds the step-by-step registration instructions.</small></span></li>
+      <li data-id="add"><input type="checkbox" aria-label="Done"><span class="when hot">Jan 19</span><span class="what"><b>Last day to add a class</b><small>Jan 26 is the last day to drop for a full refund. Feb 22 is the last day for a 50% refund.</small></span></li>
+    </ul>
+  </section>
+
+  <section id="degree">
+    <div>
+      <h2>What the degree needs</h2>
+      <p class="sub">Six core courses, two technical electives, two free electives. No required order. Must finish within five years of the first term.</p>
+    </div>
+    <div class="legend"><span><i class="k-core"></i>Core</span><span><i class="k-tech"></i>Technical elective</span><span><i class="k-free"></i>Free elective</span></div>
+    <div class="slots">
+      <div class="slot core">5050<span>Software</span></div>
+      <div class="slot core">5530<span>Networks</span></div>
+      <div class="slot core">5550<span>Web</span></div>
+      <div class="slot core">5510<span>Security</span></div>
+      <div class="slot core">5560<span>Crypto</span></div>
+      <div class="slot core">5580<span>Secure eng.</span></div>
+      <div class="slot tech">5500<span>Databases</span></div>
+      <div class="slot tech">5450<span>Big data</span></div>
+      <div class="slot free">CIT 5950<span>Systems in C</span></div>
+      <div class="slot free">TBD<span>Free pick</span></div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div>
+      <h2>Class path</h2>
+      <p class="sub">Three courses in 2027 and 2028, two in 2029 and 2030. Never more than one at a time. Penn's estimate is about 15 hours a week per course.</p>
+    </div>
+    <div class="path">
+      <span></span><span class="hd">Spring</span><span class="hd">Summer</span><span class="hd">Fall</span>
+
+      <span class="yr">2027</span>
+      <div class="term free first"><b>CIT 5950 · Spring</b><em>Computer Systems Programming</em><small>Submit this one to the employer benefit</small></div>
+      <div class="term core"><b>CIS 5560 · Summer</b><em>Cryptography</em></div>
+      <div class="term core"><b>CIS 5510 · Fall</b><em>Computer &amp; Network Security</em></div>
+
+      <span class="yr">2028</span>
+      <div class="term core"><b>CIS 5530 · Spring</b><em>Networked Systems</em></div>
+      <div class="term tech"><b>CIS 5500 · Summer</b><em>Database &amp; Information Systems</em></div>
+      <div class="term core"><b>CIS 5580 · Fall</b><em>Secure System Engineering and Management</em></div>
+
+      <span class="yr">2029</span>
+      <div class="term core"><b>CIS 5050 · Spring</b><em>Software Systems</em><small>Still listed as in development</small></div>
+      <div class="term off">Summer off</div>
+      <div class="term core"><b>CIS 5550 · Fall</b><em>Internet and Web Systems</em><small>The heavy one</small></div>
+
+      <span class="yr">2030</span>
+      <div class="term tech"><b>CIS 5450 · Spring</b><em>Big Data Analytics</em></div>
+      <div class="term off">Summer off</div>
+      <div class="term free"><b>TBD · Fall</b><em>Free elective</em><small>Default pick: CIS 5210 Artificial Intelligence</small></div>
+    </div>
+    <div class="card">
+      <h3>Why this order</h3>
+      <ul class="plain" style="margin-top:10px">
+        <li>CIT 5950 is the listed prerequisite for the networking, security and web courses, and Penn recommends it in the first term. It is also the gentlest way to learn how the program runs.</li>
+        <li>Cryptography comes before Secure System Engineering, as Penn recommends.</li>
+        <li>Internet and Web Systems goes late because Penn suggests security or networking first.</li>
+        <li>The shorter summer term gets the lighter courses.</li>
+        <li>Penn has not published which courses run in which term, so every slot needs checking in Path@Penn.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cost">
+    <div>
+      <h2>Cost against the $11,000 benefit</h2>
+      <p class="sub">Each course is $3,859 tuition plus a $168 online services fee. The benefit covers two courses a year in full and most of a third.</p>
+    </div>
+    <div class="card">
+      <div class="legend" style="margin-bottom:26px"><span><i class="k-core"></i>Reimbursed</span><span><i class="k-warn"></i>Out of pocket</span></div>
+      <div class="bars">
+        <div class="bar-row"><span class="y">2027</span><div class="track"><div class="cov" style="width:91.05%"></div><div class="oop" style="width:8.95%"></div><div class="cap" style="left:91.05%"></div></div><span class="n">3 courses · $12,081<br><b>$1,081 over</b></span></div>
+        <div class="bar-row"><span class="y">2028</span><div class="track"><div class="cov" style="width:91.05%"></div><div class="oop" style="width:8.95%"></div><div class="cap" style="left:91.05%"></div></div><span class="n">3 courses · $12,081<br><b>$1,081 over</b></span></div>
+        <div class="bar-row"><span class="y">2029</span><div class="track"><div class="cov" style="width:66.67%"></div><div class="cap" style="left:91.05%"></div></div><span class="n">2 courses · $8,054<br>fully covered</span></div>
+        <div class="bar-row"><span class="y">2030</span><div class="track"><div class="cov" style="width:66.67%"></div><div class="cap" style="left:91.05%"></div></div><span class="n">2 courses · $8,054<br>fully covered</span></div>
+      </div>
+      <p class="sub" style="margin-top:16px">Total over the cap: $2,162. The $300 enrollment deposit comes back as a credit on the second term's bill, which brings it to about $1,860. Tuition usually rises each year, so expect the gap to grow a little.</p>
+    </div>
+    <div class="pace">
+      <div class="card"><span class="tag">Slowest</span><b class="big">2 a year</b><p>$0 out of pocket. Ends Fall 2031, which is exactly the five-year limit with no room for a term off.</p></div>
+      <div class="card pick"><span class="tag">This plan</span><b class="big">3, 3, 2, 2</b><p>About $1,860 out of pocket. Ends Fall 2030 with a year of margin.</p></div>
+      <div class="card"><span class="tag">Fastest at one a term</span><b class="big">3 a year</b><p>About $2,940 out of pocket. Ends Spring 2030.</p></div>
+    </div>
+    <div class="card">
+      <h3>Check with the employer before registering</h3>
+      <ul class="plain" style="margin-top:10px">
+        <li>Which year a course counts toward: payment date, start date or completion date. Spring bills arrive in December and January.</li>
+        <li>Whether reimbursement above $5,250 a year is taxed. That is the usual tax-free limit unless the degree counts as job-related.</li>
+        <li>Minimum grade, pre-approval before the course starts, and any repayment rule on leaving.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="catalogue">
+    <div>
+      <h2>Course catalogue</h2>
+      <p class="sub">Every online course that can count toward this degree. One unit each unless marked half. Free electives can be any online CIS, EAS or ESE course.</p>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search number or title" aria-label="Search courses">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="core" aria-pressed="false">Core</button>
+      <button data-f="tech" aria-pressed="false">Technical</button>
+      <button data-f="free" aria-pressed="false">Free</button>
+      <button data-f="plan" aria-pressed="false">In my plan</button>
+    </div>
+    <div class="cat" id="cat"></div>
+    <p class="empty" id="none" hidden>No courses match.</p>
+  </section>
+
+  <section id="unknowns">
+    <h2>Open items</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>Which courses run in which term. Nothing is published; check Path@Penn each term.</li>
+        <li>How exams are proctored. Only Networked Systems and Security describe their assessment at all.</li>
+        <li>What the paid Teaching Assistant, Teaching and Learning Practicum and Peer Coaching roles pay. Penn says they can offset tuition but gives no amounts.</li>
+        <li>The final free elective for Fall 2030.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>Compiled December 18, 2026 from Penn Engineering Online's course catalogue, tuition page, academic calendar, student handbook and admitted-student emails.</span>
+    <span>A personal planning page, not affiliated with the University of Pennsylvania. Costs are 2026-27 rates.</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  // checklist persistence
+  var KEY = "penn-mse-ssc-todo";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  document.querySelectorAll("#todoList li").forEach(function (li) {
+    var box = li.querySelector("input");
+    box.checked = !!saved[li.dataset.id];
+    li.classList.toggle("done", box.checked);
+    box.addEventListener("change", function () {
+      saved[li.dataset.id] = box.checked;
+      li.classList.toggle("done", box.checked);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+
+  // catalogue: [number, title, type, units, note, planTerm, flag]
+  var C = [
+    ["CIS 5050", "Software Systems", "core", 1, "No prerequisites listed.", "Spring 2029", "In development"],
+    ["CIS 5530", "Networked Systems", "core", 1, "Quizzes, two group projects in C/C++, two written exams. Wants CIT 5950.", "Spring 2028"],
+    ["CIS 5550", "Internet and Web Systems", "core", 1, "Wants CIT 5950. Security or networking suggested first.", "Fall 2029"],
+    ["CIS 5510", "Computer & Network Security", "core", 1, "Written exams and programming assignments.", "Fall 2027"],
+    ["CIS 5560", "Cryptography", "core", 1, "Needs discrete math.", "Summer 2027"],
+    ["CIS 5580", "Secure System Engineering and Management", "core", 1, "Cryptography recommended first.", "Fall 2028"],
+    ["CIS 5500", "Database & Information Systems", "tech", 1, "", "Summer 2028"],
+    ["CIS 5450", "Big Data Analytics", "tech", 1, "Python, probability and statistics.", "Spring 2030"],
+    ["CIS 5490", "Wireless Communications for Mobile Networks and Internet of Things", "tech", 1, ""],
+    ["CIS 5470", "Software Analysis", "tech", 1, "", "", "Not offered"],
+    ["EAS 5830", "Blockchains", "tech", 0.5, ""],
+    ["DATS 5750", "Cloud Technologies Practicum", "tech", 0.5, ""],
+    ["CIT 5950", "Computer Systems Programming", "free", 1, "Operating systems and networking in C. Counts as a free elective.", "Spring 2027"],
+    ["CIS 5210", "Artificial Intelligence", "free", 1, "Default pick for the last free elective.", "Fall 2030?"],
+    ["CIS 5030", "Algorithms for Big Data", "free", 1, "Undergrad algorithms suggested."],
+    ["CIS 5150", "Fundamentals of Linear Algebra & Optimization", "free", 1, "Math for machine learning."],
+    ["CIS 5300", "Natural Language Processing", "free", 1, ""],
+    ["CIS 5690", "GPU Computing for Machine Learning Systems", "free", 1, "C/C++. Expect up to $300 in cloud costs."],
+    ["CIS 5810", "Computer Vision & Computational Photography", "free", 1, ""],
+    ["ESE 5410", "Machine Learning for Data Science", "free", 1, ""],
+    ["ESE 5420", "Statistics for Data Science", "free", 1, ""],
+    ["ESE 5460", "Principles of Deep Learning", "free", 1, "Needs ESE 5420, CIS 5150, or EAS 5160 + 5170."],
+    ["EAS 5070", "Intellectual Property Strategy and Business Law for Engineers", "free", 1, "No prerequisites."],
+    ["EAS 5240", "Technology Ethics and the Legal Landscape", "free", 1, "Short writing assignments. No prerequisites."],
+    ["EAS 5440", "Technology Innovation and Entrepreneurship", "free", 1, "No prerequisites."],
+    ["EAS 5720", "Design Thinking for Engineering Innovation", "free", 1, "No prerequisites."],
+    ["EAS 5160", "Mathematical Foundations for Machine Learning I: Probability", "free", 0.5, "Weekly problem sets and a proctored exam."],
+    ["EAS 5170", "Mathematical Foundations for Machine Learning II: Linear Algebra", "free", 0.5, ""],
+    ["EAS 5740", "How to Use Data", "free", 0.5, ""],
+    ["EAS 5760", "JavaScript and Full Stack Application Development", "free", 0.5, ""],
+    ["EAS 5850", "Imaging Informatics", "free", 0.5, ""],
+    ["EAS 5860", "Medical Image Analysis", "free", 0.5, "Needs CIS 5210 or ESE 5410."],
+    ["EAS 5870", "Generative AI for Virtual Environments", "free", 0.5, "Needs CIS 5210."]
+  ];
+  var LABEL = { core: "Core", tech: "Technical elective", free: "Free elective" };
+  var cat = document.getElementById("cat"), none = document.getElementById("none"), q = document.getElementById("q");
+  var filter = "all";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function draw() {
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    cat.textContent = "";
+    C.forEach(function (c) {
+      if (filter === "plan" ? !c[5] : (filter !== "all" && c[2] !== filter)) return;
+      if (term && (c[0] + " " + c[1]).toLowerCase().indexOf(term) < 0) return;
+      var card = el("div", "course " + c[2]);
+      var num = el("div", "num"); num.appendChild(el("span", "", c[0]));
+      if (c[3] === 0.5) num.appendChild(el("span", "pill half", "Half unit"));
+      if (c[5]) num.appendChild(el("span", "pill plan", c[5]));
+      if (c[6]) num.appendChild(el("span", "pill flag", c[6]));
+      card.appendChild(num);
+      card.appendChild(el("div", "ttl", c[1]));
+      card.appendChild(el("div", "meta", LABEL[c[2]] + (c[4] ? " · " + c[4] : "")));
+      cat.appendChild(card); shown++;
+    });
+    none.hidden = shown > 0;
+  }
+  document.querySelectorAll(".tools button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      filter = b.dataset.f;
+      document.querySelectorAll(".tools button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      draw();
+    });
+  });
+  q.addEventListener("input", draw);
+  draw();
+})();
+</script>
+</body>
+</html>
