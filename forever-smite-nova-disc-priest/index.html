@@ -197,6 +197,7 @@ footer p { max-width: none; }
       <ol class="prio">
         <li><b>Shadow Word: Pain</b> on anything that will live 18 seconds. It turns on Power in Light.</li>
         <li><b>Holy Fire</b> and keep its 10 second burn rolling. It is your best damage per mana, and each tick can give a free Nova.</li>
+        <li><b>Mind Blast</b> on its 8 second cooldown. It hits much harder than Smite for a 1.5 second cast. It is Shadow, so none of the Holy talents help it and it can miss raid bosses, and it causes high threat, so give the tank a moment first.</li>
         <li><b>Penance</b> on the enemy when nobody will need it as a heal in the next 12 seconds.</li>
         <li><b>Smite</b> as filler while one of your two debuffs is on the target.</li>
       </ol>
@@ -253,7 +254,7 @@ footer p { max-width: none; }
       <thead><tr><th>Spell</th><th class="num">Damage</th><th class="num">Cast</th><th class="num">Mana</th><th class="num">Damage / sec</th><th class="num">Damage / mana</th></tr></thead>
       <tbody id="calc-rows"></tbody>
     </table></div>
-    <p class="small">Damage is the average per cast including crits at 150%. Damage per second counts only the time spent casting that spell. Base values and coefficients are from ForeverDB: Smite 160 to 180 with 0.714, Holy Fire 184 to 232 plus 75 over 10 seconds with 0.75 on the hit, Holy Nova 174 to 200 with 0.107. Penance uses 92 a hit with a guessed 0.571 total coefficient. Shadow Word: Pain is shown at its base 762 with no spell damage added.</p>
+    <p class="small">Damage is the average per cast including crits at 150%. Damage per second counts only the time spent casting that spell. Base values and coefficients are from ForeverDB: Smite 160 to 180 with 0.714, Holy Fire 184 to 232 plus 75 over 10 seconds with 0.75 on the hit, Holy Nova 174 to 200 with 0.107. Penance uses 92 a hit with a guessed 0.571 total coefficient. Mind Blast is 477 to 503 with 0.429, with 5% less crit because Holy Specialization does not cover Shadow. Shadow Word: Pain is shown at its base 762 with no spell damage added.</p>
   </div>
   <ul class="plain">
     <li><b>Nova barely scales with gear.</b> Its coefficient is 0.107, so 100 more spell damage adds about 12 damage per enemy. Smite gains about 82 from the same gear. Nova's damage comes from the number of targets.</li>
@@ -302,7 +303,7 @@ footer p { max-width: none; }
 <section id="unsure">
   <h2>Not verified yet</h2>
   <ul class="plain">
-    <li><b>The spell hit table.</b> The Holy Precision advice assumes Classic rules: 4 to 6% miss on dungeon mobs, 17% on raid bosses, 1% always misses. Forever has not confirmed this.</li>
+    <li><b>The spell hit table.</b> The Holy Precision advice assumes Classic rules: 4 to 6% miss on dungeon mobs, 17% on raid bosses, 1% always misses. Forever has not confirmed this. Holy Precision does not cover Mind Blast or Shadow Word: Pain, so under those rules they miss a raid boss about 1 time in 6.</li>
     <li><b>Nova's coefficient.</b> ForeverDB lists 0.107 for damage. DoubleZug's sheet uses 0.05. The calculator uses 0.107.</li>
     <li><b>Searing Light proc rate.</b> The talent says 10% per Holy Fire tick, which is about 0.5 procs per Holy Fire. DoubleZug's sheet assumes 0.75. The rank 6 Nova tooltip on ForeverDB still shows 5%.</li>
     <li><b>Whether free Novas stack</b> or a second proc is wasted while the first is unused. Spend procs quickly to be safe.</li>
@@ -384,9 +385,10 @@ footer p { max-width: none; }
     var hf = { n: "Holy Fire", d: ((208 + 0.75 * sp) * cm + 75) * SL, t: 3.0, m: 230 };
     var pen = { n: "Penance", d: (276 + 0.571 * sp) * SL * PIL * cm, t: 2.0, m: 385 };
     var swp = { n: "Shadow Word: Pain", d: 762 * TWIN, t: 1.5, m: 423 };
+    var mb = { n: "Mind Blast", d: (490 + 0.429 * sp) * (1 + 0.5 * Math.max(0, crit - 0.05)), t: 1.5, m: 350 };
     var nova1 = (187 + 0.107 * sp) * SL * TWIN * cm;
     var nova = { n: "Holy Nova, " + n + (n === 1 ? " enemy" : " enemies"), d: nova1 * n, t: 1.5, m: 675 };
-    var rows = [smite, hf, pen, swp, nova], tb = document.getElementById("calc-rows");
+    var rows = [smite, hf, mb, pen, swp, nova], tb = document.getElementById("calc-rows");
     tb.textContent = "";
     rows.forEach(function (r) {
       var tr = el("tr");
@@ -396,9 +398,9 @@ footer p { max-width: none; }
     });
     var nDps = Math.ceil((smite.d / smite.t) / (nova1 / 1.5)), nMana = Math.ceil((smite.d / smite.m) / (nova1 / 675));
     var paid = Math.floor(mana / 675);
-    // one minute of nonstop single target: SW:P every 18 s, Holy Fire every 10 s, Penance every 12 s, Smite in the gaps
-    var cSwp = 60 / 18, cHf = 6, cPen = 5, cSm = (60 - cSwp * 1.5 - cHf * 3 - cPen * 2) / 2;
-    var rotD = cSwp * swp.d + cHf * hf.d + cPen * pen.d + cSm * smite.d, rotM = cSwp * swp.m + cHf * hf.m + cPen * pen.m + cSm * smite.m;
+    // one minute of nonstop single target: SW:P every 18 s, Holy Fire every 10 s, Mind Blast every 8 s, Penance every 12 s, Smite in the gaps
+    var cSwp = 60 / 18, cHf = 6, cPen = 5, cMb = 7.5, cSm = (60 - cSwp * 1.5 - cHf * 3 - cPen * 2 - cMb * 1.5) / 2;
+    var rotD = cSwp * swp.d + cHf * hf.d + cPen * pen.d + cMb * mb.d + cSm * smite.d, rotM = cSwp * swp.m + cHf * hf.m + cPen * pen.m + cMb * mb.m + cSm * smite.m;
     var facts = [
       [nDps + (nDps === 1 ? " enemy" : " enemies"), "where Nova passes Smite on damage per second"],
       [nMana + (nMana === 1 ? " enemy" : " enemies"), "where Nova matches Smite on damage per mana"],
