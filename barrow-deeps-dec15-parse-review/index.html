@@ -109,7 +109,7 @@ footer h2 { font-size:24px; color:var(--ink); }
   <ol>
     <li><strong>Jgoose</strong> (Survival, melee weave) is the furthest behind: 256 DPS against 1,020. He stands in melee without auto-attacking, shoots less than half as often as other hunters, never presses Multi-Shot, and was dead for most of one kill.</li>
     <li><strong>Mooseberry</strong> (Enhancement) presses Fire Nova 0.5 times a minute. Top logs press it 6.8 times. That one button and its Magma Totem are 273 DPS in a top log and 12 in his.</li>
-    <li><strong>Xolten</strong> (Affliction) keeps DoTs up reasonably well but casts Shadow Bolt 1.6 times a minute against 5.4, and brings no flask or spell-power elixirs.</li>
+    <li><strong>Xolten</strong> (Affliction) keeps DoTs up reasonably well but presses Wrack 4.8 times a minute against 7.7, and had no flask or spell-power elixirs up in Barrow Deeps after running all three in Hyjal.</li>
     <li><strong>Silvey</strong> (Shadow) never casts Shadow Word: Death (top logs: 3 a minute) and keeps Shadow Word: Pain up 64% of the time against 97%.</li>
     <li><strong>Ovi</strong> (Beast Mastery) is the least bad, averaging a 35 parse. The pet is fine and never died. The hunter runs out of steam after the first minute, has about 60% of the Agility of top hunters, and brings no food.</li>
   </ol>
@@ -188,15 +188,18 @@ const PLAYERS = [
    dps:[["Melee swings",120,215],["Windfury Weapon",77,179],["Fire Nova",5,168],["Lightning Bolt",42,147],["Magma Totem",7,105],["Earth Shock",44,101],["Flame Shock",5,73],["Windfury Totem",22,70],["Stormstrike",37,67]],
    todo:["Magma Totem down, Fire Nova on cooldown. This alone is worth more than everything else on the list.","Flame Shock instead of Frost Shock, and keep it on the boss.","Flask of Supreme Power and Greater Arcane Elixir; swap gear toward Intellect and spell power.","Stay on the boss. A third fewer melee swings also means a third fewer Windfury and Maelstrom procs."] },
  { id:"xolten", name:"Xolten", spec:"Affliction Warlock · 35/11/5", scope:"5 Barrow Deeps kills vs 22 top Affliction logs",
-   stats:[["415","DPS","top logs 1,059"],["15","average parse, Barrow Deeps","45 in Hyjal"],["1.6","Shadow Bolts a minute","top logs 5.4"],["0 of 3","spell-power consumables","flask and both elixirs missing"]],
+   stats:[["415","DPS","top logs 1,059"],["15","average parse, Barrow Deeps","45 in Hyjal"],["4.8","Wracks a minute","top logs 7.7"],["0 of 3","spell-power consumables in Barrow Deeps","all three were up in Hyjal"]],
    prose:[
-    "The DoT upkeep is decent: Corruption 80% uptime against 93%, Bane of Agony 83% against 93%, Siphon Life 76% against 90%. But each DoT does about half the damage of a top log's, which is spell power, and every top log runs Flask of Supreme Power, Shadow Power and Greater Arcane Elixir. Xolten ran none of them.",
-    "The filler is missing. Top logs cast Shadow Bolt 5.4 times a minute for 146 DPS; Xolten casts it 1.6 times for 25, and spends casts on Searing Pain and Immolate that top logs never use. Wrack is pressed 4.8 times a minute against 7.7 and is active 29% of the time against 49%.",
-    "He Life Taps nearly twice as often (3.1 a minute against 1.7) and uses no runes or mana potions. The character sheet shows 182 Agility where top warlocks show 69 to 96, and 242 Intellect against 283 to 334, which suggests some of his gear is not caster gear.",
-    "He died on two of the five kills (Well of Sorrow at 2:53, Khalith at 3:24)."],
-   cpm:[["Wrack",4.8,7.7],["Shadow Bolt",1.6,5.4],["Corruption",4.0,4.6],["Bane of Agony",3.0,3.2],["Siphon Life",2.0,2.4],["Life Tap",3.1,1.7],["Searing Pain",1.1,0.0],["Immolate",0.5,0.0]],
-   dps:[["Bane of Agony",128,256],["Corruption",111,249],["Wrack",92,249],["Shadow Bolt",25,146],["Siphon Life",39,73],["Hellfire",0,58]],
-   todo:["Flask of Supreme Power, Shadow Power and Greater Arcane Elixir. All 22 reference logs have the flask and Shadow Power.","Fill every free global with Shadow Bolt. Drop Searing Pain and Immolate.","Press Wrack whenever it is available.","Replace the Agility pieces with caster gear, and use runes so Life Tap stops eating casts."] },
+    "The DoT upkeep is decent: Corruption 80% uptime against 93%, Bane of Agony 83% against 93%, Siphon Life 76% against 90%. But each DoT does about half the damage of a top log's, which is spell power.",
+    "In Hyjal earlier the same night he had Flask of Supreme Power, Shadow Power and Greater Arcane Elixir up on all five kills and averaged a 45 parse. On the five Barrow Deeps kills none of the three was active, and Elixir of the Mongoose was gone for the last two. Every top log has the flask and Shadow Power. That is most of the difference between his two raids.",
+    "Wrack is the rotation gap: 4.8 a minute against 7.7, and active 29% of the time against 49%. He also Life Taps nearly twice as often (3.1 a minute against 1.7) and uses no runes or mana potions.",
+    "<strong>Corrections.</strong> An earlier version of this section got three things wrong, and Xolten called them out. Shadow Bolt is not a gap: the top average of 5.4 a minute was skewed by two Well of Sorrow logs that hard-cast it 60 and 79 times, and the rest cast it about 2.8 times a minute off procs against his 1.6. Searing Pain and Immolate were all cast on Elder Tangleclaw (20 and 10 casts), where the raid says shadow-immune targets appear, so they are fight-specific and not part of his normal rotation. And the 182 Agility on his sheet is Elixir of the Mongoose and Grace of Air, not gear.",
+    "He died on two of the five kills (Well of Sorrow at 2:53, Khalith at 3:24). The top logs' kills are also shorter, 81 to 203 seconds against his 163 to 274, which favours their numbers."],
+   cpm:[["Wrack",4.8,7.7],["Corruption",4.0,4.6],["Bane of Agony",3.0,3.2],["Siphon Life",2.0,2.4],["Life Tap",3.1,1.7],["Shadow Bolt",1.6,2.8]],
+   cpmNote:"Shadow Bolt leaves out the two top logs that hard-cast it.",
+   dps:[["Bane of Agony",128,256],["Corruption",111,249],["Wrack",92,249],["Siphon Life",39,73],["Shadow Bolt",25,146]],
+   dpsNote:"The top Shadow Bolt figure is inflated by the two hard-casting logs; most top logs get 35 to 130 DPS from it.",
+   todo:["Reapply Flask of Supreme Power, Shadow Power and Greater Arcane Elixir before the second raid. He already runs them; they were just not up in Barrow Deeps.","Press Wrack whenever it is available. This is the one clear rotation gap.","Use runes or mana potions so Life Tap stops eating casts.","On Elder Tangleclaw, three of the top five logs use Hellfire rather than fire spells; worth a try."] },
  { id:"silvey", name:"Silvey", spec:"Shadow Priest · 14/3/34", scope:"5 Hyjal kills vs 19 top Shadow logs",
    stats:[["315","DPS","top logs 891"],["19","average parse","7 and 4 on two kills"],["0","Shadow Word: Death casts","top logs 3.0 a minute"],["64%","Shadow Word: Pain uptime","top logs 97%"]],
    prose:[
