@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex">
-<meta name="description" content="Warcraft Logs review of five low-parsing Sanity Capped damage dealers in Barrow Deeps and Hyjal Summit, compared against top-ranked logs for their specs.">
+<meta name="description" content="Warcraft Logs review of five low-parsing Sanity Capped damage dealers in Barrow Deeps and Hyjal Summit, compared against same-build logs around rank 1,000 and at ranks 50 to 100.">
 <meta name="created" content="2026-12-20">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -93,25 +93,43 @@ td.num,th.num { text-align:right; font-family:var(--font-data); font-variant-num
 footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); display:grid; gap:10px; font-size:14px; color:var(--ink-2); }
 footer h2 { font-size:24px; color:var(--ink); }
 </style>
+<style>
+:root { --mid:#0f8a7e; } @media (prefers-color-scheme: dark) { :root { --mid:#4fc9bb; } }
+.sw.mid, .fill.mid { background:var(--mid); }
+.fix { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:grid; gap:8px; }
+.fix ul { margin:0; padding-left:20px; display:grid; gap:6px; } .fix li { max-width:76ch; }
+.flag { color:var(--bad); }
+</style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="eyebrow">Log review · Sanity Capped · raid of Dec 15, 2026</div>
+  <div class="eyebrow">Log review · Sanity Capped · raid of Dec 15, 2026 · revised Dec 20</div>
   <h1>Why the grey parses are grey</h1>
-  <p class="lede">Five damage dealers who keep landing at the bottom of the rankings, measured against the top five ranked logs for their spec on the same bosses: what buttons they press, what buffs they carry, and whether their pets are alive.</p>
-  <p><a href="https://forever.warcraftlogs.com/reports/QYkLmtHfApPJVr8h?type=summary&boss=-2&difficulty=0&wipes=2">Open the report on Warcraft Logs</a> · Barrow Deeps (10) is the main evidence, Hyjal Summit (20) is supporting.</p>
+  <p class="lede">Five damage dealers at the bottom of the rankings, now measured against realistic targets: players of the same build around rank 1,000 and at ranks 50 to 100, on the same bosses.</p>
+  <p><a href="https://forever.warcraftlogs.com/reports/QYkLmtHfApPJVr8h?type=summary&boss=-2&difficulty=0&wipes=2">Open the report on Warcraft Logs</a> · <a href="../wangalang-rogue-log-review/">Wangalang's rogue review</a> (still uses the older top-five method)</p>
 </header>
+
+<div class="fix" style="margin-top:28px">
+  <h3>What changed in this version</h3>
+  <p>The first version compared everyone to the top five logs per boss and averaged everything together. The raid pushed back on that, and several of the objections were right. This version:</p>
+  <ul>
+    <li><strong>Uses two fairer targets.</strong> "Rank ~1,000" is 20 logs from the middle of the visible rankings. "Ranks 50 to 100" is 20 logs from that band. Against rank 1,000 the gaps are roughly half what the first version showed.</li>
+    <li><strong>Compares the same build.</strong> Ovi is measured against Beast Mastery hunters only, Jgoose against Survival hunters who also play without a pet.</li>
+    <li><strong>Uses medians</strong>, so one or two unusual logs cannot move the target.</li>
+    <li><strong>Leaves out kills where the player died</strong> when measuring rotation, and lists every kill separately so a boss-specific choice is not reported as a habit.</li>
+  </ul>
+  <p>Claims from the first version that did not survive are listed under <a href="#corrections">Corrections</a>.</p>
+</div>
 
 <div class="verdict">
   <h2>The short version</h2>
-  <p>Nobody here is losing to bad luck. Four of the five press buttons at about half the rate of a top log once the opener is over, most skip the flask and elixirs every top log runs, and three are missing a core ability from the rotation altogether.</p>
   <ol>
-    <li><strong>Jgoose</strong> (Survival, melee weave) is the furthest behind: 256 DPS against 1,020. He stands in melee without auto-attacking, shoots less than half as often as other hunters, never presses Multi-Shot, and was dead for most of one kill.</li>
-    <li><strong>Mooseberry</strong> (Enhancement) presses Fire Nova 0.5 times a minute. Top logs press it 6.8 times. That one button and its Magma Totem are 273 DPS in a top log and 12 in his.</li>
-    <li><strong>Xolten</strong> (Affliction) keeps DoTs up reasonably well but presses Wrack 4.8 times a minute against 7.7, and had no flask or spell-power elixirs up in Barrow Deeps after running all three in Hyjal.</li>
-    <li><strong>Silvey</strong> (Shadow) never casts Shadow Word: Death (top logs: 3 a minute) and keeps Shadow Word: Pain up 64% of the time against 97%.</li>
-    <li><strong>Ovi</strong> (Beast Mastery) is the least bad, averaging a 35 parse. The pet is fine and never died. The hunter runs out of steam after the first minute, has about 60% of the Agility of top hunters, and brings no food.</li>
+    <li><strong>Mooseberry</strong> (Enhancement): 359 DPS on clean kills against 761 at rank 1,000. Fire Nova and Magma Totem are never used on four of five Barrow Deeps kills, and Flame Shock is on the boss 14% of the time against 77%. His gear is also a real four item levels behind, and he has no flask.</li>
+    <li><strong>Jgoose</strong> (Survival, no pet): 365 DPS on clean kills against 790 for the same playstyle. Melee weaving is fine. Arcane Shot and Multi-Shot are far under, his crit rate is about half, and he died on two of five kills.</li>
+    <li><strong>Xolten</strong> (Affliction): DoT uptime matches rank 50 to 100 players. The DoTs hit for half as much because the flask and elixirs he ran in Hyjal were not up in Barrow Deeps, and Wrack is pressed 5.9 times a minute against 8.3.</li>
+    <li><strong>Silvey</strong> (Shadow): two of five kills were lost to deaths. On the clean ones the rotation is close, except Shadow Word: Death is never cast and two elixirs are missing.</li>
+    <li><strong>Ovi</strong> (Beast Mastery): 495 DPS against 667 at rank 1,000, the smallest gap here. The pet is healthy. He is at or near zero mana for a third to half of every Barrow Deeps kill, brings no food, and is two item levels behind.</li>
   </ol>
 </div>
 
@@ -119,7 +137,6 @@ footer h2 { font-size:24px; color:var(--ink); }
   <h2>Parses on every kill</h2>
   <p>Percentile on each boss kill. Grey is under 25, green 25 to 49, blue 50 to 74. A dash means the player was not in that raid.</p>
   <div class="scroll"><table id="parses"></table></div>
-  <p class="note">Xolten is the odd one: green and blue in the 20-player Hyjal raid, grey on four of five Barrow Deeps bosses.</p>
 </section>
 
 <div id="players"></div>
@@ -127,20 +144,30 @@ footer h2 { font-size:24px; color:var(--ink); }
 <section>
   <h2>What they have in common</h2>
   <div class="card">
-    <div class="card-head"><div class="card-title">Ability casts per minute, opener versus the rest of the fight</div>
-      <div class="legend"><span><i class="sw them"></i>Player</span><span><i class="sw top"></i>Top 5 logs</span></div></div>
+    <div class="card-head"><div class="card-title">Ability casts per minute, first minute then the rest of the fight</div>
+      <div class="legend"><span><i class="sw them"></i>Player</span><span><i class="sw mid"></i>Reference</span></div></div>
     <div class="rows" id="activity"></div>
-    <p class="note">Counts every ability cast except auto attacks. "Rest" is everything after the first 60 seconds. Top logs barely slow down. Four of these five lose a third to a half of their casts; Xolten holds up better.</p>
+    <p class="note">Median across each player's kills without a death; auto attacks excluded. Reference is rank ~1,000 of the same spec, or for Jgoose the no-pet Survival logs. Ovi, Jgoose and Mooseberry fall away after the opener, and for all three mana is part of it. Silvey holds steady but runs a lower rate throughout; Xolten matches the reference after the opener.</p>
   </div>
-  <div class="scroll"><table id="consum"></table></div>
-  <p class="note">Share of fight time each buff was active, on the bosses compared. For the top column it is the average across the top logs, so 77% means roughly three in four of them ran it.</p>
+</section>
+
+<section id="corrections">
+  <h2>Corrections to the first version</h2>
+  <div class="fix"><ul>
+    <li><strong>Jgoose "stands in melee without auto-attacking".</strong> Wrong. That came from averaging two different Survival playstyles. Of 15 no-pet Survival logs, 13 land between zero and four melee swings a minute, the same as he does.</li>
+    <li><strong>Ovi "1,054 DPS target".</strong> That was mostly Marksmanship and Survival hunters. Beast Mastery hunters at rank 1,000 do 667. The advice to use Juju Might is withdrawn (almost no Beast Mastery log runs it), and his Multi-Shot use follows the fight, which is correct.</li>
+    <li><strong>Mooseberry "empty by 2:28 on Well of Sorrow".</strong> That was his death, not his mana. The "third fewer melee swings" was also overstated: 15 to 19 a minute against 20. His point about gear stands: item level 58 against 62.</li>
+    <li><strong>Xolten.</strong> Shadow Bolt is not a gap (two hard-casting logs skewed the old average). Searing Pain and Immolate were only cast on Elder Tangleclaw. The Agility on his sheet is buffs. Life Tap is not clearly out of line. He does run a flask, just not on these kills.</li>
+    <li><strong>Silvey "Mind Flay 6.3 a minute against 10.6".</strong> Dragged down by two kills where he was dead for minutes. On clean kills it is 9.4 against 10.0.</li>
+    <li><strong>Mana readings on death kills</strong> show zero while dead. Out-of-mana claims here only use kills without a death.</li>
+  </ul></div>
 </section>
 
 <footer>
   <h2 id="method">How this was measured</h2>
-  <p>Player numbers are totals across their boss kills in this report: Barrow Deeps kills for Ovi, Mooseberry and Xolten; Hyjal Summit kills for Jgoose and Silvey, who were not in the Barrow Deeps group. "Top logs" are the five highest ranked logs per boss for the same class and spec on Warcraft Logs Forever as of Dec 20, 2026, pooled across the same five bosses. Logs recorded in other languages were left out because ability names don't match, which leaves 19 to 25 reference logs per spec.</p>
-  <p>Hunters are ranked as one class, so the hunter reference mixes Marksmanship, Beast Mastery and Survival. Where a like-for-like comparison exists (Beast Mastery on Chillhowl, Survival in Hyjal) it is called out.</p>
-  <p>Stats (Agility, Intellect, Crit) come from the character summary of one kill per player. Buffs cast before the pull, such as hunter aspects, are not reliably recorded, so they are not judged here. Top-five logs are the ceiling, not the average; a blue parse needs far less than matching them.</p>
+  <p>Reference logs were pulled from Warcraft Logs Forever on Dec 20, 2026, per boss and spec: four from ranks 50 to 100 and four from the tenth page of the rankings (around rank 1,000), for 20 logs per tier per spec. Logs recorded in other languages were skipped. Targets are the median of those logs. Jgoose's reference is the 15 Survival logs that play without a pet (12 from ranks 50 to 100, 3 from around rank 1,000).</p>
+  <p>The public rankings stop at 2,000 entries per boss, so "rank 1,000" is the middle of the visible list and still above the true median player. Reference kills are also shorter (about two to three minutes) than this raid's (three to four and a half), which favours their numbers and makes mana easier for them.</p>
+  <p>Player rotation numbers use only kills without a death: all five Barrow Deeps kills for Ovi; four for Mooseberry; three each for Xolten, Jgoose and Silvey. Item level is the average of equipped items from the log. Sheet stats such as Agility include buffs and are not used. Buffs applied before the pull, such as hunter aspects, are not reliably logged and are not judged.</p>
 </footer>
 </div>
 
@@ -153,99 +180,98 @@ const PARSES = [
   ["Xolten","Aff Warlock", [9,27,23,10,7,50,41,48,24,60]],
   ["Silvey","Shadow Priest", [null,null,null,null,null,35,7,4,24,26]],
 ];
-// [name, player, top]
+// bars rows: [name, player, rank~1000, ranks 50-100]; null hides a series
+// fights rows: [boss, DPS, parse, rank~1000 DPS, ranks 50-100 DPS, note]
 const PLAYERS = [
- { id:"ovi", name:"Ovi", spec:"Beast Mastery Hunter · 31/20/0", scope:"5 Barrow Deeps kills vs 19 top hunter logs",
-   stats:[["495","DPS","top logs 1,054"],["41","average parse, Barrow Deeps","35 across all ten kills"],["335","Agility","top hunters 514 to 641"],["0","pet deaths","pet attacked on every kill"]],
+ { id:"moose", name:"Mooseberry", spec:"Enhancement Shaman · 17/31/3", scope:"4 clean Barrow Deeps kills vs 40 Enhancement logs",
+   stats:[["359","DPS on clean kills","rank ~1,000: 761 · ranks 50–100: 940"],["0","Fire Novas on 4 of 5 kills","rank ~1,000: 4.8 a minute"],["14%","Flame Shock uptime","rank ~1,000: 77%"],["58","item level","both reference tiers: 62.4"]],
    prose:[
-    "Ovi's pet is not the problem. Garcon swung 52 to 64 times a minute on every Barrow Deeps kill, did 36% of Ovi's damage, and the log records no pet death on any kill. Against the two Beast Mastery hunters in the top five on Chillhowl, Ovi's pet did 225 DPS to their 314, which is the smallest gap on this page.",
-    "The gap is the hunter. In the first minute Ovi casts 23 abilities a minute; after that it falls to 15, while top logs hold 29. On Chillhowl there is no Aimed Shot between 1:17 and 2:14, and a mana potion goes out 29 seconds into the fight. Ovi has 148 Intellect and no mana elixir; the two top Beast Mastery logs have about 210, and one of them runs Distilled Wisdom.",
-    "Same build, same boss: the top Beast Mastery logs fire Aimed Shot 7.0 times a minute to Ovi's 4.8 and keep Serpent Sting up far more (58% uptime for Ovi across Barrow Deeps, 79% for top hunters). Top hunters' auto shots crit 35% of the time; Ovi's crit 20%."],
-   cpm:[["Arcane Shot",3.1,7.0],["Serpent Sting",2.9,4.2],["Aimed Shot",3.2,2.8],["Multi-Shot",1.6,3.0],["Rapid Fire",0.3,0.5],["Auto Shot",21.6,21.7]],
-   dps:[["Auto Shot",156,282],["Pet",188,103],["Serpent Sting",54,121],["Arcane Shot",22,90],["Multi-Shot",21,87],["Aimed Shot",41,66],["Traps",0,59],["Sniper Shot",0,44]],
-   dpsNote:"Pet is higher than the top average because most top hunters play Marksmanship or Survival without a pet. Sniper Shot and traps belong to those builds.",
-   todo:["Fix mana first: Distilled Wisdom or a mana elixir, and runes on cooldown. The rotation collapses after the opener.","Eat food and bring Juju Might. Ovi had no Well Fed buff on any Barrow Deeps kill and Elixir of the Mongoose on three of five.","Keep Serpent Sting rolling and use Multi-Shot on cooldown; both are under half the top rate.","Gear for Agility and crit. 335 Agility and 20% auto shot crit is the ceiling on everything else."] },
- { id:"jgoose", name:"Jgoose", spec:"Survival Hunter · 0/20/31, Lone Wolf", scope:"5 Hyjal kills vs 25 top hunter logs (9 of them Survival)",
-   stats:[["256","DPS","top logs 1,020; top Survival 1,050"],["11","average parse","3 and 6 on two kills"],["8.1","auto shots a minute","other hunters 20.5; top Survival 10.7"],["2 of 5","kills with a death","dead from 2:05 of 7:49 on Time-Lost Battalion"]],
+    "The reference shamans run the same talents. The difference is what gets pressed. At rank 1,000, Fire Nova goes out 4.8 times a minute with Magma Totem down, and Flame Shock sits on the boss 77% of the time; together those are about 160 DPS. Mooseberry used Fire Nova on one Barrow Deeps kill (Well of Sorrow, 9 casts) and not at all on the other four, and uses Frost Shock where they use Flame Shock.",
+    "<strong>On the mana argument:</strong> it is partly true. He hit zero mana on Chillhowl (2:25), Amethrax (1:24) and Khalith (2:06). But those three kills had no Fire Nova in them, so Fire Nova is not what emptied him, and on Elder Tangleclaw he never dropped below 54% mana and still did not press it. Reference kills are also about a minute shorter, which makes mana easier for them.",
+    "<strong>On the gear argument:</strong> also partly true. His item level is 58 against 62.4, which shows up in white damage (115 DPS against 167). That is a real handicap, but it does not explain a gap of more than half.",
+    "Everything else is pressed less too: Earth Shock 3.2 a minute against 5.5, Lightning Bolt 2.6 against 3.8, Stormstrike 5.5 against 6.7. Overall he casts 18 abilities in the first minute and 15 after; rank 1,000 casts 30 and 27. He died twice on the Well of Sorrow kill."],
+   series:["Mooseberry","Rank ~1,000","Ranks 50–100"],
+   cpm:[["Stormstrike",5.5,6.7,6.9],["Earth Shock",3.2,5.5,5.5],["Lightning Bolt",2.6,3.8,3.8],["Fire Nova",0,4.8,5.9],["Flame Shock",0.4,2.6,2.5],["Magma Totem",0,1.1,1.9],["Frost Shock",1.1,0,0]],
+   dps:[["Auto attacks",115,167,183],["Windfury Weapon",72,119,144],["Lightning Bolt",41,105,121],["Earth Shock",40,87,95],["Fire Nova",0,59,78],["Flame Shock",7,55,66],["Stormstrike",37,55,63],["Magma Totem",0,44,74]],
+   fights:[["Well of Sorrow",511,15,971,1182,"Died twice · the one kill with Fire Nova"],["Chillhowl",396,22,734,912,"Out of mana at 2:25"],["Amethrax",430,26,721,863,"Out of mana at 1:24"],["Elder Tangleclaw",315,7,831,1046,"Mana never under 54%"],["Khalith",329,10,761,940,"16 Frost Shocks · out of mana at 2:06"]],
+   cons:[["Well Fed (food)","5 of 5",95,90],["Flask of Supreme Power","0 of 5",95,95],["Greater Arcane Elixir","0 of 5",65,95],["Elixir of the Mongoose","0 of 5",60,90],["Winterfall Firewater","5 of 5",80,80]],
+   todo:["Flame Shock instead of Frost Shock, kept on the boss. Costs nothing extra and is worth about 50 DPS.","Magma Totem and Fire Nova whenever mana allows, starting on the fights where mana was never a problem.","Flask of Supreme Power. 95% of rank-1,000 Enhancement logs have it.","Gear will close some of the rest by itself."] },
+ { id:"jgoose", name:"Jgoose", spec:"Survival Hunter · 0/20/31, no pet (Lone Wolf)", scope:"3 clean Hyjal kills vs 15 no-pet Survival logs",
+   stats:[["365","DPS on clean kills","same playstyle: 790"],["14%","auto shot crit","same playstyle: 27%"],["0","Multi-Shots a minute","same playstyle: 3.5"],["2 of 5","kills with a death","those are the 3 and 6 parses"]],
    prose:[
-    "No pet to check: Jgoose plays the Lone Wolf talent, which trades the pet away. About three quarters of the top Survival logs do the same, so the build is legitimate. The execution is where it falls apart.",
-    "The build works by standing in melee and weaving Raptor Strike and Mongoose Bite between shots. Top Survival logs land 18 melee swings a minute for 70 DPS of white damage. Jgoose lands 0.7 swings a minute for 2 DPS, so he is paying the cost of the melee build (8 auto shots a minute instead of 20) without collecting the melee half of it.",
-    "He never pressed Multi-Shot in a meaningful way (0.04 a minute; top Survival 3.4), Serpent Sting is up 44% of the time against 81%, and his shots crit 14% of the time against 31%. Agility is fine at 503. The character sheet shows a crit value of 14 where top Survival hunters show 70 to 112.",
-    "Deaths made it worse: Boulder Toss at 2:05 on Time-Lost Battalion with no resurrection (his last cast is at 2:01 of a 7:49 kill, hence the 3 parse), and Ruination at 1:27 on Sylvestris."],
-   cpm:[["Raptor Strike",3.9,6.3],["Arcane Shot",2.8,6.0],["Mongoose Bite",1.4,4.0],["Serpent Sting",2.1,4.2],["Multi-Shot",0.0,3.4],["Wing Clip",0.9,3.2],["Explosive Trap",0.1,1.0],["Auto Shot",8.1,10.7]],
-   cpmNote:"Top column here is the nine top Survival logs only.",
-   dps:[["Auto Shot",69,178],["Serpent Sting",49,132],["Raptor Strike",31,119],["Multi-Shot",0,93],["Arcane Shot",22,77],["Melee swings",2,70],["Mongoose Bite",14,58],["Traps",21,79]],
-   dpsNote:"Top column is the nine top Survival logs.",
-   todo:["Either auto-attack in melee between shots or play a ranged build. Standing in melee without swinging is the worst of both.","Put Multi-Shot on the bar and press it on cooldown. That is about 90 DPS by itself.","Bring Elixir of the Mongoose, Juju Might and a Scorpok. He ran food and nothing else.","Stay alive. Boulder Toss killed him on both Time-Lost Battalion pulls."] },
- { id:"moose", name:"Mooseberry", spec:"Enhancement Shaman · 17/31/3", scope:"5 Barrow Deeps kills vs 24 top Enhancement logs",
-   stats:[["386","DPS","top logs 1,212"],["16","average parse, Barrow Deeps","18 across all ten kills"],["0.5","Fire Nova a minute","top logs 6.8"],["174","Intellect","top logs 317 to 381"]],
+    "Playing Survival without a pet and weaving Raptor Strike between shots is a real build: 12 of the 20 Survival logs at ranks 50 to 100 play it. On the three kills where he stayed alive, his weaving is close to theirs: Raptor Strike 5.3 a minute against 5.4, auto shots 10.4 against 11.4, traps about equal.",
+    "The gaps are in the shots between. Arcane Shot goes out 4.1 times a minute against 7.0 and Multi-Shot is not on his bar at all (3.5 a minute for them, 65 DPS). He casts Aimed Shot 3.7 times a minute where they almost never do (0.4); it has a cast time, and that time is probably where the Arcane Shots went. Serpent Sting is up 64% of the time against 84%.",
+    "His hits are also much weaker. Auto shots crit 14% of the time against 27%, Raptor Strike 10% against 33%. His item level is 58 against 61.6, and he had no Elixir of the Mongoose on any kill where every one of the 15 reference logs did.",
+    "He starts at 30 casts a minute and drops to 18; they hold 30. Mana is part of it: on the clean kills he was under 15% mana for 16%, 25% and 37% of the fight.",
+    "The two worst parses are deaths: Boulder Toss at 2:05 of a 7:49 Time-Lost Battalion kill with no resurrection, and Ruination at 1:27 on Sylvestris."],
+   series:["Jgoose","No-pet Survival logs"],
+   cpm:[["Auto Shot",10.4,11.4,null],["Arcane Shot",4.1,7.0,null],["Raptor Strike",5.3,5.4,null],["Serpent Sting",2.8,3.8,null],["Multi-Shot",0,3.5,null],["Mongoose Bite",2.4,3.3,null],["Immolation Trap",1.3,1.4,null],["Aimed Shot",3.7,0.4,null]],
+   dps:[["Auto Shot",94,182,null],["Serpent Sting",67,121,null],["Arcane Shot",34,85,null],["Raptor Strike",44,82,null],["Multi-Shot",0,65,null],["Mongoose Bite",24,36,null],["Immolation Trap",32,32,null],["Aimed Shot",50,4,null]],
+   fights:[["Ancient of Decay",337,15,605,788,""],["Time-Lost Battalion",103,3,592,740,"Dead from 2:05 of 7:49"],["Sylvestris",259,6,669,856,"Died at 1:27, resurrected"],["Priestess of the Eclipse",429,23,658,877,""],["Old Gloomlurker",345,10,624,833,""]],
+   fightsNote:"Reference DPS in this table is all Survival hunters, including the melee-with-pet playstyle.",
+   cons:[["Well Fed (food)","5 of 5",93,null],["Elixir of the Mongoose","0 of 5",100,null],["Juju Might","0 of 5",53,null],["Juju Power","0 of 5",40,null],["Distilled Wisdom","0 of 5",40,null]],
+   consHead:["No-pet Survival logs"],
+   todo:["Put Multi-Shot on the bar and use it on cooldown.","Arcane Shot instead of Aimed Shot between weaves.","Elixir of the Mongoose every raid; all 15 reference logs have it.","Stay alive on Time-Lost Battalion. Boulder Toss killed him on both pulls."] },
+ { id:"xolten", name:"Xolten", spec:"Affliction Warlock · 35/11/5", scope:"3 clean Barrow Deeps kills vs 40 Affliction logs",
+   stats:[["440","DPS on clean kills","rank ~1,000: 818 · ranks 50–100: 911"],["0 of 5","kills with flask or spell-power elixirs","100% of reference logs have the flask"],["5.9","Wracks a minute","rank ~1,000: 8.3"],["45","average parse in Hyjal","15 in Barrow Deeps"]],
    prose:[
-    "Same talents as the top logs, completely different rotation. Top Enhancement shamans drop Magma Totem and press Fire Nova almost every time it is ready; together those are 273 DPS for them. Mooseberry's total from both is 12 DPS.",
-    "Flame Shock is on the boss 11% of the time against 78%. He uses Frost Shock instead, which top logs never cast. Earth Shock, Lightning Bolt on Maelstrom procs and Stormstrike are all pressed 20 to 40% less often.",
-    "He also lands fewer white hits: 16.8 melee swings a minute against 24.7, and Flurry is up 62% of the time against 82%. That points to time spent out of melee range, and he died twice on the Well of Sorrow kill.",
-    "On consumables he brings food, Winterfall Firewater and an agility elixir. Every top log runs Flask of Supreme Power and nearly all add Greater Arcane Elixir, because this build scales with spell power through Intellect. His Intellect is about half theirs."],
-   cpm:[["Fire Nova",0.5,6.8],["Stormstrike",5.5,7.0],["Earth Shock",3.3,5.6],["Lightning Bolt",2.7,4.6],["Flame Shock",0.3,2.9],["Magma Totem",0.3,1.8],["Frost Shock",1.0,0.0]],
-   dps:[["Melee swings",120,215],["Windfury Weapon",77,179],["Fire Nova",5,168],["Lightning Bolt",42,147],["Magma Totem",7,105],["Earth Shock",44,101],["Flame Shock",5,73],["Windfury Totem",22,70],["Stormstrike",37,67]],
-   todo:["Magma Totem down, Fire Nova on cooldown. This alone is worth more than everything else on the list.","Flame Shock instead of Frost Shock, and keep it on the boss.","Flask of Supreme Power and Greater Arcane Elixir; swap gear toward Intellect and spell power.","Stay on the boss. A third fewer melee swings also means a third fewer Windfury and Maelstrom procs."] },
- { id:"xolten", name:"Xolten", spec:"Affliction Warlock · 35/11/5", scope:"5 Barrow Deeps kills vs 22 top Affliction logs",
-   stats:[["415","DPS","top logs 1,059"],["15","average parse, Barrow Deeps","45 in Hyjal"],["4.8","Wracks a minute","top logs 7.7"],["0 of 3","spell-power consumables in Barrow Deeps","all three were up in Hyjal"]],
+    "His DoT upkeep is as good as players at ranks 50 to 100: Corruption 89% uptime against 94%, Bane of Agony 92% against 93%, Siphon Life 90% against 91%. Cast counts for all three match the reference almost exactly.",
+    "The DoTs just hit for half as much: Corruption 107 DPS against 198 at rank 1,000 with the same uptime. That is spell power. In Hyjal earlier in the night he had Flask of Supreme Power, Shadow Power and Greater Arcane Elixir on every kill and averaged a 45 parse. On all five Barrow Deeps kills none of the three was active. Every one of the 40 reference logs has both the flask and Shadow Power.",
+    "The one rotation gap is Wrack: 5.9 a minute against 8.3 at rank 1,000 and 9.1 at ranks 50 to 100, worth over 100 DPS.",
+    "Elder Tangleclaw (10 parse) is the fight where he switched to Searing Pain and Immolate for the shadow-immune targets. He died on Well of Sorrow (2:53) and Khalith (3:24), which are the 9 and 7."],
+   series:["Xolten","Rank ~1,000","Ranks 50–100"],
+   cpm:[["Wrack",5.9,8.3,9.1],["Corruption",3.7,3.7,3.8],["Bane of Agony",2.6,2.9,2.8],["Siphon Life",2.1,2.1,2.0],["Shadow Bolt",1.9,2.6,2.3],["Life Tap",4.3,2.6,1.7]],
+   dps:[["Wrack",115,249,292],["Bane of Agony",130,231,255],["Corruption",107,198,230],["Siphon Life",41,65,71],["Shadow Bolt",28,60,52]],
+   fights:[["Well of Sorrow",469,9,931,1070,"Died at 2:53"],["Chillhowl",486,27,791,898,""],["Amethrax",512,23,818,905,""],["Elder Tangleclaw",356,10,777,898,"Fire spells for shadow-immune targets"],["Khalith",318,7,857,956,"Died at 3:24 · no Mongoose"]],
+   cons:[["Well Fed (food)","5 of 5",100,100],["Flask of Supreme Power","0 of 5",100,100],["Shadow Power","0 of 5",100,100],["Greater Arcane Elixir","0 of 5",95,100],["Elixir of the Mongoose","3 of 5",65,80]],
+   todo:["Have the flask, Shadow Power and Greater Arcane Elixir up for Barrow Deeps the way they were for Hyjal. This is most of the gap.","Wrack every time it is available.","Fewer deaths: two of five kills."] },
+ { id:"silvey", name:"Silvey", spec:"Shadow Priest · 14/3/34", scope:"3 clean Hyjal kills vs 40 Shadow logs",
+   stats:[["435","DPS on clean kills","rank ~1,000: 686 · ranks 50–100: 800"],["0","Shadow Word: Death casts","rank ~1,000: 2.7 a minute"],["2 of 5","kills with a death","those are the 7 and 4 parses"],["60.9","item level","rank ~1,000: 61.3"]],
    prose:[
-    "The DoT upkeep is decent: Corruption 80% uptime against 93%, Bane of Agony 83% against 93%, Siphon Life 76% against 90%. But each DoT does about half the damage of a top log's, which is spell power.",
-    "In Hyjal earlier the same night he had Flask of Supreme Power, Shadow Power and Greater Arcane Elixir up on all five kills and averaged a 45 parse. On the five Barrow Deeps kills none of the three was active, and Elixir of the Mongoose was gone for the last two. Every top log has the flask and Shadow Power. That is most of the difference between his two raids.",
-    "Wrack is the rotation gap: 4.8 a minute against 7.7, and active 29% of the time against 49%. He also Life Taps nearly twice as often (3.1 a minute against 1.7) and uses no runes or mana potions.",
-    "<strong>Corrections.</strong> An earlier version of this section got three things wrong, and Xolten called them out. Shadow Bolt is not a gap: the top average of 5.4 a minute was skewed by two Well of Sorrow logs that hard-cast it 60 and 79 times, and the rest cast it about 2.8 times a minute off procs against his 1.6. Searing Pain and Immolate were all cast on Elder Tangleclaw (20 and 10 casts), where the raid says shadow-immune targets appear, so they are fight-specific and not part of his normal rotation. And the 182 Agility on his sheet is Elixir of the Mongoose and Grace of Air, not gear.",
-    "He died on two of the five kills (Well of Sorrow at 2:53, Khalith at 3:24). The top logs' kills are also shorter, 81 to 203 seconds against his 163 to 274, which favours their numbers."],
-   cpm:[["Wrack",4.8,7.7],["Corruption",4.0,4.6],["Bane of Agony",3.0,3.2],["Siphon Life",2.0,2.4],["Life Tap",3.1,1.7],["Shadow Bolt",1.6,2.8]],
-   cpmNote:"Shadow Bolt leaves out the two top logs that hard-cast it.",
-   dps:[["Bane of Agony",128,256],["Corruption",111,249],["Wrack",92,249],["Siphon Life",39,73],["Shadow Bolt",25,146]],
-   dpsNote:"The top Shadow Bolt figure is inflated by the two hard-casting logs; most top logs get 35 to 130 DPS from it.",
-   todo:["Reapply Flask of Supreme Power, Shadow Power and Greater Arcane Elixir before the second raid. He already runs them; they were just not up in Barrow Deeps.","Press Wrack whenever it is available. This is the one clear rotation gap.","Use runes or mana potions so Life Tap stops eating casts.","On Elder Tangleclaw, three of the top five logs use Hellfire rather than fire spells; worth a try."] },
- { id:"silvey", name:"Silvey", spec:"Shadow Priest · 14/3/34", scope:"5 Hyjal kills vs 19 top Shadow logs",
-   stats:[["315","DPS","top logs 891"],["19","average parse","7 and 4 on two kills"],["0","Shadow Word: Death casts","top logs 3.0 a minute"],["64%","Shadow Word: Pain uptime","top logs 97%"]],
+    "Gear is level with the reference and the flask is up on every kill. On the three kills without a death the core rotation is close: Mind Flay 9.4 a minute against 10.0, Shadow Word: Pain up 87% of the time against 95%.",
+    "Shadow Word: Death is the clear miss. Reference players cast it 2.7 times a minute for about 57 DPS; he never casts it. Mind Blast is 5.0 a minute against 6.2 and Devouring Plague is up 68% of the time against 80%.",
+    "His spells crit less (Mind Blast 10% against 17%) and Shadow Power and Greater Arcane Elixir are missing where 90% or more of reference logs have both. His overall cast rate is steady but low: about 21 a minute against 28.",
+    "The two worst parses are deaths. On Time-Lost Battalion he died at 4:25 of a 7:49 kill. On Sylvestris he died at 1:27 and again at 2:29 of a 6:04 kill."],
+   series:["Silvey","Rank ~1,000","Ranks 50–100"],
+   cpm:[["Mind Flay",9.4,10.0,10.7],["Mind Blast",5.0,6.2,6.2],["Shadow Word: Pain",3.1,3.8,4.0],["Shadow Word: Death",0,2.7,2.8],["Devouring Plague",1.9,2.4,2.4]],
+   dps:[["Mind Flay",156,248,306],["Shadow Word: Pain",115,162,230],["Mind Blast",96,136,146],["Devouring Plague",63,81,94],["Shadow Word: Death",0,57,66]],
+   fights:[["Ancient of Decay",441,35,685,800,""],["Time-Lost Battalion",246,7,668,762,"Died at 4:25 of 7:49"],["Sylvestris",190,4,784,867,"Died at 1:27 and 2:29"],["Priestess of the Eclipse",407,24,657,763,""],["Old Gloomlurker",449,26,722,859,""]],
+   cons:[["Well Fed (food)","5 of 5",95,100],["Flask of Supreme Power","5 of 5",100,100],["Shadow Power","0 of 5",95,100],["Greater Arcane Elixir","0 of 5",90,90],["Elixir of the Mongoose","0 of 5",85,80]],
+   todo:["Shadow Word: Death on cooldown.","Shadow Power and Greater Arcane Elixir on top of the flask.","Mind Blast every time it is ready; keep Devouring Plague up.","Fewer deaths: they cost more than everything above on two kills."] },
+ { id:"ovi", name:"Ovi", spec:"Beast Mastery Hunter · 31/20/0", scope:"5 Barrow Deeps kills (no deaths) vs 40 Beast Mastery logs",
+   stats:[["495","DPS","rank ~1,000: 667 · ranks 50–100: 787"],["18–49%","of each kill under 15% mana","rank ~1,000: 7% · ranks 50–100: 0%"],["0 of 5","kills with food","95% of rank-1,000 logs are fed"],["36%","of damage from the pet","reference: 36%, no pet deaths"]],
    prose:[
-    "Silvey does bring the flask, and Intellect is in line with the top logs at 332, so this one is mostly rotation. Shadow Word: Death is 74 DPS in a top log and is never cast. Shadow Word: Pain is up 64% of the time against 97%, and Devouring Plague 50% against 85%.",
-    "Mind Blast is pressed 3.5 times a minute against 6.6 and Mind Flay 6.3 against 10.6. Cast rate drops from 23 a minute in the opener to 14 for the rest of the fight; top logs hold 29.",
-    "Shadow Power and Greater Arcane Elixir are missing (every top log has Shadow Power). He also died three times across the five kills, twice on Sylvestris."],
-   cpm:[["Mind Flay",6.3,10.6],["Mind Blast",3.5,6.6],["Shadow Word: Pain",2.9,4.7],["Shadow Word: Death",0.0,3.0],["Devouring Plague",1.3,2.4]],
-   dps:[["Mind Flay",108,312],["Shadow Word: Pain",92,248],["Mind Blast",67,155],["Devouring Plague",45,94],["Shadow Word: Death",0,74]],
-   todo:["Put Shadow Word: Death on the bar and use it on cooldown.","Never let Shadow Word: Pain or Devouring Plague fall off.","Mind Blast every time it is ready, Mind Flay in between. There should be no idle time.","Add Shadow Power and Greater Arcane Elixir to the flask."] },
+    "Ovi is at about three quarters of a rank-1,000 Beast Mastery hunter, the closest of the five. The pet is doing its job: it attacked on every kill, the log records no pet death, and its share of damage (36%) is exactly the reference share.",
+    "The first minute is normal: 23 casts a minute against 24. After that he drops to 14 while rank 1,000 holds 20. The mana log shows why. He was under 15% mana for 18%, 46%, 39%, 39% and 49% of the five Barrow Deeps kills. The typical rank-1,000 Beast Mastery hunter spends 7% of the fight there. Their kills are shorter, but half of them also run Distilled Wisdom and he does not.",
+    "The shots that suffer are the expensive ones: Aimed Shot 3.2 a minute against 5.0, and Serpent Sting up 71% of the time against 88%. Summon Hawk is pressed 3.0 times a minute against 5.4. He uses Arcane Shot more than they do (3.1 against 2.2), which spends mana for little damage.",
+    "Hit size is behind as well: auto shots do 156 DPS against 204 and the pet 180 against 242. His item level is 59.9 against 61.9, he had no food on any kill, and Elixir of the Mongoose on three of five where every reference log has it."],
+   series:["Ovi","Rank ~1,000","Ranks 50–100"],
+   cpm:[["Auto Shot",21.6,22.0,23.4],["Aimed Shot",3.2,5.0,5.4],["Summon Hawk",3.0,5.4,6.4],["Serpent Sting",2.9,4.2,4.3],["Arcane Shot",3.1,2.2,1.5],["Multi-Shot",1.6,0.8,2.4]],
+   dps:[["Pet",180,242,279],["Auto Shot",156,204,231],["Serpent Sting",54,86,87],["Aimed Shot",41,80,85],["Arcane Shot",22,18,14],["Multi-Shot",21,11,47],["Summon Hawk",8,15,18]],
+   fights:[["Well of Sorrow",677,50,845,1053,"Under 15% mana for 18% of the fight"],["Chillhowl",570,67,667,798,"46%"],["Amethrax",545,47,683,793,"39%"],["Elder Tangleclaw",389,15,600,745,"39% · no Mongoose"],["Khalith",387,26,618,783,"49% · no Mongoose · no Aimed Shot"]],
+   cons:[["Well Fed (food)","0 of 5",95,100],["Elixir of the Mongoose","3 of 5",100,100],["Distilled Wisdom","0 of 5",50,65],["Flask of Natural Aggression","0 of 5",10,30]],
+   todo:["Mana: Distilled Wisdom, and drop Arcane Shot before dropping Aimed Shot or Serpent Sting.","Food and Mongoose on every kill.","Summon Hawk on cooldown.","Two item levels of gear will lift the auto shot and pet numbers."] },
 ];
-const ACT = [["Ovi",23.2,14.6,33.1,28.9],["Jgoose",28.8,12.3,33.3,29.2],["Mooseberry",20.4,15.3,33.6,31.1],["Xolten",24.2,21.1,29.1,27.6],["Silvey",22.6,13.8,31.1,28.6]];
-// consumables: [player, [[buff, them%, top%], ...]]
-const CONS = [
- ["Ovi",[["Well Fed (food)",0,100],["Elixir of the Mongoose",51,100],["Juju Might",0,77],["Distilled Wisdom",0,41]]],
- ["Jgoose",[["Well Fed (food)",100,100],["Elixir of the Mongoose",0,100],["Juju Might",0,83],["Strike of the Scorpok",0,62]]],
- ["Mooseberry",[["Well Fed (food)",100,92],["Flask of Supreme Power",0,100],["Greater Arcane Elixir",0,96],["Elixir of the Mongoose",0,70],["Juju Power",0,52]]],
- ["Xolten",[["Well Fed (food)",100,100],["Flask of Supreme Power",0,100],["Shadow Power",0,100],["Greater Arcane Elixir",0,100],["Elixir of the Mongoose",49,79]]],
- ["Silvey",[["Well Fed (food)",100,100],["Flask of Supreme Power",100,100],["Shadow Power",0,100],["Greater Arcane Elixir",0,96],["Elixir of the Mongoose",0,90]]],
-];
+const ACT = [["Mooseberry",18.5,14.6,29.5,26.7],["Jgoose",30,18.4,34,30.4],["Ovi",23,13.6,24,20.3],["Silvey",20,21.5,29.5,27.3],["Xolten",23,23.8,28,23.5]];
 
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const pc = v => v == null ? '<span class="parse">–</span>' : `<span class="parse ${v<25?'pg':v<50?'pn':v<75?'pb':'pp'}">${v}</span>`;
-const fmt = v => (v >= 100 ? Math.round(v).toLocaleString() : (Number.isInteger(v) ? v : v.toFixed(1)));
-
-// parse table
+const fmt = v => (v >= 100 ? Math.round(v).toLocaleString() : (Number.isInteger(v) ? String(v) : v.toFixed(1)));
+const CLS = ['them','mid','top'];
 {
   const t = document.getElementById('parses');
   t.innerHTML = `<thead><tr><th>Player</th>${BOSSES.map((b,i)=>`<th class="num" title="${i<5?'Barrow Deeps':'Hyjal Summit'}">${b}</th>`).join('')}<th class="num">Avg</th></tr></thead><tbody>` +
     PARSES.map(([n,s,p]) => { const v = p.filter(x=>x!=null); return `<tr><th>${n}<span class="sub">${s}</span></th>${p.map(x=>`<td class="num">${pc(x)}</td>`).join('')}<td class="num">${pc(Math.round(v.reduce((a,b)=>a+b,0)/v.length))}</td></tr>`; }).join('') + '</tbody>';
 }
-
-function bars(title, data, unit, note, name) {
-  const max = Math.max(...data.flatMap(d => [d[1], d[2]])) || 1;
+function bars(title, data, series, note) {
+  const max = Math.max(...data.flatMap(d => d.slice(1).filter(x => x != null))) || 1;
   const card = h('div','card');
-  card.append(h('div','card-head', `<div class="card-title">${title}</div><div class="legend"><span><i class="sw them"></i>${name}</span><span><i class="sw top"></i>Top logs</span></div>`));
+  card.append(h('div','card-head', `<div class="card-title">${title}</div><div class="legend">${series.map((s,i)=>`<span><i class="sw ${CLS[i]}"></i>${s}</span>`).join('')}</div>`));
   const rows = h('div','rows');
-  for (const [n,a,b] of data) {
-    rows.append(h('div','row', `<div class="name">${n}</div><div class="pair">
-      <div class="b"><div class="track"><div class="fill them" style="width:${a/max*100}%"></div></div><div class="val">${fmt(a)}</div></div>
-      <div class="b"><div class="track"><div class="fill top" style="width:${b/max*100}%"></div></div><div class="val">${fmt(b)}</div></div></div>`));
-  }
-  card.append(rows);
-  if (note) card.append(h('p','note',note));
-  return card;
+  for (const d of data) rows.append(h('div','row', `<div class="name">${d[0]}</div><div class="pair">` + d.slice(1).map((v,i) => v == null ? '' :
+    `<div class="b"><div class="track"><div class="fill ${CLS[i]}" style="width:${v/max*100}%"></div></div><div class="val">${fmt(v)}</div></div>`).join('') + '</div>'));
+  card.append(rows); if (note) card.append(h('p','note',note)); return card;
 }
-
 {
   const root = document.getElementById('players');
   for (const p of PLAYERS) {
@@ -254,26 +280,28 @@ function bars(title, data, unit, note, name) {
     s.append(h('div','stats', p.stats.map(([v,l,c]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div><div class="c">${c}</div></div>`).join('')));
     const prose = h('div'); prose.style.cssText = 'display:grid;gap:12px'; p.prose.forEach(t => prose.append(h('p',null,t))); s.append(prose);
     const cols = h('div','cols2');
-    cols.append(bars('Buttons pressed per minute', p.cpm, '', p.cpmNote, p.name));
-    cols.append(bars('Damage per second by source', p.dps, '', p.dpsNote, p.name));
+    cols.append(bars('Buttons pressed per minute', p.cpm, p.series));
+    cols.append(bars('Damage per second by source', p.dps, p.series));
     s.append(cols);
+    const two = p.series.length === 2;
+    const ft = h('div','scroll', `<table><thead><tr><th>Kill</th><th class="num">DPS</th><th class="num">Parse</th><th class="num">Rank ~1,000</th><th class="num">Ranks 50–100</th><th>Notes</th></tr></thead><tbody>` +
+      p.fights.map(([b,d,pa,m,t,n]) => `<tr><th>${b}</th><td class="num">${d}</td><td class="num">${pc(pa)}</td><td class="num">${m.toLocaleString()}</td><td class="num">${t.toLocaleString()}</td><td>${n}</td></tr>`).join('') + '</tbody></table>');
+    s.append(ft); if (p.fightsNote) s.append(h('p','note',p.fightsNote));
+    const heads = p.consHead || ['Rank ~1,000','Ranks 50–100'];
+    s.append(h('div','scroll', `<table><thead><tr><th>Consumable</th><th class="num">${p.name}'s kills</th>${heads.map(x=>`<th class="num">${x}</th>`).join('')}</tr></thead><tbody>` +
+      p.cons.map(([b,a,m,t]) => `<tr><td>${b}</td><td class="num"><span class="${a.startsWith('0')?'no':a.startsWith('5')?'yes':''}">${a}</span></td><td class="num">${m}%</td>${t==null?'':`<td class="num">${t}%</td>`}</tr>`).join('') + '</tbody></table>'));
+    s.append(h('p','note','Reference columns are the share of logs with the buff active for most of the fight.'));
     s.append(h('div','todo', `<h3>What to change, biggest first</h3><ol>${p.todo.map(t=>`<li>${t}</li>`).join('')}</ol>`));
     root.append(s);
   }
 }
-
 {
   const el = document.getElementById('activity'); const max = 36;
-  for (const [n,a1,a2,b1,b2] of ACT) {
-    el.append(h('div','row', `<div class="name">${n}<span class="sub">opener, then rest</span></div><div class="pair">
+  for (const [n,a1,a2,b1,b2] of ACT) el.append(h('div','row', `<div class="name">${n}<span class="sub">first minute, then rest</span></div><div class="pair">
       <div class="b"><div class="track"><div class="fill them" style="width:${a1/max*100}%"></div></div><div class="val">${a1.toFixed(1)}</div></div>
       <div class="b"><div class="track"><div class="fill them" style="width:${a2/max*100}%;opacity:.6"></div></div><div class="val">${a2.toFixed(1)}</div></div>
-      <div class="b"><div class="track"><div class="fill top" style="width:${b1/max*100}%"></div></div><div class="val">${b1.toFixed(1)}</div></div>
-      <div class="b"><div class="track"><div class="fill top" style="width:${b2/max*100}%;opacity:.6"></div></div><div class="val">${b2.toFixed(1)}</div></div></div>`));
-  }
-  const t = document.getElementById('consum');
-  t.innerHTML = '<thead><tr><th>Player</th><th>Consumable</th><th class="num">Player</th><th class="num">Top logs</th></tr></thead><tbody>' +
-    CONS.map(([n,list]) => list.map(([b,a,c],i) => `<tr>${i===0?`<th rowspan="${list.length}">${n}</th>`:''}<td>${b}</td><td class="num"><span class="${a>=90?'yes':a===0?'no':''}">${a}%</span></td><td class="num">${c}%</td></tr>`).join('')).join('') + '</tbody>';
+      <div class="b"><div class="track"><div class="fill mid" style="width:${b1/max*100}%"></div></div><div class="val">${b1.toFixed(1)}</div></div>
+      <div class="b"><div class="track"><div class="fill mid" style="width:${b2/max*100}%;opacity:.6"></div></div><div class="val">${b2.toFixed(1)}</div></div></div>`));
 }
 </script>
 </body>
