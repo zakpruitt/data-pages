@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="Warcraft Logs comparison of Wangalang&#x27;s rogue kills in Barrow Deeps and Hyjal Summit against the top-ranked rogue logs on each boss.">
+<meta name="created" content="2026-12-20">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Wangalang vs the Top Rogues: Dec 15 Log Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg:#f4f4f7; --surface:#fdfdfe; --ink:#17161f; --ink-2:#474656; --muted:#666575; --line:#e2e1ea; --axis:#c4c3cf;
+  --them:#c2410c; --top:#3b5bdb; --accent:#3b5bdb; --accent-soft:#eef1fd; --bad:#b42f2f; --good:#0f6b0f; --track:#ebeaf3;
+  --p-grey:#6b6b78; --p-green:#16803c; --p-blue:#1d5fd1; --p-purple:#8a3fd1;
+  --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#101015; --surface:#17171e; --ink:#f0f0f5; --ink-2:#c3c3cf; --muted:#9a9aaa; --line:#2a2a34; --axis:#3d3d48;
+    --them:#f08a4b; --top:#8ea2f5; --accent:#8ea2f5; --accent-soft:#1c2036; --bad:#f08080; --good:#4fcf6f; --track:#23232d;
+    --p-grey:#a0a0ad; --p-green:#4fcf6f; --p-blue:#6ea0ff; --p-purple:#c08cff; color-scheme:dark; }
+}
+* { box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font:16px/1.6 var(--font-body); margin:0; padding-inline:16px; }
+.wrap { max-width:940px; margin:0 auto; padding-block:40px 72px; }
+a { color:var(--accent); text-underline-offset:2px; }
+p { margin:0; max-width:70ch; }
+strong { font-weight:600; }
+.eyebrow { font:500 12px/1.4 var(--font-data); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+h1,h2 { font-family:var(--font-display); font-weight:700; text-transform:uppercase; letter-spacing:.01em; margin:0; line-height:1.02; text-wrap:balance; }
+h1 { font-size:clamp(40px,7vw,60px); }
+h2 { font-size:clamp(28px,4.4vw,36px); }
+h3 { font-size:17px; margin:0; font-weight:600; }
+header.top { display:grid; gap:14px; padding-bottom:28px; border-bottom:1px solid var(--line); }
+.lede { font-size:18px; color:var(--ink-2); }
+section { padding-top:48px; display:grid; gap:18px; }
+section > * { min-width:0; }
+.verdict { background:var(--accent-soft); border:1px solid var(--line); border-radius:12px; padding:22px; display:grid; gap:14px; margin-top:28px; }
+.verdict ol { margin:0; padding-left:22px; display:grid; gap:8px; }
+.verdict li { max-width:74ch; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:14.5px; }
+th,td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:baseline; }
+thead th { font-weight:600; font-size:13px; border-bottom-color:var(--axis); white-space:nowrap; }
+td.num,th.num { text-align:right; font-family:var(--font-data); font-variant-numeric:tabular-nums; font-size:13.5px; white-space:nowrap; }
+.sub { display:block; font-size:12.5px; color:var(--muted); }
+.parse { font-family:var(--font-data); font-weight:500; }
+.pg { color:var(--p-grey); } .pn { color:var(--p-green); } .pb { color:var(--p-blue); } .pp { color:var(--p-purple); }
+.player { border-top:1px solid var(--line); margin-top:48px; }
+.who { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; }
+.who .meta { font:500 13px/1.4 var(--font-data); color:var(--muted); }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.stat { padding:14px 12px 14px 0; display:grid; gap:3px; align-content:start; }
+.stat + .stat { padding-left:14px; border-left:1px solid var(--line); }
+.stat .v { font-size:28px; font-weight:600; line-height:1.1; }
+.stat .l { font-size:13.5px; color:var(--ink-2); line-height:1.4; }
+.stat .c { font:400 12.5px/1.4 var(--font-data); color:var(--muted); }
+@media (max-width:760px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr));} .stat:nth-child(3){padding-left:0;border-left:0;} .stat:nth-child(n+3){border-top:1px solid var(--line);} }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; gap:10px; align-content:start; }
+.card-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; align-items:baseline; }
+.card-title { font-weight:600; font-size:15px; }
+.legend { display:flex; gap:14px; font-size:13px; color:var(--ink-2); }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.sw { width:12px; height:10px; border-radius:2px; }
+.sw.them { background:var(--them); } .sw.top { background:var(--top); }
+.rows { display:grid; gap:9px; }
+.row { display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; font-size:13.5px; }
+.row .name { color:var(--ink); line-height:1.25; }
+.pair { display:grid; gap:3px; }
+.b { display:grid; grid-template-columns:1fr 52px; gap:8px; align-items:center; }
+.track { height:9px; background:var(--track); border-radius:2px; overflow:hidden; }
+.fill { height:100%; border-radius:2px; min-width:1px; }
+.fill.them { background:var(--them); } .fill.top { background:var(--top); }
+.b .val { font:400 12px/1 var(--font-data); color:var(--ink-2); text-align:right; }
+.note { font-size:13px; color:var(--muted); }
+.cols2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+@media (max-width:760px){ .cols2{grid-template-columns:1fr;} .row{grid-template-columns:112px 1fr;} }
+.todo { border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:16px 18px; display:grid; gap:8px; }
+.todo h3 { font:500 14px/1.4 var(--font-data); text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+.todo ol, ul.plain { margin:0; padding-left:20px; display:grid; gap:6px; }
+.todo li, ul.plain li { max-width:74ch; }
+.yes { color:var(--good); font-weight:600; } .no { color:var(--bad); font-weight:600; }
+footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); display:grid; gap:10px; font-size:14px; color:var(--ink-2); }
+footer h2 { font-size:24px; color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Log review · Sanity Capped · raid of Dec 15, 2026</div>
+  <h1>Wangalang vs the top rogues</h1>
+  <p class="lede">Ten boss kills across Barrow Deeps and Hyjal Summit, measured against the five highest ranked rogue logs on each boss: gear, buttons, uptimes, crit, consumables and deaths.</p>
+  <p><a href="https://forever.warcraftlogs.com/reports/QYkLmtHfApPJVr8h?type=summary&boss=-2&difficulty=0&wipes=2">Open the report on Warcraft Logs</a> · <a href="../barrow-deeps-dec15-parse-review/">The grey parse review from the same night</a></p>
+</header>
+
+<div class="verdict">
+  <h2>The short version</h2>
+  <p>Wangalang is a solid rogue, averaging a 56 parse with the same build and the same item level as the players at the top of the rankings. On his Subtlety kills he does 736 DPS where top Subtlety logs do 1,170. The gap is not gear and it is not bleed upkeep.</p>
+  <ol>
+    <li><strong>Death Mark is pressed two thirds as often.</strong> 3.3 times a minute against 5.0, worth about 127 DPS. Top logs press it within two seconds of the pull; on Khalith his first one came at 0:15.</li>
+    <li><strong>Every hit lands softer.</strong> He swings as often as they do, but his white hits do 116 DPS to their 211 and his crit rate is 8 to 15 points lower on every ability. That points at attack power and crit buffs, where he is missing most of what top logs bring.</li>
+    <li><strong>He slows down after the opener.</strong> 43 casts a minute in the first minute, the same as top logs, then 32 against their 37. Hemorrhage is the casualty: 15.0 a minute against 18.2.</li>
+    <li><strong>Four kills were lost to prep or deaths.</strong> No poisons at all on Khalith (his 16 parse), a swap to Combat on Elder Tangleclaw, and deaths on Well of Sorrow and Ancient of Decay.</li>
+  </ol>
+</div>
+
+<section>
+  <h2>Every kill</h2>
+  <p>"Top 5" is the average of the five highest ranked rogue logs on that boss. Parse is his percentile on the kill.</p>
+  <div class="scroll"><table id="kills"></table></div>
+  <p class="note">Well of Sorrow is the one boss where the top five are all a different build (Assassination with Mutilate, around 2,000 DPS), so that row overstates the gap. Everywhere else the top logs play his 12/8/31 Subtlety build.</p>
+</section>
+
+<section>
+  <h2>Gear is not the reason</h2>
+  <div class="stats" id="gear"></div>
+  <p>His equipped item level sits in the middle of the top logs, and Agility and the crit value on his character sheet are inside their range. Anyone doing 1,150 to 1,290 DPS on these bosses is doing it in roughly what he is wearing.</p>
+</section>
+
+<section>
+  <h2>Same build, side by side</h2>
+  <p>His nine Subtlety kills against 37 top Subtlety logs on the same ten bosses.</p>
+  <div class="cols2" id="charts"></div>
+  <div class="cols2" id="charts2"></div>
+  <div class="prose" style="display:grid;gap:12px">
+    <p><strong>What he does as well as they do:</strong> Rupture, Garrote and Hemorrhage uptime are all within five points of the top logs, he opens from stealth correctly, and he is in melee range the whole fight (62 swings a minute against 66).</p>
+    <p><strong>Death Mark</strong> is the biggest single line. It is active on the boss 33% of the time for him and 50% for them. On Khalith the top log goes Garrote, then Death Mark at 0:02, and repeats it at 0:14 and 0:24. Wangalang opens Garrote, Hemorrhage, Shank, Rupture, Ghostly Strike, a second Garrote and a second Rupture, and reaches Death Mark at 0:15, then 0:25 and 0:37.</p>
+    <p><strong>Eviscerate</strong> is the tell. He casts it 1.6 times a minute; top logs cast it 0.6. Those are finishers that could have gone to Death Mark or been skipped in favour of more Hemorrhages.</p>
+    <p><strong>Hit size.</strong> With swing counts equal, his auto attacks do 55% of theirs, and the same shortfall shows up on Hemorrhage and Windfury procs. Lower crit explains part of it. The rest is attack power, and possibly armor debuffs on the boss, which this review did not measure.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Consumables and buffs</h2>
+  <div class="scroll"><table id="consum"></table></div>
+  <p class="note">Share of fight time each buff was active across his nine Subtlety kills, against the average of the top Subtlety logs. Gift of the Wild and Leader of the Pack depend on who is in the raid and group, not on him.</p>
+  <p>He brings Mongoose, Firewater and a strength elixir on most kills. Food was missing on five of the ten kills (Well of Sorrow, Chillhowl, Amethrax, Sylvestris, Old Gloomlurker). He never used Juju Power, Rumsey Rum, a Scorpok, a Major Frenzy Potion or explosives, and those are where the top logs find extra attack power, crit and burst.</p>
+</section>
+
+<section>
+  <h2>The four bad kills</h2>
+  <div class="todo"><h3>Khalith the Dreadspinner · 502 DPS · 16 parse</h3>
+    <p>No poison damage from either weapon for the whole fight; top logs get about 83 DPS from Deadly and Instant Poison here. Elixir of the Mongoose was also gone. Hemorrhage dropped to 12.7 a minute against 17.5 and Death Mark to 2.6 against 4.8. This kill came right after a wipe on the same boss, so the likely story is that poisons and elixirs were not reapplied.</p></div>
+  <div class="todo"><h3>Elder Tangleclaw · 592 DPS</h3>
+    <p>He played this one as Combat (21/30/0): 80 Sinister Strikes, Slice and Dice up 81% of the time, no bleeds. The 61 parse is probably ranked against other Combat rogues. The top five on this boss are all Subtlety at about 1,180, and he was back to Subtlety for the next boss.</p></div>
+  <div class="todo"><h3>Well of Sorrow and Ancient of Decay · deaths</h3>
+    <p>Died to Power Overwhelming at 2:35 of a 3:13 kill, and to Mycosis at 3:20 of a 3:51 kill. Those are his 45 and 31 parses. He did not die on any other kill.</p></div>
+</section>
+
+<section>
+  <div class="todo"><h3>What to change, biggest first</h3><ol>
+    <li>Death Mark immediately after the opening Garrote, then every time it is available. Stop spending finishers on Eviscerate.</li>
+    <li>Fill every global with Hemorrhage after the first minute. Top logs average three more a minute.</li>
+    <li>Add Juju Power, Rumsey Rum and a Scorpok to the Mongoose, and eat every pull. Major Frenzy Potion and a sapper on the pull if he wants the last few percent.</li>
+    <li>Reapply poisons and elixirs after every wipe.</li>
+    <li>Stay Subtlety on Elder Tangleclaw unless there is a fight reason for Combat.</li>
+  </ol></div>
+</section>
+
+<footer>
+  <h2>How this was measured</h2>
+  <p>Wangalang's numbers come from his ten boss kills in this report. Reference logs are the five highest ranked rogue logs per boss on Warcraft Logs Forever as of Dec 20, 2026. The side-by-side section uses only logs with 31 or more points in Subtlety, and leaves out logs recorded in other languages because ability names don't match: 37 logs in total.</p>
+  <p>Item level is the average of equipped items excluding shirt and tabard, from the character summary on each kill. Crit rates are per ability, weighted by hits. Top-five logs are the ceiling; they also tend to come from raids with better group buffs and boss debuffs, which accounts for some of the hit-size gap.</p>
+</footer>
+</div>
+
+<script>
+const KILLS = [
+ ["Well of Sorrow","Barrow Deeps","Subtlety",913,45,2011,"Died 2:35 of 3:13 · no food"],
+ ["Chillhowl","Barrow Deeps","Subtlety",760,72,1243,"No food"],
+ ["Amethrax","Barrow Deeps","Subtlety",839,78,1147,"No food"],
+ ["Elder Tangleclaw","Barrow Deeps","Combat",592,61,1183,"Different build"],
+ ["Khalith the Dreadspinner","Barrow Deeps","Subtlety",502,16,1150,"No poisons, no Mongoose"],
+ ["Ancient of Decay","Hyjal Summit","Subtlety",571,31,1233,"Died 3:20 of 3:51"],
+ ["Time-Lost Battalion","Hyjal Summit","Subtlety",661,53,1010,""],
+ ["Sylvestris and Stormwraith","Hyjal Summit","Subtlety",863,72,1230,"No food"],
+ ["Priestess of the Eclipse","Hyjal Summit","Subtlety",795,61,1288,""],
+ ["Old Gloomlurker","Hyjal Summit","Subtlety",822,74,1217,"No food"],
+];
+const GEAR = [["61.8","item level","top logs 60.1 to 64.2"],["470","Agility","top logs 415 to 629"],["70","crit value","top logs mostly 63 to 105"],["12/8/31","talents","same as 25 of the 37 reference logs"]];
+const DPS = [["Death Mark",163,290],["Auto attacks",116,211],["Hemorrhage",113,196],["Rupture",99,116],["Garrote",88,106],["Windfury Totem",42,85],["Deadly Poison",46,63],["Eviscerate",32,17],["Instant Poison",20,22],["Explosives",0,14]];
+const CPM = [["Hemorrhage",15.0,18.2],["Death Mark",3.3,5.0],["Shank",4.8,5.4],["Rupture",2.6,2.7],["Garrote",2.4,2.3],["Ghostly Strike",2.1,1.5],["Eviscerate",1.6,0.6],["Vanish",0.2,0.6],["Frenzy Potion",0.0,0.6],["Explosives",0.0,0.7]];
+const UP = [["Death Mark",33,50],["Hemorrhage",92,96],["Garrote",87,90],["Rupture",81,84],["Deadly Poison",74,89]];
+const CRIT = [["Auto attacks",31,42],["Hemorrhage",26,41],["Rupture",26,35],["Garrote",26,34]];
+const ACT = [["First 60 seconds",43.4,44.3],["Rest of the fight",31.8,37.0]];
+const CONS = [["Elixir of the Mongoose",85,100],["Well Fed (food)",50,100],["Winterfall Firewater",85,73],["Strength elixir",85,33],["Juju Power",0,65],["Rumsey Rum Black Label",0,55],["Strike of the Scorpok",0,47],["Greater Arcane Elixir",0,43],["Flask of Natural Aggression",0,23],["Gift of the Wild (raid)",15,52],["Leader of the Pack (group)",4,34]];
+
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const pc = v => `<span class="parse ${v<25?'pg':v<50?'pn':v<75?'pb':'pp'}">${v}</span>`;
+const fmt = (v,u) => (u==='%' ? v+'%' : v >= 100 ? Math.round(v).toLocaleString() : (Number.isInteger(v) && u!=='r' ? v : v.toFixed(1)));
+function bars(title, data, unit, note) {
+  const max = unit==='%' ? 100 : Math.max(...data.flatMap(d => [d[1], d[2]])) || 1;
+  const card = h('div','card');
+  card.append(h('div','card-head', `<div class="card-title">${title}</div><div class="legend"><span><i class="sw them"></i>Wangalang</span><span><i class="sw top"></i>Top logs</span></div>`));
+  const rows = h('div','rows');
+  for (const [n,a,b] of data) rows.append(h('div','row', `<div class="name">${n}</div><div class="pair">
+    <div class="b"><div class="track"><div class="fill them" style="width:${a/max*100}%"></div></div><div class="val">${fmt(a,unit)}</div></div>
+    <div class="b"><div class="track"><div class="fill top" style="width:${b/max*100}%"></div></div><div class="val">${fmt(b,unit)}</div></div></div>`));
+  card.append(rows); if (note) card.append(h('p','note',note)); return card;
+}
+document.getElementById('kills').innerHTML = '<thead><tr><th>Boss</th><th>Build</th><th class="num">DPS</th><th class="num">Parse</th><th class="num">Top 5</th><th class="num">% of top</th><th>Notes</th></tr></thead><tbody>' +
+  KILLS.map(([b,z,s,d,p,t,n]) => `<tr><th>${b}<span class="sub">${z}</span></th><td>${s}</td><td class="num">${d}</td><td class="num">${pc(p)}</td><td class="num">${t.toLocaleString()}</td><td class="num">${Math.round(d/t*100)}%</td><td>${n}</td></tr>`).join('') + '</tbody>';
+document.getElementById('gear').innerHTML = GEAR.map(([v,l,c]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div><div class="c">${c}</div></div>`).join('');
+const c1 = document.getElementById('charts'), c2 = document.getElementById('charts2');
+c1.append(bars('Damage per second by source', DPS, ''));
+c1.append(bars('Buttons pressed per minute', CPM, 'r'));
+const left = h('div'); left.style.cssText='display:grid;gap:18px;align-content:start';
+left.append(bars('Uptime on the boss', UP, '%'));
+const right = h('div'); right.style.cssText='display:grid;gap:18px;align-content:start';
+right.append(bars('Crit rate', CRIT, '%'));
+right.append(bars('Casts per minute', ACT, 'r', 'Every ability cast, auto attacks excluded.'));
+c2.append(left, right);
+document.getElementById('consum').innerHTML = '<thead><tr><th>Buff</th><th class="num">Wangalang</th><th class="num">Top logs</th></tr></thead><tbody>' +
+  CONS.map(([b,a,c]) => `<tr><td>${b}</td><td class="num"><span class="${a>=85?'yes':a===0?'no':''}">${a}%</span></td><td class="num">${c}%</td></tr>`).join('') + '</tbody>';
+</script>
+</body>
+</html>
