@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="Warcraft Logs review of Spuggies-Noblerot&#x27;s Discipline Priest healing in Hyjal Summit on Dec 20, 2026, compared against the top 100 logs per boss, with a short note on every other raider.">
+<meta name="created" content="2026-12-21">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Spuggies vs the Top 100: Hyjal Summit, Dec 20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg:#f4f4f7; --surface:#fdfdfe; --ink:#17161f; --ink-2:#474656; --muted:#666575; --line:#e2e1ea; --axis:#c4c3cf;
+  --them:#c2410c; --top:#3b5bdb; --mid:#0f8a7e; --accent:#3b5bdb; --accent-soft:#eef1fd; --bad:#b42f2f; --good:#0f6b0f; --track:#ebeaf3;
+  --p-grey:#6b6b78; --p-green:#16803c; --p-blue:#1d5fd1; --p-purple:#8a3fd1; --p-orange:#c2570c;
+  --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#101015; --surface:#17171e; --ink:#f0f0f5; --ink-2:#c3c3cf; --muted:#9a9aaa; --line:#2a2a34; --axis:#3d3d48;
+    --them:#f08a4b; --top:#8ea2f5; --mid:#4fc9bb; --accent:#8ea2f5; --accent-soft:#1c2036; --bad:#f08080; --good:#4fcf6f; --track:#23232d;
+    --p-grey:#a0a0ad; --p-green:#4fcf6f; --p-blue:#6ea0ff; --p-purple:#c08cff; --p-orange:#f0a04b; color-scheme:dark; }
+}
+* { box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font:16px/1.6 var(--font-body); margin:0; padding-inline:16px; }
+.wrap { max-width:940px; margin:0 auto; padding-block:40px 72px; }
+a { color:var(--accent); text-underline-offset:2px; }
+p { margin:0; max-width:70ch; }
+strong { font-weight:600; }
+.eyebrow { font:500 12px/1.4 var(--font-data); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+h1,h2 { font-family:var(--font-display); font-weight:700; text-transform:uppercase; letter-spacing:.01em; margin:0; line-height:1.02; text-wrap:balance; }
+h1 { font-size:clamp(40px,7vw,60px); }
+h2 { font-size:clamp(28px,4.4vw,36px); }
+h3 { font-size:17px; margin:0; font-weight:600; }
+header.top { display:grid; gap:14px; padding-bottom:28px; border-bottom:1px solid var(--line); }
+.lede { font-size:18px; color:var(--ink-2); }
+section { padding-top:48px; display:grid; gap:18px; }
+section > * { min-width:0; }
+.verdict { background:var(--accent-soft); border:1px solid var(--line); border-radius:12px; padding:22px; display:grid; gap:14px; margin-top:28px; }
+.verdict ol { margin:0; padding-left:22px; display:grid; gap:8px; }
+.verdict li { max-width:74ch; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:14.5px; }
+th,td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:baseline; }
+thead th { font-weight:600; font-size:13px; border-bottom-color:var(--axis); white-space:nowrap; }
+td.num,th.num { text-align:right; font-family:var(--font-data); font-variant-numeric:tabular-nums; font-size:13.5px; white-space:nowrap; }
+.sub { display:block; font-size:12.5px; color:var(--muted); font-weight:400; }
+.parse { font-family:var(--font-data); font-weight:500; }
+.pg { color:var(--p-grey); } .pn { color:var(--p-green); } .pb { color:var(--p-blue); } .pp { color:var(--p-purple); } .po { color:var(--p-orange); }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.stat { padding:14px 12px 14px 0; display:grid; gap:3px; align-content:start; }
+.stat + .stat { padding-left:14px; border-left:1px solid var(--line); }
+.stat .v { font-size:28px; font-weight:600; line-height:1.1; }
+.stat .l { font-size:13.5px; color:var(--ink-2); line-height:1.4; }
+.stat .c { font:400 12.5px/1.4 var(--font-data); color:var(--muted); }
+@media (max-width:760px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr));} .stat:nth-child(3){padding-left:0;border-left:0;} .stat:nth-child(n+3){border-top:1px solid var(--line);} }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; gap:10px; align-content:start; }
+.card-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; align-items:baseline; }
+.card-title { font-weight:600; font-size:15px; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--ink-2); }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.sw { width:12px; height:10px; border-radius:2px; display:inline-block; }
+.sw.them, .fill.them { background:var(--them); } .sw.top, .fill.top { background:var(--top); } .sw.mid, .fill.mid { background:var(--mid); }
+.rows { display:grid; gap:9px; }
+.row { display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; font-size:13.5px; }
+.row .name { color:var(--ink); line-height:1.25; }
+.pair { display:grid; gap:3px; }
+.b { display:grid; grid-template-columns:1fr 52px; gap:8px; align-items:center; }
+.track { height:9px; background:var(--track); border-radius:2px; overflow:hidden; }
+.fill { height:100%; border-radius:2px; min-width:1px; }
+.b .val { font:400 12px/1 var(--font-data); color:var(--ink-2); text-align:right; }
+.note { font-size:13px; color:var(--muted); }
+.cols2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+@media (max-width:760px){ .cols2{grid-template-columns:1fr;} .row{grid-template-columns:112px 1fr;} }
+.todo { border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:16px 18px; display:grid; gap:8px; }
+.todo h3 { font:500 14px/1.4 var(--font-data); text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+.todo ol, ul.plain { margin:0; padding-left:20px; display:grid; gap:6px; }
+.todo li, ul.plain li { max-width:74ch; }
+.yes { color:var(--good); font-weight:600; } .no { color:var(--bad); font-weight:600; }
+.prose { display:grid; gap:12px; }
+.tl { display:grid; gap:4px; }
+.tl-name { font-size:13.5px; font-weight:600; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; }
+.tl-name span { font:400 12.5px/1.4 var(--font-data); color:var(--muted); }
+.tl svg { width:100%; height:auto; display:block; }
+.tl text { font:10px var(--font-data); fill:var(--muted); }
+.k-s { fill:var(--top); } .k-h { fill:var(--mid); } .k-x { fill:var(--muted); } .k-d { fill:var(--bad); }
+.sw.k-s { background:var(--top); } .sw.k-h { background:var(--mid); } .sw.k-x { background:var(--muted); } .sw.k-d { background:var(--bad); }
+.people { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+@media (max-width:760px){ .people{grid-template-columns:1fr;} }
+.person { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:grid; gap:6px; align-content:start; }
+.person .who { display:flex; flex-wrap:wrap; gap:2px 10px; align-items:baseline; }
+.person .who b { font-size:16px; font-weight:600; }
+.person .who span { font:400 12.5px/1.4 var(--font-data); color:var(--muted); }
+.person .line { font:400 12.5px/1.5 var(--font-data); color:var(--ink-2); }
+.person p { font-size:14.5px; line-height:1.5; }
+footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); display:grid; gap:10px; font-size:14px; color:var(--ink-2); }
+footer h2 { font-size:24px; color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Log review · Hyjal Summit · raid of Dec 20, 2026</div>
+  <h1>Spuggies vs the top 100</h1>
+  <p class="lede">Spuggies-Noblerot's Discipline healing on five boss kills, measured against the top 100 Discipline Priest logs on each boss, followed by the raid night and a short note on every other raider.</p>
+  <p><a href="https://forever.warcraftlogs.com/reports/DT1YhJpGW9qj34wK?view=rankings&boss=-2&difficulty=0&wipes=2">Open the report on Warcraft Logs</a> · <a href="../barrow-deeps-dec15-parse-review/">Dec 15 parse review</a></p>
+</header>
+
+<div class="verdict">
+  <h2>The short version</h2>
+  <ol>
+    <li><strong>The setup is already top-100.</strong> Item level 62.5 against a top-100 median of 62.1, more Intellect than they have, the same 31/20/0 talents, flask, food and mana oil on every kill. Nothing to fix there.</li>
+    <li><strong>The gap is Power Word: Shield.</strong> He casts 8 shields a minute; the top 100 cast 19. On every kill where he is outside the top 100, the shield gap alone is bigger than his whole gap to rank 100.</li>
+    <li><strong>He spends boss time on damage and the wand.</strong> Between 12 and 20 casts per kill go to Shadow Word: Pain, Mind Blast, Smite and wand shots. The typical top-100 priest casts none.</li>
+    <li><strong>Too much of the rest overheals.</strong> 26% overheal against 15%. Renew, Flash Heal and Prayer of Healing are the leak; his shields waste no more than theirs do.</li>
+    <li><strong>Mana is spent unevenly.</strong> He hit empty on Kathris with no potion used, and finished Gharalis at 71% and Tracker Stillwind at 39%.</li>
+    <li><strong>He has already done it once.</strong> On The Restoration of Ala'ro he parsed 94 and his 640.5 HPS is rank 52 of all Discipline Priests on that boss.</li>
+  </ol>
+</div>
+
+<section id="spuggies">
+  <h2>Spuggies: the numbers</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">69</div><div class="l">average kill parse</div><div class="c">62 · 55 · 94 · 72 · 63</div></div>
+    <div class="stat"><div class="v">8.0</div><div class="l">shields a minute</div><div class="c">top 100: 18.8</div></div>
+    <div class="stat"><div class="v">21</div><div class="l">healing casts a minute</div><div class="c">top 100: 29</div></div>
+    <div class="stat"><div class="v">26%</div><div class="l">overheal</div><div class="c">top 100: 15%</div></div>
+  </div>
+  <p class="note">His figures are the median of his five kills. Top-100 figures are the median of 101 sampled logs from ranks 1 to 100 on the same five bosses.</p>
+  <div class="scroll"><table id="kills"></table></div>
+  <p class="note">HPS includes shield absorbs. Rank columns are the actual HPS at that rank on Warcraft Logs Forever. "Kill length" compares this raid's kill with the median top-100 kill.</p>
+  <div id="hpsbars"></div>
+</section>
+
+<section>
+  <h2>What already matches</h2>
+  <div class="prose">
+    <p>Before the gaps, the things that are not the problem. The top-100 Discipline Priests are not out-gearing or out-preparing him.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th class="num">Spuggies</th><th class="num">Top 100 median</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><th>Item level</th><td class="num">62.5</td><td class="num">62.1</td><td>Middle half of top-100 logs: 61.6 to 62.6</td></tr>
+      <tr><th>Intellect</th><td class="num">442</td><td class="num">381</td><td>Higher than three quarters of them (398)</td></tr>
+      <tr><th>Spirit</th><td class="num">372</td><td class="num">382</td><td>Level</td></tr>
+      <tr><th>Talents</th><td class="num">31/20/0</td><td class="num">31/20/0</td><td>117 of 125 sampled logs; he also picks the same 17 talents as the majority</td></tr>
+      <tr><th>Distilled Wisdom</th><td class="num"><span class="yes">every kill</span></td><td class="num">93%</td><td>He adds Greater Cleric's, Whale and Mageblood elixirs most of them skip</td></tr>
+      <tr><th>Food</th><td class="num"><span class="yes">every kill</span></td><td class="num">91%</td><td></td></tr>
+      <tr><th>Power Infusion</th><td class="num">1 to 2 a kill</td><td class="num">1 to 2</td><td>Inner Focus also level</td></tr>
+      <tr><th>Penance</th><td class="num">2.7 a minute</td><td class="num">3.0</td><td>Close; 122 HPS against 134</td></tr>
+    </tbody></table></div>
+  <p class="note">Gear the top 100 commonly wear that he does not: Animated Chain Necklace (76 of 101), Fordring's Seal (74), Virtuous Bracers (74), Gift of the Elven Magi (72), Royal Seal of Eldre'Thalas (42). These are upgrades at the margin, not the gap.</p>
+</section>
+
+<section>
+  <h2>The gap is the shield</h2>
+  <div class="prose">
+    <p>Top-100 Discipline healing in Hyjal is mostly one button. Power Word: Shield is 357 of their 660 HPS, cast 19 times a minute and spread over nearly the whole raid: 19 of 20 players get shielded in a typical kill. Weakened Soul stops a second shield on the same target, so the only way to cast that many is to keep moving to the next player.</p>
+    <p>Spuggies casts 8 a minute for 170 HPS. Each shield he does cast absorbs as much as theirs (about 1,050 to 1,380 against 1,040 to 1,220), so the spell is working fine for him. He just presses it less than half as often, and on fewer people.</p>
+  </div>
+  <div class="scroll"><table id="pws"></table></div>
+  <p class="note">"Shield gap" is top-100 shield HPS minus his. "Gap to rank 100" is rank-100 HPS minus his total HPS. On The Restoration of Ala'ro he is already inside the top 100.</p>
+  <div class="cols2" id="spellbars"></div>
+  <div class="prose">
+    <p>Greater Heal and Renew are where his casts go instead. He completes 2.7 Greater Heals a minute against 0.3, and he starts far more than he finishes: 37 begun and 27 landed on The Restoration of Ala'ro, 38 and 23 on Council of Thorns. Cancelling a heal that would overheal is good practice, but every cancelled cast is time a shield could have used.</p>
+    <p><strong>Council of Thorns is partly an assignment.</strong> On the kill all 46 of his shields went to three players: Throg 25, Ironfang 13, Ilove 8. He also cast 21 dispels where the top 100 cast about 2. That is tank and dispel duty, and it is fair that his shield count is lower there. The top 100 are lower on Council too (14 a minute, 12 players shielded), so the target on that boss is smaller.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What a top-100 kill looks like</h2>
+  <p>Every cast on two kills, second by second. Spuggies on top, and under him the priest at rank 49 on the same boss, a typical top-100 log rather than the best one.</p>
+  <div class="card">
+    <div class="card-head"><div class="card-title">Gharalis the Abyssal</div>
+      <div class="legend"><span><i class="sw k-s"></i>Shield</span><span><i class="sw k-h"></i>Other heals</span><span><i class="sw k-x"></i>Dispel</span><span><i class="sw k-d"></i>Damage or wand</span></div></div>
+    <div id="tl-a"></div>
+    <p class="note">Spuggies: 21 shields on 11 players, 14 damage casts, 6 wand shots. Rank 49: 79 shields on all 20 players, no damage casts, no wand.</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">Council of Thorns</div>
+      <div class="legend"><span><i class="sw k-s"></i>Shield</span><span><i class="sw k-h"></i>Other heals</span><span><i class="sw k-x"></i>Dispel</span><span><i class="sw k-d"></i>Damage or wand</span></div></div>
+    <div id="tl-b"></div>
+    <p class="note">Spuggies: 46 shields on 3 players, 21 dispels. Rank 49: 70 shields on 18 players, filling the gaps with Renew. Penance shows as one mark per channel.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Time spent not healing</h2>
+  <div class="prose">
+    <p>His damage parses are 92 to 99, which means almost no healer on the server deals as much damage as he does. That is the tell. On Gharalis, Kathris and Tracker Stillwind he cast a damage spell every 14 to 22 seconds, and across the kills he fired the wand 4 to 7 times each. The median top-100 priest casts no damage spells and never wands.</p>
+    <p>The damage itself is small: 47 DPS on kills, under 1% of the raid's output. As a rough guide, the 14 damage casts and 6 wand shots on Gharalis are about 20 casts. Twenty more shields at his own average would be worth around 140 HPS, if there is damage for them to absorb.</p>
+  </div>
+  <div class="scroll"><table id="waste"></table></div>
+  <p class="note">Damage casts are Shadow Word: Pain, Mind Blast, Smite, Shadow Word: Death, Devouring Plague and offensive Penance. "Gaps" is the share of the fight spent in pauses longer than a global cooldown between casts.</p>
+</section>
+
+<section>
+  <h2>Overheal</h2>
+  <div class="prose">
+    <p>About a quarter of his healing lands on players who did not need it, against a seventh for the top 100. Shields are not the cause: 10% of his shield value expires unused, the same as theirs. The waste is in the casts he uses in place of shields.</p>
+  </div>
+  <div id="ohbars"></div>
+  <p class="note">Medians across the five kills. The worst cases: Renew overhealed 55% on Gharalis and 64% on Kathris, Prayer of Healing 58% on Kathris, Flash Heal 35% on Kathris.</p>
+</section>
+
+<section>
+  <h2>Mana</h2>
+  <div class="prose">
+    <p>Shields are the cheap spell (about 200 mana with Soul Warding), so the top 100 can afford to spam them and still end fights near empty with a potion used. Spuggies' mana tells two different stories.</p>
+    <p><strong>Kathris:</strong> under 20% mana for a third of the fight and at 4% when the boss died, with no mana potion and no rune. That kill also had 13 damage casts in it.</p>
+    <p><strong>Gharalis and Tracker Stillwind:</strong> the opposite. He finished at 71% and 39%, again with no potion. Mana left at the end of a kill is healing that was not cast.</p>
+  </div>
+  <div class="scroll"><table id="mana"></table></div>
+  <p class="note">Top-100 columns are medians. The top quarter of logs also use one or two Dark or Demonic Runes a kill; he used none all night.</p>
+</section>
+
+<section>
+  <div class="todo">
+    <h3>What to change, biggest first</h3>
+    <ol>
+      <li><strong>Shield the raid, not only the tanks.</strong> Whenever nobody needs a direct heal, put a shield on the next player without Weakened Soul. Aim for 15 or more a minute on Gharalis, Kathris and Tracker Stillwind, and 12 or more on The Restoration of Ala'ro and Council of Thorns.</li>
+      <li><strong>Drop the damage spells and the wand on bosses.</strong> Those 12 to 20 casts a kill become shields.</li>
+      <li><strong>Replace Renew, Flash Heal and Prayer of Healing on full-health players with shields.</strong> A shield on a healthy player still absorbs the next hit; a Renew does nothing.</li>
+      <li><strong>Use a mana potion early and carry runes.</strong> Then spend down to empty by the end of the kill instead of finishing at 40 to 70%.</li>
+      <li><strong>Keep the Restoration of Ala'ro kill as the model.</strong> It had few damage casts, his lowest overheal (15%) and a 94 parse.</li>
+    </ol>
+  </div>
+  <p class="note">One caution on the comparison: the top-100 raids take more damage per second (2,648 raid HPS against 2,289 here) and kill faster, so there is more for their shields to absorb. Closing the cast gap will not close the whole HPS gap unless the damage is there.</p>
+</section>
+
+<section id="night">
+  <h2>The raid night</h2>
+  <p>Five bosses down and two pulls on Nythus the Dreambound. Council of Thorns took ten pulls and was the wall of the night.</p>
+  <div class="scroll"><table id="bosses"></table></div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">Council of Thorns, pull by pull: boss health left</div></div>
+    <div class="rows" id="council"></div>
+    <p class="note">Shorter bar is better. Spuggies' HPS on each pull is on the right of the label. Wipe parses are rough.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Council of Thorns.</strong> Several long pulls ended the same way: the tank died and the raid followed within seconds. Ironfang went down to Melee or Maul at 3:16 on pull 3, 4:13 on pull 4 and 5:40 on pull 6, and each time the wipe started there. Pulls 1 and 7 were over inside 80 seconds. The kill was clean: no deaths in 5:47.</p>
+    <p><strong>Tracker Stillwind.</strong> A kill, but six players died in the last 15 seconds (3:07 to 3:20 of 3:21), Spuggies and Smol among them.</p>
+    <p><strong>Nythus the Dreambound.</strong> Two pulls, best 23.9%. Crushing Brambles was the killing blow on 20 of the 41 deaths, with Rootbound Agony and Emerald Lightning behind it. That is the mechanic to learn first.</p>
+    <p><strong>Spuggies' deaths:</strong> three all night. Tracker Stillwind at 3:10, eleven seconds before the kill; Council pull 9 at 5:46 as the raid wiped; Nythus pull 1 at 1:28 to Crushing Brambles.</p>
+  </div>
+</section>
+
+<section id="everyone">
+  <h2>Everyone else</h2>
+  <p>Kill parses in boss order: Gharalis, Kathris, The Restoration of Ala'ro, Tracker Stillwind, Council of Thorns. Deaths count all 16 boss pulls.</p>
+  <div class="people" id="people"></div>
+</section>
+
+<footer>
+  <h2 id="method">How this was measured</h2>
+  <p>Reference logs were pulled from Warcraft Logs Forever on Dec 21, 2026. For each of the five bosses killed, the HPS at each rank comes from the full top-100 Discipline Priest list. For casts, healing by spell, overheal, mana, gear and buffs, every fourth log from ranks 1 to 97 was opened: 25 per boss, 125 in all. The 24 logs recorded in other languages were left out of spell comparisons, leaving 101.</p>
+  <p>Healing includes shield absorbs, as Warcraft Logs counts them. Penance is counted once per channel. "Healing casts" are Power Word: Shield, Penance, Greater Heal, Heal, Flash Heal, Renew and Prayer of Healing. A "top 100" figure is a median unless a rank is named.</p>
+  <p>Top-100 logs are each player's best kill, usually on a faster kill with more raid damage, so they flatter the reference. Rank 100 is the realistic bar. Parses on wipes are rough. Holy Priest deaths barely log, so Revalate's death count is not shown. Roles for players without a logged spec are read from their damage and healing.</p>
+</footer>
+</div>
+
+<script>
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const pcls = v => v<25?'pg':v<50?'pn':v<75?'pb':v<95?'pp':'po';
+const pc = v => v == null ? '<span class="parse">–</span>' : `<span class="parse ${pcls(v)}">${v}</span>`;
+const fmt = v => (v >= 100 ? Math.round(v).toLocaleString() : (Number.isInteger(v) ? String(v) : v.toFixed(1)));
+const CLS = ['them','top','mid'];
+function bars(title, data, series, note, unit) {
+  const max = Math.max(...data.flatMap(d => d.slice(1).filter(x => x != null))) || 1;
+  const card = h('div','card');
+  card.append(h('div','card-head', `<div class="card-title">${title}</div><div class="legend">${series.map((s,i)=>`<span><i class="sw ${CLS[i]}"></i>${s}</span>`).join('')}</div>`));
+  const rows = h('div','rows');
+  for (const d of data) rows.append(h('div','row', `<div class="name">${d[0]}</div><div class="pair">` + d.slice(1).map((v,i) => v == null ? '' :
+    `<div class="b"><div class="track"><div class="fill ${CLS[i]}" style="width:${v/max*100}%"></div></div><div class="val">${fmt(v)}${unit||''}</div></div>`).join('') + '</div>'));
+  card.append(rows); if (note) card.append(h('p','note',note)); return card;
+}
+
+// [boss, HPS, parse, rank100, rank50, rank1, kill length, top-100 median length, healers]
+const KILLS = [
+  ["Gharalis the Abyssal",484,62,656,693,840,"3:13","2:49",4],
+  ["Kathris the Haunted",407,55,596,634,766,"3:35","3:03",4],
+  ["The Restoration of Ala'ro",641,94,611,641,783,"5:04","5:55",4],
+  ["Tracker Stillwind",516,72,599,647,854,"3:21","3:01",4],
+  ["Council of Thorns",549,63,603,640,798,"5:47","4:23",5],
+];
+document.getElementById('kills').innerHTML = `<thead><tr><th>Kill</th><th class="num">HPS</th><th class="num">Parse</th><th class="num">Rank 100</th><th class="num">Rank 50</th><th class="num">Rank 1</th><th class="num">Kill length</th><th class="num">Top 100 length</th><th class="num">Healers</th></tr></thead><tbody>` +
+  KILLS.map(k => `<tr><th>${k[0]}</th><td class="num">${k[1]}</td><td class="num">${pc(k[2])}</td><td class="num">${k[3]}</td><td class="num">${k[4]}</td><td class="num">${k[5]}</td><td class="num">${k[6]}</td><td class="num">${k[7]}</td><td class="num">${k[8]}</td></tr>`).join('') + '</tbody>';
+document.getElementById('hpsbars').append(bars('Healing per second on each kill', KILLS.map(k => [k[0],k[1],k[4],k[3]]), ['Spuggies','Rank 50','Rank 100']));
+
+// [boss, his shields/min, top25%, median, top75%, his targets, their targets, his shield HPS, their shield HPS, gap to rank 100]
+const PWS = [
+  ["Gharalis the Abyssal",6.5,17.9,25.8,29.6,11,20,150,523,172],
+  ["Kathris the Haunted",14.5,21.6,24.4,28.4,18,20,257,459,189],
+  ["The Restoration of Ala'ro",7.3,10.0,12.5,14.3,7,19,131,223,null],
+  ["Tracker Stillwind",12.5,18.0,21.4,24.0,16,19,221,370,83],
+  ["Council of Thorns",8.0,11.6,14.4,16.9,3,12,170,260,54],
+];
+document.getElementById('pws').innerHTML = `<thead><tr><th>Kill</th><th class="num">His shields / min</th><th class="num">Top 100 median</th><th class="num">Middle half</th><th class="num">Players shielded</th><th class="num">Top 100</th><th class="num">Shield gap, HPS</th><th class="num">Gap to rank 100</th></tr></thead><tbody>` +
+  PWS.map(p => `<tr><th>${p[0]}</th><td class="num">${p[1].toFixed(1)}</td><td class="num">${p[3].toFixed(1)}</td><td class="num">${p[2].toFixed(1)}–${p[4].toFixed(1)}</td><td class="num">${p[5]}</td><td class="num">${p[6]}</td><td class="num">${p[8]-p[7]}</td><td class="num">${p[9]==null?'inside':p[9]}</td></tr>`).join('') + '</tbody>';
+
+const SB = document.getElementById('spellbars');
+SB.append(bars('Casts per minute', [["Power Word: Shield",8.0,18.8],["Penance",2.7,3.0],["Greater Heal",2.7,0.3],["Renew",2.6,1.4],["Flash Heal",2.2,1.8],["Prayer of Healing",0.4,0.2],["Damage spells",2.7,0],["Wand",1.4,0]], ['Spuggies','Top 100']));
+SB.append(bars('Healing per second by spell', [["Power Word: Shield",170,357],["Penance",122,134],["Greater Heal",64,11],["Renew",49,23],["Flash Heal",35,31],["Prayer of Healing",18,9],["Divine Aegis",13,11]], ['Spuggies','Top 100'], 'Each bar is a median, so the spells do not add up to total HPS.'));
+
+// [boss, damage casts, wand shots, damage per minute, gaps %, top-100 gaps %, healing casts/min, top-100]
+const WASTE = [
+  ["Gharalis the Abyssal",14,6,21.2,14.2,18.4,30.9],
+  ["Kathris the Haunted",13,7,14.9,10.4,21.3,31.2],
+  ["The Restoration of Ala'ro",6,7,19.0,21.7,21.5,25.1],
+  ["Tracker Stillwind",9,4,20.4,11.9,23.0,31.0],
+  ["Council of Thorns",6,6,15.7,15.2,21.1,27.3],
+];
+document.getElementById('waste').innerHTML = `<thead><tr><th>Kill</th><th class="num">Damage casts</th><th class="num">Wand shots</th><th class="num">Top 100, both</th><th class="num">Healing casts / min</th><th class="num">Top 100</th><th class="num">Gaps</th><th class="num">Top 100</th></tr></thead><tbody>` +
+  WASTE.map(w => `<tr><th>${w[0]}</th><td class="num">${w[1]}</td><td class="num">${w[2]}</td><td class="num">0</td><td class="num">${w[5].toFixed(1)}</td><td class="num">${w[6].toFixed(1)}</td><td class="num">${Math.round(w[3])}%</td><td class="num">${Math.round(w[4])}%</td></tr>`).join('') + '</tbody>';
+
+document.getElementById('ohbars').append(bars('Share of each spell that overhealed', [["All healing",25.7,14.6],["Renew",44,30],["Penance",25,19],["Flash Heal",17,4],["Power Word: Shield",10,10]], ['Spuggies','Top 100'], null, '%'));
+
+// [boss, his end %, top end %, his time under 20%, top, his potions, top potions]
+const MANA = [
+  ["Gharalis the Abyssal",71,35,10,2,0,1],
+  ["Kathris the Haunted",4,18,32,7,0,1],
+  ["The Restoration of Ala'ro",15,8,23,20,1,2.5],
+  ["Tracker Stillwind",39,14,0,6,0,1],
+  ["Council of Thorns",6,2,15,12,2,2],
+];
+document.getElementById('mana').innerHTML = `<thead><tr><th>Kill</th><th class="num">Mana at the kill</th><th class="num">Top 100</th><th class="num">Time under 20%</th><th class="num">Top 100</th><th class="num">Mana potions</th><th class="num">Top 100</th></tr></thead><tbody>` +
+  MANA.map(m => `<tr><th>${m[0]}</th><td class="num">${m[1]}%</td><td class="num">${m[2]}%</td><td class="num">${m[3]}%</td><td class="num">${m[4]}%</td><td class="num"><span class="${m[5]===0?'no':''}">${m[5]}</span></td><td class="num">${m[6]}</td></tr>`).join('') + '</tbody>';
+
+// Cast timelines. Letter = kind, number = seconds into the pull.
+// S shield · P Penance · G Greater Heal · F Flash Heal · H Prayer of Healing · R Renew · X dispel · D damage · W wand · I cooldown · M mana
+const TL = {
+  a: { dur:193, rows:[
+    ["Spuggies","484 HPS · 3:13 kill",193,"D1 D2 W4 P6 S8 R10 I15 H18 S20 S22 S23 H28 P29 R31 R32 I33 D34 D37 F39 F41 S41 S43 S44 P46 F49 F51 F52 H55 S56 P58 F62 F63 D66 D66 D71 W72 W74 R77 S79 R82 S84 P85 R87 R89 D90 D93 D95 D97 D99 D105 S106 S108 W110 H117 P117 S119 W121 G125 H130 P130 S133 G138 G140 F142 W144 S147 P154 S157 S158 S160 F163 S163 F166 F167 S167 R169 F172 P172 F175 F177 D180 S181"],
+    ["Rank 49 priest","694 HPS · 2:40 kill",160,"S2 S4 S5 P7 S9 S10 S12 I13 S14 S16 S17 S19 S20 S22 S23 S25 S26 S28 S29 S31 S32 S38 S39 S41 S42 S44 S45 S47 S48 S50 P51 S53 S55 S56 S58 S59 S61 S62 S64 S65 S67 S68 S70 S71 S73 S74 P76 R77 R79 F82 S82 S83 S85 S87 S88 S90 S91 S94 S95 S101 S103 S104 S106 S107 S109 S111 P112 R114 S116 S117 S119 S120 S122 S123 S125 S126 S128 S129 S131 S132 S134 I134 P135 S137 R139 S141 S142 S145 M146 S146 S148 S149 R158 R159"]]},
+  b: { dur:347, rows:[
+    ["Spuggies","549 HPS · 5:47 kill",347,"D1 X1 D2 D4 X4 P5 S7 X8 X9 X9 R11 R12 X13 R14 S18 P20 S23 I25 W26 X28 S32 G36 S36 S38 R40 X41 R43 W46 P47 S49 W51 W53 W55 S56 X58 R59 R61 R62 M63 S64 G68 P70 S74 X75 R78 R79 R81 R82 G90 X90 S91 P93 G98 G100 S100 G105 G107 X107 S109 P110 R116 G120 S120 S122 X123 P125 S128 R130 R131 I135 H139 X139 S141 S142 P144 G150 R150 S151 G156 X156 G160 S161 S163 S164 D166 D168 P170 X172 S174 R176 R178 R180 P182 S184 X187 S189 G194 R194 G200 S200 R201 X203 S207 I210 G214 P214 S216 S218 R219 X221 D222 G226 S227 G233 P235 S237 F240 F242 X242 G246 F248 S248 M249 S250 P251 G256 X256 S261 S262 W264 P268 G274 X274 S276 S277 F280 F283 P283 S286 F289 X289 G293 R294 S296 S297 S299 F302 R303 X305 P306 S309 G314 G317 S317 S319 X321 P323 G329 I329 H332 S332 R335 P336 X339 S340 F346"],
+    ["Rank 49 priest","641 HPS · 4:56 kill",296,"S5 S6 X8 R9 S11 X14 R14 R16 R19 S21 P23 S25 R26 S28 S29 R31 R32 S35 S36 S38 S39 R41 R42 S44 S45 R47 S48 P50 M52 M53 R54 S55 S57 S58 R60 R61 R63 R64 P66 S68 I73 S74 S75 S77 R78 R80 R82 R83 R85 S87 S90 S91 R93 S94 P96 R98 R99 R101 S103 F106 S106 R108 S112 S113 P115 R117 S118 R121 R122 F125 F127 F129 S129 S130 S132 S133 P135 R137 S139 R140 F143 F145 S146 P147 R150 S151 S153 S154 S156 R157 R159 R160 R162 S163 P166 R168 S171 S172 I173 G176 R177 S179 S180 R182 R183 R185 S186 P188 S190 X191 R191 S193 X194 S194 X195 F197 F199 R199 S200 X201 M201 M202 S202 S204 S205 R207 S208 R210 P212 R215 X216 S216 X218 S218 R219 R221 S222 S226 R229 P230 R232 S234 F237 R237 F241 S242 S243 R245 S246 R248 R249 P251 S254 S256 S257 F260 S260 R262 F265 F266 S268 P269 X271 F274 S277 R280 R282 S286 S288"]]},
+};
+const LANE = { S:0, P:1, G:1, F:1, H:1, R:1, X:2, D:3, W:3 };
+const LCLS = ['k-s','k-h','k-x','k-d'];
+const LNAME = ['Shield','Heals','Dispel','Dmg'];
+function timeline(root, t) {
+  const W = 900, L = 46, lh = 13, gap = 3, H = 4*(lh+gap) + 16;
+  const x = s => L + s / t.dur * (W - L - 4);
+  for (const [name, meta, dur, str] of t.rows) {
+    const wrap = h('div','tl');
+    wrap.append(h('div','tl-name', `${name}<span>${meta}</span>`));
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cast timeline for ${name}">`;
+    for (let i = 0; i < 4; i++) svg += `<rect x="${L}" y="${i*(lh+gap)}" width="${x(dur)-L}" height="${lh}" fill="var(--track)" rx="2"/><text x="0" y="${i*(lh+gap)+10}">${LNAME[i]}</text>`;
+    for (const tok of str.split(' ')) { const ln = LANE[tok[0]]; if (ln == null) continue; const s = +tok.slice(1);
+      svg += `<rect class="${LCLS[ln]}" x="${x(s).toFixed(1)}" y="${ln*(lh+gap)}" width="${Math.max(2,(x(1.1)-x(0))).toFixed(1)}" height="${lh}"/>`; }
+    for (let s = 0; s <= dur; s += 60) svg += `<text x="${x(s)}" y="${H-2}" text-anchor="${s?'middle':'start'}">${s/60}:00</text>`;
+    svg += '</svg>'; wrap.insertAdjacentHTML('beforeend', svg); root.append(wrap);
+  }
+}
+timeline(document.getElementById('tl-a'), TL.a);
+timeline(document.getElementById('tl-b'), TL.b);
+
+// Raid night
+const BOSSES = [
+  ["Gharalis the Abyssal","Kill","3:13",1,0,""],
+  ["Kathris the Haunted","Kill","3:35",1,0,""],
+  ["The Restoration of Ala'ro","Kill","5:04",1,1,"Chrisayder to Lunar Rage at 0:57"],
+  ["Tracker Stillwind","Kill","3:21",1,6,"All six deaths in the last 15 seconds"],
+  ["Council of Thorns","Kill","5:47",10,54,"Nine wipes, then a deathless kill"],
+  ["Nythus the Dreambound","23.9%","5:44",2,41,"Crushing Brambles: 20 of 41 deaths"],
+];
+document.getElementById('bosses').innerHTML = `<thead><tr><th>Boss</th><th class="num">Result</th><th class="num">Best pull</th><th class="num">Pulls</th><th class="num">Deaths</th><th>Notes</th></tr></thead><tbody>` +
+  BOSSES.map(b => `<tr><th>${b[0]}</th><td class="num">${b[1]==='Kill'?'<span class="yes">Kill</span>':b[1]}</td><td class="num">${b[2]}</td><td class="num">${b[3]}</td><td class="num">${b[4]}</td><td>${b[5]}</td></tr>`).join('') + '</tbody>';
+// [pull, boss health %, length, deaths logged, Spuggies HPS, first death]
+const COUNCIL = [[1,86.3,"1:16",7,562,"Ilove 0:54"],[2,60.7,"2:58",2,686,"Blaztz 0:49"],[3,40.5,"3:38",8,637,"Ironfang 3:16"],[4,39.5,"4:29",4,580,"Ironfang 4:13"],[5,56.6,"3:34",2,618,"Chrisayder 3:06"],[6,14.4,"6:00",7,489,"Blaztz 1:13"],[7,86.2,"0:57",4,481,"Chrisayder 0:27"],[8,21.7,"5:27",6,593,"Toasted 3:11"],[9,9.7,"5:55",14,502,"Chrisayder 0:54"],[10,0,"5:47",0,549,"none"]];
+{ const el = document.getElementById('council');
+  for (const [n,hp,len,d,hps,fd] of COUNCIL) el.append(h('div','row', `<div class="name">Pull ${n}<span class="sub">${len} · ${hps} HPS</span></div><div class="pair"><div class="b"><div class="track"><div class="fill ${hp?'top':'mid'}" style="width:${hp||100}%;${hp?'':'opacity:.35'}"></div></div><div class="val">${hp?hp.toFixed(1)+'%':'Kill'}</div></div><div class="note" style="font-size:12px">First death: ${fd} · ${d} deaths logged</div></div>`)); }
+
+// Everyone else: [name, spec/role, parses (kills, boss order), stat line, text]
+const PEOPLE = [
+ ["Cloudz","Balance Druid",[96,90,74,85,74],"733 DPS on kills · 5 deaths, none on a kill","Top damage on most pulls and never under a 74 parse. Fully flasked and elixired. Reached 1,190 DPS on the long Council pulls."],
+ ["Toasted","Subtlety Rogue",[57,61,44,41,23],"682 DPS on kills · 6 deaths","Second on damage for the first four bosses, then fell away on Council: 23 on the kill and single-digit parses on five of the wipes. Died to Burning Blade one second before the Tracker Stillwind kill."],
+ ["Wangalang","Rogue",[53,62,29,41,33],"677 DPS on kills · 3 deaths","Level with Toasted on kills and only three deaths all night. Mongoose and food but no flask. Council was the weak boss here too, with parses of 9 to 18 on the longer wipes."],
+ ["Krillass","Retribution Paladin",[74,47,39,55,53],"616 DPS on kills · 4 deaths","The steadier of the two Retribution Paladins and never under 39. Flask and food on every kill checked."],
+ ["Blaztz","Arcane Mage",[35,61,80,54,47],"595 DPS on kills · 5 deaths","Good middle of the night with an 80 on The Restoration of Ala'ro. Two Council pulls were lost to dying in the first 75 seconds (0:49 and 1:13), which is where the 1 and 5 parses come from."],
+ ["Ovi","Marksmanship Hunter",[null,39,52,28,51],"539 DPS on kills · 5 deaths, none on a kill","Up from the Dec 15 review: now on food, Mongoose and Distilled Wisdom every kill, and parsing 39 to 52 on three of four ranked kills against mostly greys and greens last week."],
+ ["Nebula","Affliction Warlock",[18,14,24,22,36],"539 DPS on kills · 6 deaths","Grey on the short kills and better the longer the fight runs: 36 on the Council kill and 73 on one Council wipe. Flask and food are there, so this is rotation or gear rather than preparation."],
+ ["Nation","Enhancement Shaman",[66,24,26,27,19],"527 DPS on kills · 2 deaths","Fewest deaths of any damage dealer. Opened with a 66 on Gharalis and sat in the 20s after. Top damage on the second Nythus pull at 748 DPS."],
+ ["Chrisayder","Retribution Paladin",[40,38,18,21,27],"507 DPS on kills · 11 deaths","Most deaths in the raid and the first to die on four pulls, three of them inside the first minute on Council (0:27, 0:54) and The Restoration of Ala'ro (0:57). Eight of the eleven were to boss Melee. Staying alive is worth more here than any rotation change."],
+ ["Silvey","Shadow Priest",[15,18,14,9,8],"427 DPS on kills · 8 deaths","Flask and food are in place, but every kill is grey and the numbers match the Dec 15 review (435 DPS then). Among the first three deaths on four pulls."],
+ ["Mooseberry","Enhancement Shaman",[21,8,13,8,9],"403 DPS on kills · 5 deaths","Slightly up on Dec 15 (359 DPS) but still grey on every kill. Food, Winterfall Firewater and Elixir of the Grizzly; still no flask."],
+ ["Jgoose","Survival Hunter",[11,9,8,11,34],"390 DPS on kills · 3 deaths","No consumables showed on the Kathris kill and only food on Council. Council suited him best: 34 on the kill and 28 to 41 across the wipes, with few deaths."],
+ ["Throg","Warrior",[20,10,12,27,17],"344 DPS on kills · 6 deaths","Dealt damage on the early bosses and appears to have tanked on Council, where he took 25 of Spuggies' 46 shields on the kill. Arcane Wrath killed him on three Council pulls."],
+ ["Ironfang","Protection Warrior, tank",[77,52,64,35,61],"285 DPS on kills · 8 deaths","Strong tank damage and the most consumables in the raid. His death opened the collapse on three Council wipes (pulls 3, 4 and 6), each time to Melee or Maul three to six minutes in, so that window needs a cooldown plan with the healers."],
+ ["Ilove","Paladin, tank",[70,41,42,63,83],"362 DPS on kills · 6 deaths","Fully consumed. Self-healing parses of 53 to 94, and 83 for damage on the Council kill. First to die on two pulls, including the opening Council attempt at 0:54."],
+ ["Revalate","Holy Priest",[65,61,39,64,26],"518 HPS on kills · deaths –","Top healer on Gharalis, Kathris and Tracker Stillwind. Dropped to 26 on the Council kill, where the raid ran five healers."],
+ ["Drewid","Restoration Druid",[18,40,17,30,39],"499 HPS on kills · 6 deaths","Low parses on the first four kills, then top healer on most Council pulls from pull 4 onward (532 to 707 HPS). Did little healing on Council pulls 1 to 3, where he looks to have been in another role."],
+ ["Smol","Holy Paladin",[37,85,75,65,49],"443 HPS on kills · 4 deaths","Solid, with an 85 on Kathris and 75 on The Restoration of Ala'ro. Died with Spuggies at 3:10 on Tracker Stillwind and was the first death on Nythus pull 1."],
+ ["Chowchow","Shaman, damage then healer",[66,57,66,47,37],"558 DPS on the first four kills · 436 HPS on Council · 3 deaths","Played damage on the first four bosses (47 to 66), then healed Council. As a healer he parsed 66 to 88 on the first three wipes and 37 on the kill. Full consumables in both roles."],
+];
+{ const root = document.getElementById('people');
+  for (const [n,s,p,line,text] of PEOPLE) root.append(h('div','person', `<div class="who"><b>${n}</b><span>${s}</span></div><div class="line">${p.map(pc).join(' · ')}</div><div class="line">${line}</div><p>${text}</p>`)); }
+</script>
+</body>
+</html>
