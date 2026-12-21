@@ -118,6 +118,17 @@ and Frost Burst, Water Jet and Abyssal Rain around 0:55.
 **Sszorak:** killed Oct 1 (pull 11). Wipes came from Venomous Surge, Virulence, and
 Mutilate / Mutilated Gash.
 
+**Hyjal Summit (Warcraft Logs Forever, zone 3002, 20-player)**, Dec 20 2026, `hyjal-summit-dec20-spuggies-review`:
+- Killed Gharalis, Kathris, The Restoration of Ala'ro, Tracker Stillwind and Council of Thorns (pull 10).
+  Nythus the Dreambound: 2 pulls, best 23.9%, Crushing Brambles was 20 of 41 deaths.
+- Spuggies (Discipline) baseline: kill parses 62/55/94/72/63, 8.0 shields a minute against a top-100
+  median of 18.8, 26% overheal against 15%, 12 to 20 damage and wand casts a kill against none.
+- Top-100 rankings: `/zone/rankings/table/3002/hps/<boss>/3/20/1/<Class>/<Spec>/0/0/0/0/0/?page=1` gives
+  100 rows a page. Other reports' tables, `summary`, `auras` and `resources-graph` (100 = mana) load from
+  the same tab. The site returns HTTP 429 after roughly 350 quick requests: fetch one log at a time with
+  a 2.5s pause. Results come back whole when returned as an array of strings under 1000 characters each.
+- The Claude extension is in Chrome's "Profile 1": start Chrome with `--profile-directory="Profile 1"`.
+
 Present mechanic notes from guides as "per Method" etc., and point out where sources disagree.
 Link the guides in the page's method section.
 
