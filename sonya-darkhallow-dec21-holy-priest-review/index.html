@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="Warcraft Logs review of Spuggies-Noblerot&#x27;s first Holy Priest pulls on Sonya Darkhallow (Barrow Deeps, Dec 21, 2026) against the top 100 Holy logs, plus a Holy rotation, spell rank list and raid and dungeon build drawn from those logs.">
+<meta name="created" content="2026-12-22">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Spuggies goes Holy: Sonya Darkhallow, Dec 21</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg:#f4f4f7; --surface:#fdfdfe; --ink:#17161f; --ink-2:#474656; --muted:#666575; --line:#e2e1ea; --axis:#c4c3cf;
+  --them:#c2410c; --top:#3b5bdb; --mid:#0f8a7e; --accent:#3b5bdb; --accent-soft:#eef1fd; --bad:#b42f2f; --good:#0f6b0f; --track:#ebeaf3;
+  --p-grey:#6b6b78; --p-green:#16803c; --p-blue:#1d5fd1; --p-purple:#8a3fd1; --p-orange:#c2570c;
+  --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#101015; --surface:#17171e; --ink:#f0f0f5; --ink-2:#c3c3cf; --muted:#9a9aaa; --line:#2a2a34; --axis:#3d3d48;
+    --them:#f08a4b; --top:#8ea2f5; --mid:#4fc9bb; --accent:#8ea2f5; --accent-soft:#1c2036; --bad:#f08080; --good:#4fcf6f; --track:#23232d;
+    --p-grey:#a0a0ad; --p-green:#4fcf6f; --p-blue:#6ea0ff; --p-purple:#c08cff; --p-orange:#f0a04b; color-scheme:dark; }
+}
+* { box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font:16px/1.6 var(--font-body); margin:0; padding-inline:16px; }
+.wrap { max-width:940px; margin:0 auto; padding-block:40px 72px; }
+a { color:var(--accent); text-underline-offset:2px; }
+p { margin:0; max-width:70ch; }
+strong { font-weight:600; }
+.eyebrow { font:500 12px/1.4 var(--font-data); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+h1,h2 { font-family:var(--font-display); font-weight:700; text-transform:uppercase; letter-spacing:.01em; margin:0; line-height:1.02; text-wrap:balance; }
+h1 { font-size:clamp(40px,7vw,60px); }
+h2 { font-size:clamp(28px,4.4vw,36px); }
+h3 { font-size:17px; margin:0; font-weight:600; }
+header.top { display:grid; gap:14px; padding-bottom:28px; border-bottom:1px solid var(--line); }
+.lede { font-size:18px; color:var(--ink-2); }
+section { padding-top:48px; display:grid; gap:18px; }
+section > * { min-width:0; }
+.verdict { background:var(--accent-soft); border:1px solid var(--line); border-radius:12px; padding:22px; display:grid; gap:14px; margin-top:28px; }
+.verdict ol { margin:0; padding-left:22px; display:grid; gap:8px; }
+.verdict li { max-width:74ch; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:14.5px; }
+th,td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:baseline; }
+thead th { font-weight:600; font-size:13px; border-bottom-color:var(--axis); white-space:nowrap; }
+td.num,th.num { text-align:right; font-family:var(--font-data); font-variant-numeric:tabular-nums; font-size:13.5px; white-space:nowrap; }
+.sub { display:block; font-size:12.5px; color:var(--muted); font-weight:400; }
+.parse { font-family:var(--font-data); font-weight:500; }
+.pg { color:var(--p-grey); } .pn { color:var(--p-green); } .pb { color:var(--p-blue); } .pp { color:var(--p-purple); } .po { color:var(--p-orange); }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.stat { padding:14px 12px 14px 0; display:grid; gap:3px; align-content:start; }
+.stat + .stat { padding-left:14px; border-left:1px solid var(--line); }
+.stat .v { font-size:28px; font-weight:600; line-height:1.1; }
+.stat .l { font-size:13.5px; color:var(--ink-2); line-height:1.4; }
+.stat .c { font:400 12.5px/1.4 var(--font-data); color:var(--muted); }
+@media (max-width:760px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr));} .stat:nth-child(3){padding-left:0;border-left:0;} .stat:nth-child(n+3){border-top:1px solid var(--line);} }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; gap:10px; align-content:start; }
+.card-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; align-items:baseline; }
+.card-title { font-weight:600; font-size:15px; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--ink-2); }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.sw { width:12px; height:10px; border-radius:2px; display:inline-block; }
+.sw.them, .fill.them { background:var(--them); } .sw.top, .fill.top { background:var(--top); } .sw.mid, .fill.mid { background:var(--mid); }
+.rows { display:grid; gap:9px; }
+.row { display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; font-size:13.5px; }
+.row .name { color:var(--ink); line-height:1.25; }
+.pair { display:grid; gap:3px; }
+.b { display:grid; grid-template-columns:1fr 52px; gap:8px; align-items:center; }
+.track { height:9px; background:var(--track); border-radius:2px; overflow:hidden; }
+.fill { height:100%; border-radius:2px; min-width:1px; }
+.b .val { font:400 12px/1 var(--font-data); color:var(--ink-2); text-align:right; }
+.note { font-size:13px; color:var(--muted); }
+.cols2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+@media (max-width:760px){ .cols2{grid-template-columns:1fr;} .row{grid-template-columns:112px 1fr;} }
+.todo { border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:16px 18px; display:grid; gap:8px; }
+.todo h3 { font:500 14px/1.4 var(--font-data); text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+.todo ol, ul.plain { margin:0; padding-left:20px; display:grid; gap:6px; }
+.todo li, ul.plain li { max-width:74ch; }
+.yes { color:var(--good); font-weight:600; } .no { color:var(--bad); font-weight:600; }
+.prose { display:grid; gap:12px; }
+.tl { display:grid; gap:4px; }
+.tl-name { font-size:13.5px; font-weight:600; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; }
+.tl-name span { font:400 12.5px/1.4 var(--font-data); color:var(--muted); }
+.tl svg { width:100%; height:auto; display:block; }
+.tl text { font:10px var(--font-data); fill:var(--muted); }
+.k-s { fill:var(--top); } .k-h { fill:var(--mid); } .k-x { fill:var(--muted); } .k-d { fill:var(--bad); }
+.sw.k-s { background:var(--top); } .sw.k-h { background:var(--mid); } .sw.k-x { background:var(--muted); } .sw.k-d { background:var(--bad); }
+.people { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+@media (max-width:760px){ .people{grid-template-columns:1fr;} }
+.person { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:grid; gap:6px; align-content:start; }
+.person .who { display:flex; flex-wrap:wrap; gap:2px 10px; align-items:baseline; }
+.person .who b { font-size:16px; font-weight:600; }
+.person .who span { font:400 12.5px/1.4 var(--font-data); color:var(--muted); }
+.person .line { font:400 12.5px/1.5 var(--font-data); color:var(--ink-2); }
+.person p { font-size:14.5px; line-height:1.5; }
+footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); display:grid; gap:10px; font-size:14px; color:var(--ink-2); }
+footer h2 { font-size:24px; color:var(--ink); }
+.k-p { fill:var(--p-purple); } .k-c { fill:var(--p-green); }
+.sw.k-p { background:var(--p-purple); } .sw.k-c { background:var(--p-green); }
+ol.plain { margin:0; padding-left:22px; display:grid; gap:6px; } ol.plain li { max-width:74ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Log review and guide · Holy Priest · Barrow Deeps, night of Dec 21, 2026</div>
+  <h1>Spuggies goes Holy</h1>
+  <p class="lede">Spuggies-Noblerot swapped from Discipline to Holy for the last three pulls on Sonya Darkhallow and got the kill. This page compares those pulls with the top 100 Holy Priest logs on the same boss, then turns what those logs do into a rotation, a spell rank list and a build for raids and dungeons.</p>
+  <p><a href="https://forever.warcraftlogs.com/reports/RvqpAn1BGtbPXraD?fight=last">Open the report on Warcraft Logs</a> · <a href="../hyjal-summit-dec20-spuggies-review/">Dec 20 Discipline review</a> · <a href="../doublezug-forever-priest/">DoubleZug's priest sheet</a></p>
+</header>
+
+<div class="verdict">
+  <h2>The short version</h2>
+  <ol>
+    <li><strong>Holy worked straight away.</strong> 645 HPS on the kill and 696 on the pull before it, against 556 to 622 on the three Discipline pulls just before. That is a 78 parse on his first logged night in the spec.</li>
+    <li><strong>Prayer of Mending is already top-100 standard.</strong> He cast it every 11.5 seconds; the top 100 manage every 13.2. It did 250 HPS for him and 261 for them. Nothing to fix.</li>
+    <li><strong>The gap is Renew.</strong> He cast 6 a minute for 143 HPS on the kill. The top 100 cast 10 a minute for 231 HPS and keep it on all ten players. This one spell is more than half of his gap to rank 100.</li>
+    <li><strong>He ran dry with potions in his bags.</strong> On the kill he hit zero mana, spent a fifth of the fight under 20% and fired the wand 22 times, with no mana potion and no rune used. Every sampled top-100 priest drank a potion, 23 of 25 drank two, and 19 of 25 added a rune.</li>
+    <li><strong>He pays for shields and barely casts them.</strong> Four talent points make Power Word: Shield cheap and spammable. Top priests with those points cast 5.5 a minute; he cast 2.3, the rate of priests who skip the talents.</li>
+    <li><strong>The build is three points off.</strong> Holy Specialization is at 2 of 5 where 80 of the top 99 have 5 of 5. Twilight Focus is where the points went.</li>
+  </ol>
+</div>
+
+<section id="night">
+  <h2>The night: seven pulls as Discipline, three as Holy</h2>
+  <p>Ten pulls on Sonya Darkhallow with two healers, Spuggies and Smol. Six of the nine wipes ended in the same place: boss near 20%, a little past four minutes, with Shadow Sphere doing the killing. The kill was deathless.</p>
+  <div class="scroll"><table id="pulls"></table></div>
+  <p class="note">Parses on wipes are rough. Pull 4 was logged at 94.6% boss health after 4:29, which looks like a logging quirk rather than a worse pull.</p>
+  <div id="specbars"></div>
+  <p class="note">Same boss, same raid, same night, so this is as fair a Discipline against Holy test as a log gives. Holy averaged 648 HPS over its three pulls and Discipline 599 over its last three, about 8% more. Smol's healing did not drop when Spuggies' rose: the raid total went from 1,042 on those Discipline pulls to 1,102.</p>
+</section>
+
+<section id="vs">
+  <h2>The kill against the top 100</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">645</div><div class="l">HPS on the kill</div><div class="c">rank 100: 756 · rank 50: 793</div></div>
+    <div class="stat"><div class="v">20.3</div><div class="l">healing casts a minute</div><div class="c">top 100: 24.9</div></div>
+    <div class="stat"><div class="v">6.2</div><div class="l">Renews a minute</div><div class="c">top 100: 9.7</div></div>
+    <div class="stat"><div class="v">0</div><div class="l">mana potions and runes</div><div class="c">top 100: 2 potions, 1 to 2 runes</div></div>
+  </div>
+  <p class="note">Top-100 figures are medians of 25 sampled logs, every fourth rank from 1 to 97. Rank 1 is 979 HPS. The kill took 5:08 against a top-100 median of 4:46.</p>
+  <div class="cols2" id="spellbars"></div>
+  <div class="prose">
+    <p><strong>What matches.</strong> Prayer of Mending, Flash Heal and overheal (18.7% against 18.2%) are all level with the top 100. He alternates spells more than they do, which is what Litany of Light wants: 75% of his heals follow a different spell, against 66% for them. Item level is the same too, 62.5 against 62.2.</p>
+    <p><strong>What does not.</strong> Renew is 88 HPS short, Greater Heal 30 and shields 27. He makes some of that back with Prayer of Healing: 6 casts for 71 HPS, at only 17% overheal, where most top priests barely press it.</p>
+    <p><strong>His heals are about a tenth smaller.</strong> Cast for cast, before overheal: Prayer of Mending lands for 944 against 1,045, a rank 9 Renew tick for 390 against 448, Flash Heal for 1,345 against 1,445. Same item level, so this is stats rather than slots: 339 Spirit against 396 (Spiritual Guidance turns Spirit into healing), three missing crit points in Holy Specialization, and whatever elixirs and raid buffs the top logs carry.</p>
+  </div>
+  <div class="scroll"><table id="three"></table></div>
+  <p class="note">His own best pull is the model. Pull 8 had the most Renews, the least wanding and the only potion, and it was 696 HPS.</p>
+</section>
+
+<section>
+  <h2>Second by second</h2>
+  <p>Every cast on three kills of almost the same length. Spuggies on top, then a mid-table top-100 priest, then rank 1, who runs the same 20/31/0 split.</p>
+  <div class="card">
+    <div class="card-head"><div class="card-title">Sonya Darkhallow kills</div>
+      <div class="legend"><span><i class="sw k-s"></i>Prayer of Mending</span><span><i class="sw k-h"></i>Renew</span><span><i class="sw k-p"></i>Shield</span><span><i class="sw k-c"></i>Cast heals</span><span><i class="sw k-d"></i>Wand or damage</span><span><i class="sw k-x"></i>Potion or rune</span></div></div>
+    <div id="tl"></div>
+    <p class="note">Cast heals are Flash Heal, Greater Heal, Heal, Lesser Heal and Prayer of Healing. All three priests switch to Flash Heal for the last minute, when the boss is under 20% and the damage peaks. That is where the night's wipes happened and where Spuggies was on the wand: four shots between 4:34 and 4:50.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Read the Renew row.</strong> Rank 1 has almost no gap in it for five minutes: 13 a minute, 419 HPS from Renew alone. The rank 61 priest wands as much as Spuggies does in the middle of the fight, but fills every other moment with Renew and still has a potion and a rune to spend.</p>
+    <p><strong>Wanding is not the mistake.</strong> Twelve of the 25 sampled priests wand at least once and two fire 25 shots. The wand does not stop Spirit regeneration, so it is a fair way to wait. The mistake is wanding because the mana is gone while two potions and two runes sit unused.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Mana</h2>
+  <div class="prose">
+    <p>Top Holy priests end this fight nearly empty as well. The difference is that they get there after two potions and a rune or two. Going by Classic potion and rune sizes that is around 5,000 extra mana, or about seventeen more rank 9 Renews.</p>
+  </div>
+  <div class="scroll"><table id="mana"></table></div>
+  <p class="note">An Innervate at about the halfway mark is why his mana held at 60%. As Discipline earlier in the night he used one potion on each long pull; on the two last Holy pulls he used none.</p>
+  <div class="todo">
+    <h3>A mana plan for this fight</h3>
+    <ol>
+      <li><strong>First potion the moment 2,000 mana is missing</strong>, around 1:10 in the top logs. The cooldown is two minutes, so an early first potion is what makes the second one possible.</li>
+      <li><strong>Rune between potions</strong>, around 1:40.</li>
+      <li><strong>Second potion as soon as it is ready</strong>, around 3:25, so it lands before the boss reaches 20%.</li>
+      <li><strong>Inner Focus on cooldown</strong>, on Prayer of Healing when the group is hurt and on Greater Heal otherwise.</li>
+      <li><strong>Wand only when nobody needs a Renew.</strong></li>
+    </ol>
+  </div>
+</section>
+
+<section id="rotation">
+  <h2>How to play it: raid</h2>
+  <p>Holy has no fixed rotation. This is the order the top logs and the two guides agree on, with the rate the top 100 actually press each button on Sonya.</p>
+  <div class="scroll"><table id="prio"></table></div>
+  <div class="prose">
+    <p><strong>Before the pull.</strong> Per Method: Prayer of Mending on the main tank two seconds before the pull, and no Renew until the tank has threat. Spuggies' first Prayer of Mending went out at 0:03, earlier than three quarters of the top 100.</p>
+    <p><strong>Litany of Light.</strong> At two points it refunds 10% of a heal's base mana when the heal before it was a different spell. Do not twist the rotation around it. The top 100 alternate on two casts in three, and two Renews in a row on two hurt players is still the right play.</p>
+    <p><strong>Cancel what you do not need.</strong> A cancelled Greater Heal costs nothing and does not interrupt Spirit regeneration (Method). Spuggies already does this: 13 Greater Heals started and 5 landed on pull 8.</p>
+    <p><strong>Dead is not done.</strong> Spirit of Redemption gives a few seconds of free casting. Method's advice is Prayer of Healing, Prayer of Mending and Greater Heal at max rank until it ends.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How to play it: dungeons</h2>
+  <div class="prose">
+    <p>Warcraft Logs has no dungeon rankings on Forever, so this part comes from the guides and the sheet rather than from logs.</p>
+  </div>
+  <ol class="plain" style="list-style:decimal">
+    <li><strong>Prayer of Mending on the tank as the pull lands</strong>, then every time it is ready. In a party of five every bounce stays in the group.</li>
+    <li><strong>Shield and rank 9 Renew on the tank.</strong> With Soul Warding the shield has no cooldown, so it is also the answer when a damage dealer pulls something.</li>
+    <li><strong>Greater Heal 2 as the steady tank heal</strong>, rank 4 when the tank is dropping. Cancel it if the tank is full.</li>
+    <li><strong>Flash Heal 7 for emergencies.</strong> Holy Binding heals you for half of it, which covers most damage you take yourself.</li>
+    <li><strong>Inner Focus and Prayer of Healing</strong> when the whole party is hit.</li>
+    <li><strong>Between heals:</strong> Dispel Magic on enemy buffs, Shadow Word: Pain and the wand. Damage is fine here in a way it is not on a raid boss, because trash rarely needs every global.</li>
+  </ol>
+</section>
+
+<section id="ranks">
+  <h2>Spell ranks</h2>
+  <div class="prose">
+    <p>Forever cuts the healing bonus on any rank learned before level 44, so only the top few ranks of each spell are worth a button. The sheet's math says the lower of those ranks is cheaper per point healed. The logs say the top 100 mostly ignore that and cast the biggest rank, because on a five-minute fight with potions they run out of time before they run out of mana.</p>
+  </div>
+  <div class="scroll"><table id="ranktable"></table></div>
+  <p class="note">"Top 100" counts casts across the 25 sampled kills. Healing per mana is from DoubleZug's sheet at about 880 healing power, as listed on the <a href="../forever-disc-priest-kit/">Disc kit page</a>. Heal sizes in the text are from the logs, before overheal.</p>
+  <div class="prose">
+    <p><strong>Renew 9 is the default.</strong> All 25 sampled priests cast it, 875 times in total. Only 7 cast rank 7 at all. Rank 7 is 20% cheaper per point healed but its tick is 16% smaller (375 against 448 in the top logs), and each Renew costs the same global cooldown. Spuggies cast rank 7 on 9 of his 32 Renews on the kill. That was sensible for someone short on mana. With potions in the plan, cast rank 9 on everyone and keep rank 7 for when the tank is safe and mana is under plan.</p>
+    <p><strong>Greater Heal 4 on the tank, 2 for top-offs.</strong> The top logs cast rank 4 155 times and rank 2 24 times. Spuggies cast rank 2 almost only. Rank 2 is 8% better per mana and 27% smaller (2,187 against 2,980). When the tank is taking the hits that made you start a 2.5 second cast, the bigger one is usually what you wanted.</p>
+    <p><strong>Rank 1 Lesser Heal is a real trick.</strong> 13 of the 25 cast it, a few times a fight. It costs almost nothing and heals almost nothing. The likely reason is Litany of Light, where it would count as a different spell between two Renews, though that is not confirmed. DoubleZug's sheet has a rank 1 Lesser Heal filler line too, just behind its best one. Spuggies' version of this is rank 1 Flash Heal, 2 to 4 casts a pull; only one top priest does that. Lesser Heal 1 is the cheaper button for the same job.</p>
+    <p><strong>Everything else is max rank:</strong> Flash Heal 7, Power Word: Shield 10, Prayer of Healing 4. Nobody in the sample downranks these.</p>
+  </div>
+</section>
+
+<section id="build">
+  <h2>The build</h2>
+  <div class="prose">
+    <p>All 99 readable builds in the top 100 are Prayer of Mending builds with 31 to 35 points in Holy. None take Penance, which needs 21 points in Discipline and so cannot be combined with Prayer of Mending. The only real choice is whether to spend four Discipline points on shields.</p>
+  </div>
+  <div class="scroll"><table id="splits"></table></div>
+  <div class="scroll"><table id="talents"></table></div>
+  <p class="note">Pick rate is the share of the 99 top-100 builds with at least one point; "maxed" is the share with every point. "Most common" is the single most popular exact build, run by 9 of the 99, including ranks 8, 11, 20 and 22.</p>
+  <div class="cols2">
+    <div class="todo">
+      <h3>Raid: 20 / 31 / 0, keep the shields</h3>
+      <ol>
+        <li><strong>Move 3 points from Twilight Focus to Holy Specialization.</strong> 80 of 99 max it; it is crit on every heal, and crits are what put Inspiration on the tank.</li>
+        <li><strong>Finish Litany of Light at 2 of 2</strong> with the fifth point of Spiritual Guidance or a point of Divine Fury. 74 of 99 have both points.</li>
+        <li><strong>Keep Inner Focus.</strong> 68 of 99 take it and he uses it well with Prayer of Healing. The most common build swaps it for the third point of Mental Agility, which is worth it only if he presses more Renews and shields.</li>
+        <li><strong>Then use the shields.</strong> Aim for 5 a minute on this fight.</li>
+      </ol>
+    </div>
+    <div class="todo">
+      <h3>Or: 17 / 34 / 0, no shields</h3>
+      <ol>
+        <li>25 of the top 100 skip Soul Warding and Improved Power Word: Shield and put the points into Holy: Twilight Focus plus the full five in Holy Specialization and Spiritual Guidance.</li>
+        <li>Median HPS is the same either way in the sample: 794 with Soul Warding, 792 without.</li>
+        <li>Pick this if you find you still cast two shields a minute after trying. Method's raid build, 16 / 35 / 0, is the same idea and adds that fewer shields mean less tank threat trouble.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>Twilight Focus.</strong> It gives a 70% chance to ignore cast pushback. 58 of 99 take it, so it is a fair pick, but Spuggies' Holy healing is mostly instant: Prayer of Mending, Renew and shields were 71 of his 104 healing casts on the kill, and pushback never touches those. Holy Specialization helps every one of them.</p>
+    <p><strong>Dungeons: the same 20 / 31 / 0.</strong> There are no dungeon logs to rank builds with, so this is a judgment. Prayer of Mending is at its best in a five-player party, Soul Warding shields are the fastest answer to a bad pull, and one build for both means no respec between a dungeon and a raid. Two alternatives if dungeons become the main thing: Method's 21 / 30 / 0, which gives up Prayer of Mending for Penance and is better at burst tank healing, and the damage build on the <a href="../forever-smite-nova-disc-priest/">Smite Nova page</a> for fast farm groups. A single spare point in Holy Nova (28 of 99 take it even in raids) is the only dungeon tweak worth making to the raid build.</p>
+  </div>
+</section>
+
+<section>
+  <div class="todo">
+    <h3>What to change, biggest first</h3>
+    <ol>
+      <li><strong>More Renew.</strong> Rank 9 on anyone who is not full and does not have one. Ten a minute on Sonya, up from six.</li>
+      <li><strong>Drink.</strong> Two potions and a rune on any fight past three minutes, the first potion early.</li>
+      <li><strong>Shield five times a minute, or respec out of the shield talents.</strong></li>
+      <li><strong>Three points from Twilight Focus into Holy Specialization, and the second point of Litany of Light.</strong></li>
+      <li><strong>Greater Heal 4 when the tank is in trouble</strong>, rank 2 for everything else.</li>
+      <li><strong>More Spirit when gear allows.</strong> It is the stat where he trails the top 100 most, 339 against 396.</li>
+    </ol>
+  </div>
+  <p class="note">Leave Prayer of Mending, Flash Heal use, Prayer of Healing with Inner Focus and cast cancelling exactly as they are. Those were already at top-100 level.</p>
+</section>
+
+<footer>
+  <h2 id="method">How this was measured</h2>
+  <p>Spuggies' numbers are from the report linked at the top: pulls 8, 9 and 10 on Sonya Darkhallow as Holy, pulls 1 to 7 as Discipline. Reference logs were pulled from Warcraft Logs Forever on Dec 22, 2026: the top 100 Holy Priest HPS kills on Sonya Darkhallow, 10-player. Talent figures use all 99 builds the rankings page could show. Casts, healing by spell, ranks, overheal, mana and stats come from every fourth log from rank 1 to 97, 25 in all; two recorded in other languages were matched by spell ID.</p>
+  <p>A "top 100" figure is a median unless a rank is named. Healing includes shield absorbs. Heal sizes are healing plus overheal divided by hits, so they include crits. Top-100 logs are each priest's best kill, so they flatter the reference; rank 100 is the realistic bar. Buff and consumable auras did not read reliably, so potions and runes are counted from casts and elixirs are not compared.</p>
+  <p>Guides: <a href="https://www.method.gg/wow-forever/class-guides/holy-priest/rotation-and-playstyle">Method rotation</a> and <a href="https://www.method.gg/wow-forever/class-guides/holy-priest/talents">Method talents</a> (patch 1.60.1, updated Dec 16, 2026), <a href="https://www.warcrafttavern.com/forever/guides/holy-priest/">Warcraft Tavern</a>, and <a href="https://docs.google.com/spreadsheets/d/19SaCaDQJzhMFL-nIW4ryzFwI53FmsnDvaxRfLbvM-CE/edit">DoubleZug's Forever Priest sheet</a>. Method and the logs disagree in places: Method recommends 16 / 35 / 0 and rank 1 Greater Heal, while the top 100 on this boss mostly run 20 / 31 / 0 and cast rank 4. Where they differ this page follows the logs.</p>
+</footer>
+</div>
+
+<script>
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const pcls = v => v<25?'pg':v<50?'pn':v<75?'pb':v<95?'pp':'po';
+const pc = v => v == null ? '<span class="parse">–</span>' : `<span class="parse ${pcls(v)}">${v}</span>`;
+const fmt = v => (v >= 100 ? Math.round(v).toLocaleString() : (Number.isInteger(v) ? String(v) : v.toFixed(1)));
+const CLS = ['them','top','mid'];
+function bars(title, data, series, note, unit) {
+  const max = Math.max(...data.flatMap(d => d.slice(1).filter(x => x != null))) || 1;
+  const card = h('div','card');
+  card.append(h('div','card-head', `<div class="card-title">${title}</div><div class="legend">${series.map((s,i)=>`<span><i class="sw ${CLS[i]}"></i>${s}</span>`).join('')}</div>`));
+  const rows = h('div','rows');
+  for (const d of data) rows.append(h('div','row', `<div class="name">${d[0]}</div><div class="pair">` + d.slice(1).map((v,i) => v == null ? '' :
+    `<div class="b"><div class="track"><div class="fill ${CLS[i]}" style="width:${v/max*100}%"></div></div><div class="val">${fmt(v)}${unit||''}</div></div>`).join('') + '</div>'));
+  card.append(rows); if (note) card.append(h('p','note',note)); return card;
+}
+const table = (id, head, rows) => { document.getElementById(id).innerHTML = '<thead><tr>' + head.map(c => `<th${c[1]?' class="num"':''}>${c[0]}</th>`).join('') + '</tr></thead><tbody>' +
+  rows.map(r => '<tr>' + r.map((v,i) => i === 0 ? `<th>${v}</th>` : `<td${head[i][1]?' class="num"':''}>${v}</td>`).join('') + '</tr>').join('') + '</tbody>'; };
+
+// [pull, spec, boss health left, length, HPS, parse, deaths, how it ended]
+const PULLS = [
+  [1,"Discipline","47.3%","2:24",334,38,8,"Shadow Barrage. Spuggies died first, 1:32, to Fan of Knives"],
+  [2,"Discipline","22.5%","4:11",505,75,10,"Melee and Shadow Pool"],
+  [3,"Discipline","22.1%","4:29",573,91,10,"Shadow Sphere"],
+  [4,"Discipline","94.6%","4:29",460,97,9,"Melee and Fan of Knives"],
+  [5,"Discipline","20.9%","4:19",622,97,11,"Shadow Sphere"],
+  [6,"Discipline","20.5%","4:15",556,91,10,"Shadow Sphere"],
+  [7,"Discipline","19.4%","4:16",618,100,9,"Shadow Sphere"],
+  [8,"Holy","21.1%","4:44",696,97,11,"Shadow Sphere"],
+  [9,"Holy","16.0%","4:59",604,76,10,"Melee and Shadow Sphere"],
+  [10,"Holy","Kill","5:08",645,78,0,"No deaths"],
+];
+table('pulls', [["Pull"],["Spec"],["Boss health left",1],["Length",1],["His HPS",1],["Parse",1],["Deaths",1],["Ended by"]],
+  PULLS.map(p => [p[0], p[1], p[2]==='Kill'?'<span class="yes">Kill</span>':p[2], p[3], p[4], pc(p[5]), p[6], p[7]]));
+document.getElementById('specbars').append(bars('His HPS on the six long pulls before and after the swap',
+  [["Pull 5",null,622],["Pull 6",null,556],["Pull 7",null,618],["Pull 8",696,null],["Pull 9",604,null],["Pull 10, kill",645,null]], ['Holy','Discipline']));
+
+const SB = document.getElementById('spellbars');
+SB.append(bars('Casts per minute', [["Prayer of Mending",5.3,4.1],["Renew",6.2,9.7],["Flash Heal",4.3,4.3],["Power Word: Shield",2.3,4.5],["Greater Heal",1.0,1.6],["Prayer of Healing",1.2,0.2],["Wand",4.3,0]], ['Spuggies, kill','Top 100']));
+SB.append(bars('Healing per second by spell', [["Prayer of Mending",250,261],["Renew",143,231],["Flash Heal",79,85],["Power Word: Shield",54,81],["Greater Heal",40,70],["Prayer of Healing",71,24],["Holy Binding",8,13]], ['Spuggies, kill','Top 100'], 'Top-100 bars are medians, so they do not add up to total HPS.'));
+
+table('three', [["His Holy pulls"],["HPS",1],["Renews / min",1],["Renew HPS",1],["Seconds between Prayers of Mending",1],["Shields / min",1],["Wand shots",1],["Potions",1],["Time under 20% mana",1]], [
+  ["Pull 8, wipe at 21%",696,"8.5",199,"12.1","2.3",5,1,"6%"],
+  ["Pull 9, wipe at 16%",604,"7.2",184,"12.1","2.2",20,'<span class="no">0</span>',"9%"],
+  ["Pull 10, kill",645,"6.2",143,"11.5","2.3",22,'<span class="no">0</span>',"20%"],
+  ["Top 100, median",794,"9.7",231,"13.2","4.5",0,2,"9%"],
+]);
+
+table('mana', [["On the kill"],["Spuggies",1],["Top 100",1]], [
+  ["Mana a quarter of the way in","70%","67%"],
+  ["Halfway","60%","53%"],
+  ["Three quarters","41%","57%"],
+  ["At the kill","5%","9%"],
+  ["Lowest point","0%","3%"],
+  ["Time under 20% mana","20%","9%"],
+  ["Mana potions",'<span class="no">0</span>',"2"],
+  ["Dark or Demonic Runes",'<span class="no">0</span>',"2 (19 of 25 use one)"],
+  ["Inner Focus","2","14 of 25 use it"],
+  ["Wand shots","22","0 (a quarter fire 6 or more)"],
+]);
+
+table('prio', [["#"],["Do this"],["Why"],["Top 100, per min",1],["Spuggies, kill",1]], [
+  [1,"<strong>Prayer of Mending</strong> on the tank, every time it is ready","Best healing per mana and per cast in the kit. 10 second cooldown.","4.1",'<span class="yes">5.3</span>'],
+  [2,"<strong>Renew 9</strong> on everyone who is hurt and does not have one","The filler. Top priests keep it on all ten players.","9.7",'<span class="no">6.2</span>'],
+  [3,"<strong>Power Word: Shield</strong> on whoever is about to be hit","Instant, and with Soul Warding it has no cooldown and costs 60% less.","5.5 with the talents, 1.6 without",'<span class="no">2.3</span>'],
+  [4,"<strong>Flash Heal 7</strong> for anyone dropping","Holy Binding heals you for half of it.","4.3","4.3"],
+  [5,"<strong>Greater Heal</strong> pre-cast on the tank, cancelled if not needed","Keeps Inspiration up when it crits.","1.6","1.0"],
+  [6,"<strong>Inner Focus, then Prayer of Healing</strong> when the group is hit","A free group heal that does not interrupt Spirit regeneration.","0.2","1.2"],
+  [7,"<strong>Lesser Heal 1 or the wand</strong> when nobody needs anything","Costs next to nothing while mana comes back.","0.6 where used","rank 1 Flash Heal instead"],
+  [8,"<strong>Potion and rune</strong> as soon as the mana is missing","Every one unused is healing not cast.","2 potions, 2 runes a kill",'<span class="no">none</span>'],
+]);
+
+table('ranktable', [["Spell and rank"],["Healing per mana, sheet",1],["Top 100 casts",1],["Priests using it",1],["Spuggies, kill",1],["Verdict"]], [
+  ["Prayer of Mending","13.38",497,"25 of 25",27,"On cooldown"],
+  ["Renew 9","7.82",875,"25",23,"Default Renew"],
+  ["Renew 7","9.36",177,"7",9,"Only when saving mana"],
+  ["Flash Heal 7","4.40",443,"25",20,"Keep. The emergency button"],
+  ["Power Word: Shield 10","2.66 before Soul Warding",648,"24",12,"Keep. No lower rank is used"],
+  ["Greater Heal 4","6.29",155,"17",1,"Tank heal"],
+  ["Greater Heal 2","6.78",24,"6",4,"Top-offs"],
+  ["Greater Heal 1","6.76",36,"4",0,"Method's pick. Rare in the logs"],
+  ["Prayer of Healing 4","5.53",58,"14",6,"With Inner Focus"],
+  ["Heal 4","5.73, estimated",38,"8",0,"Optional small cast heal"],
+  ["Lesser Heal 1","–",83,"13",0,"Cheap filler between Renews"],
+  ["Flash Heal 1","–",2,"1",2,"Swap for Lesser Heal 1"],
+]);
+
+table('splits', [["Split, Discipline / Holy"],["Top 100 builds",1],["What it is"]], [
+  ["20 / 31 / 0",47,"Soul Warding and Improved Power Word: Shield, minimum Holy for Prayer of Mending. <strong>Spuggies runs this.</strong>"],
+  ["17 / 34 / 0",25,"No shield talents. The points go to Holy."],
+  ["19 / 32 / 0",16,"In between: usually Soul Warding without all of Mental Agility or Inner Focus."],
+  ["18 / 33 / 0",9,"In between. Warcraft Tavern's guide build."],
+  ["16 / 35 / 0",2,"Method's raid build."],
+]);
+
+// [tree, talent, max, his, suggested, most common, take, full]
+const TAL = [
+  ["Discipline","Twin Disciplines",5,5,5,5,99,99],["Discipline","Mental Strength",5,5,5,5,99,97],["Discipline","Meditation",3,3,3,3,99,99],
+  ["Discipline","Mental Agility",3,2,2,3,91,59],["Discipline","Improved Power Word: Shield",3,3,3,3,72,66],["Discipline","Soul Warding",1,1,1,1,65,65],["Discipline","Inner Focus",1,1,1,0,68,68],
+  ["Holy","Improved Renew",3,3,3,3,97,97],["Holy","Holy Specialization",5,2,5,5,99,80],["Holy","Twilight Focus",3,3,0,0,58,47],["Holy","Divine Fury",5,5,5,5,83,79],
+  ["Holy","Inspiration",3,3,3,3,88,85],["Holy","Holy Binding",1,1,1,1,95,95],["Holy","Improved Healing",3,3,3,3,98,98],["Holy","Litany of Light",2,1,2,2,96,74],
+  ["Holy","Spiritual Guidance",5,5,4,4,99,77],["Holy","Spirit of Redemption",1,1,1,1,99,99],["Holy","Spiritual Healing",3,3,3,3,99,99],["Holy","Prayer of Mending",1,1,1,1,99,99],
+  ["Holy","Holy Nova",1,0,0,0,28,28],["Holy","Holy Reach",2,0,0,0,20,11],
+];
+const pct = n => Math.round(n/99*100) + '%';
+table('talents', [["Talent"],["Tree"],["Spuggies",1],["Suggested",1],["Most common",1],["Pick rate",1],["Maxed",1]],
+  TAL.map(t => [t[1], t[0], `${t[3]} / ${t[2]}`, t[4]===t[3] ? `${t[4]} / ${t[2]}` : `<span class="no">${t[4]} / ${t[2]}</span>`, `${t[5]} / ${t[2]}`, pct(t[6]), pct(t[7])]));
+
+// Cast timelines. Letter = kind, number = seconds into the pull.
+// M Prayer of Mending · R Renew · S shield · F Flash Heal · G Greater Heal · H Prayer of Healing · L Lesser Heal or Heal · W wand · D damage · P potion or rune · I Inner Focus
+const TL = { dur:308, rows:[
+  ["Spuggies","645 HPS · 5:08 kill · 20/31/0",308,"D1 M3 W4 W6 W8 R9 G14 M14 W17 F21 S23 R25 M26 R28 R29 W31 W33 G37 M37 F42 R43 M50 R52 R54 R55 R57 M60 R67 I70 H73 M74 R75 R77 W79 W81 R82 M84 R86 S87 W89 R91 R92 F95 M95 W97 W99 W101 W102 W104 R106 M108 R112 S115 S117 S118 M120 S123 F126 F128 H132 M134 F138 S139 R140 F143 M144 H148 H152 M155 R156 F159 R160 R163 M165 W167 F171 F172 F174 M175 R177 W179 R183 M192 R195 M202 R204 R207 R208 W210 W213 M214 R215 R217 H222 S222 S224 M225 F230 S230 S231 F235 F236 M236 S238 F241 F242 F244 F245 F247 M247 G251 F253 I254 H257 M258 G266 M269 W274 W276 F280 W282 M283 F287 W290 M293 G301 M303 R304 R306"],
+  ["Rank 61 priest","777 HPS · 5:09 kill · 18/33/0",309,"W2 W8 W10 W12 W13 F16 R16 L19 R21 M22 W25 W27 W29 L31 L36 M36 R38 R42 R48 M49 R51 R52 R54 R56 R58 R60 R62 M66 R69 P70 R70 R72 F79 G83 M84 R89 R90 R92 G98 I98 G101 F104 M104 R106 W109 R117 M118 R121 R123 R124 R126 M129 R134 R137 W140 W142 W143 W145 W147 M148 R149 R151 R152 R154 S156 G160 M160 W163 W165 W166 W168 W170 R172 R174 R176 R179 R181 R183 R186 R187 R191 M195 R198 L201 S203 L207 M207 P208 R209 R210 G214 S218 R220 M221 G226 R227 R229 F232 M232 F235 F237 R237 F240 F241 M243 S244 F247 F249 R249 G253 M253 F256 F258 R258 F261 F262 F265 S265 F268 F270 F271 F273 F274 F276 F278 M278 R279 S281 F284 F285 F287 S287 M288 R290 F293 F294 I296 F299 F301 M301 G306 G308"],
+  ["Rank 1 priest","979 HPS · 5:06 kill · 20/31/0",306,"R4 S6 S11 M14 R20 R22 M25 S27 R32 R34 S37 R45 R47 M48 R50 R52 R53 R55 R56 S58 M59 S61 R63 R66 R68 R69 R71 P72 R74 R78 S84 F87 F89 R89 M91 S94 F98 F100 R100 P101 F103 F105 R106 R109 S110 R114 R121 M123 R124 R126 R127 R129 R130 S132 S133 S135 M136 F139 R140 R142 R143 R145 R147 F155 R155 F159 R162 M164 R165 R167 S171 R175 R178 M180 R182 R183 R185 R186 R188 R190 M191 R193 S194 R196 R198 R200 M202 R204 P205 R206 R207 R209 R210 R212 R213 M215 R216 S218 R219 R221 F225 M225 P226 F228 S228 F231 F233 M235 F238 S238 F241 R241 F244 F245 F247 F249 M249 S251 F254 F255 F257 S257 F260 R260 M261 F264 F266 F268 F269 S269 R271 R273 R274 R278 M280 R282 S283 S285 F288 F289 S289 F293 M293 F296 F297 F299 F300 F302 F303 F305"],
+]};
+const LANE = { M:0, R:1, S:2, F:3, G:3, H:3, L:3, W:4, D:4, P:5 };
+const LCLS = ['k-s','k-h','k-p','k-c','k-d','k-x'];
+const LNAME = ['Mending','Renew','Shield','Casts','Wand','Potion'];
+function timeline(root, t) {
+  const W = 900, L = 54, lh = 12, gap = 3, n = LNAME.length, H = n*(lh+gap) + 16;
+  const x = s => L + s / t.dur * (W - L - 4);
+  for (const [name, meta, dur, str] of t.rows) {
+    const wrap = h('div','tl');
+    wrap.append(h('div','tl-name', `${name}<span>${meta}</span>`));
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cast timeline for ${name}">`;
+    for (let i = 0; i < n; i++) svg += `<rect x="${L}" y="${i*(lh+gap)}" width="${x(dur)-L}" height="${lh}" fill="var(--track)" rx="2"/><text x="0" y="${i*(lh+gap)+10}">${LNAME[i]}</text>`;
+    for (const tok of str.split(' ')) { const ln = LANE[tok[0]]; if (ln == null) continue; const s = +tok.slice(1);
+      svg += `<rect class="${LCLS[ln]}" x="${x(s).toFixed(1)}" y="${ln*(lh+gap)}" width="${Math.max(2,(x(ln===5?2.5:1.1)-x(0))).toFixed(1)}" height="${lh}"/>`; }
+    for (let s = 0; s <= dur; s += 60) svg += `<text x="${x(s)}" y="${H-2}" text-anchor="${s?'middle':'start'}">${s/60}:00</text>`;
+    svg += '</svg>'; wrap.insertAdjacentHTML('beforeend', svg); root.append(wrap);
+  }
+}
+timeline(document.getElementById('tl'), TL);
+
+</script>
+</body>
+</html>
