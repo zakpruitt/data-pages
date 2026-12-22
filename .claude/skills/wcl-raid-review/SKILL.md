@@ -129,6 +129,23 @@ Mutilate / Mutilated Gash.
   a 2.5s pause. Results come back whole when returned as an array of strings under 1000 characters each.
 - The Claude extension is in Chrome's "Profile 1": start Chrome with `--profile-directory="Profile 1"`.
 
+**The Barrow Deeps (Warcraft Logs Forever, report zone 3052, rankings zone 3003, 10-player)**, Dec 21 2026,
+`sonya-darkhallow-dec21-holy-priest-review`:
+- Sonya Darkhallow (boss 3490): 9 wipes then a deathless kill in 5:08. Six wipes ended near 20% boss health
+  at about 4:10 to 5:00 with Shadow Sphere killing blows.
+- Spuggies swapped Discipline to Holy (20/31/0) for pulls 8 to 10. Holy baseline on the kill: 645 HPS, parse 78,
+  Prayer of Mending every 11.5s (top 100: 13.2s), Renew 6.2 a minute (9.7), shields 2.3 a minute (4.5),
+  no potion or rune (2 and 2), 22 wand shots, Holy Specialization 2/5. Top 100 Holy: rank 100 is 756 HPS, rank 1 is 979.
+- Rankings table for a zone other than 3002 uses the rankings zone id, not the report's zoneID:
+  `/zone/rankings/table/3003/hps/3490/3/10/1/Priest/Holy/0/0/0/0/0/?page=1`. Its HTML also holds every row's
+  talent build (`selectedNodes`, ability ids). A per-player `summary` page (source id in the slot after the end
+  time) embeds the blueprint that maps those ids to talent names, plus stats and gear.
+- Cast events carry `ability.guid`, which gives the spell rank (Renew 9 is 10929, Renew 7 is 10927, and so on).
+- Buffs: `/reports/auras/<code>/<fight>/<start>/<end>/buffs/0/<source>/0/0/0/source/0/-1.0.-1.-1/0/Any/Any/0`.
+  The result mixed in other players' buffs, so do not compare consumables from it.
+- `setTimeout` pauses are fine while the tab is visible; a single javascript_tool call times out after 45s,
+  so run long loops in the background and poll.
+
 Present mechanic notes from guides as "per Method" etc., and point out where sources disagree.
 Link the guides in the page's method section.
 
