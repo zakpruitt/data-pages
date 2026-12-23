@@ -146,6 +146,21 @@ Mutilate / Mutilated Gash.
 - `setTimeout` pauses are fine while the tab is visible; a single javascript_tool call times out after 45s,
   so run long loops in the background and poll.
 
+**Hyjal Summit and Barrow Deeps full clear, Dec 22 2026**, `spuggies-dec22-top100-review` (report 8MDGmVng6b1jCkNT):
+- Spuggies was top healer on all 21 pulls. Holy on Onyxia, Hyjal bosses 1 to 4 and Barrow Deeps; Discipline on Hyjal 5 to 10.
+  Healing parses 39 to 98 (median 86.5), damage parses 95 to 99. Top 100 for healing on 2 of 18 kills (Tracker Stillwind
+  rank 47, Ala'ro rank 85), top 100 for damage on 10 of 18.
+- Raid-damage test: his HPS = raid healing per second x his share. Sample 10 top-100 logs per boss for raid total and the
+  priest's share; "ceiling" = this raid's total x top share. Ceiling under rank 100 on 12 of 18 kills (raid-capped); on
+  Gharalis, Kathris, Time-Lost Battalion and Chillhowl the healing was there. Raid healing was 80% of the top median.
+- Baselines: 5.3 damage casts a minute (top 100: 0), Holy Renew 6 to 8 a minute in Hyjal (top 11 to 22), Discipline
+  shields about 18 a minute (top 22 to 26), potions on 4 of 18 kills, no runes. Well of Sorrow is a Prayer of Healing
+  fight (top 18 casts a minute); Kathris as Holy is a shield fight (top 10 a minute).
+- About 650 requests at roughly 0.85 a second (0.9s pause after each) drew no 429. Report hash route in the user's link
+  (`?view=rankings`) is fine to load helpers on. About 10% of top logs are German, Korean, Spanish or Russian: map spell
+  names before taking medians. `Dark Sacrifice` is a separate cast from Dark and Demonic Rune, do not count it as a rune.
+- 40-player Onyxia rankings zone id is still unknown.
+
 Present mechanic notes from guides as "per Method" etc., and point out where sources disagree.
 Link the guides in the page's method section.
 
