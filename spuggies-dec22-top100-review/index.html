@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="Warcraft Logs review of Spuggies-Noblerot&#x27;s 18 Hyjal Summit and Barrow Deeps kills on Dec 22, 2026 against the top 100 Holy and Discipline priests: how much of the healing gap is raid damage and how much is play.">
+<meta name="created" content="2026-12-23">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Spuggies against the top 100: Dec 22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg:#f4f4f7; --surface:#fdfdfe; --ink:#17161f; --ink-2:#474656; --muted:#666575; --line:#e2e1ea; --axis:#c4c3cf;
+  --them:#c2410c; --top:#3b5bdb; --mid:#0f8a7e; --accent:#3b5bdb; --accent-soft:#eef1fd; --bad:#b42f2f; --good:#0f6b0f; --warn:#8a5a00; --track:#ebeaf3;
+  --p-grey:#6b6b78; --p-green:#16803c; --p-blue:#1d5fd1; --p-purple:#8a3fd1; --p-orange:#c2570c;
+  --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#101015; --surface:#17171e; --ink:#f0f0f5; --ink-2:#c3c3cf; --muted:#9a9aaa; --line:#2a2a34; --axis:#3d3d48;
+    --them:#f08a4b; --top:#8ea2f5; --mid:#4fc9bb; --accent:#8ea2f5; --accent-soft:#1c2036; --bad:#f08080; --good:#4fcf6f; --warn:#e0b050; --track:#23232d;
+    --p-grey:#a0a0ad; --p-green:#4fcf6f; --p-blue:#6ea0ff; --p-purple:#c08cff; --p-orange:#f0a04b; color-scheme:dark; }
+}
+* { box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font:16px/1.6 var(--font-body); margin:0; padding-inline:16px; }
+.wrap { max-width:940px; margin:0 auto; padding-block:40px 72px; }
+a { color:var(--accent); text-underline-offset:2px; }
+p { margin:0; max-width:70ch; }
+strong { font-weight:600; }
+.eyebrow { font:500 12px/1.4 var(--font-data); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+h1,h2 { font-family:var(--font-display); font-weight:700; text-transform:uppercase; letter-spacing:.01em; margin:0; line-height:1.02; text-wrap:balance; }
+h1 { font-size:clamp(40px,7vw,60px); }
+h2 { font-size:clamp(28px,4.4vw,36px); }
+h3 { font-size:17px; margin:0; font-weight:600; }
+header.top { display:grid; gap:14px; padding-bottom:28px; border-bottom:1px solid var(--line); }
+.lede { font-size:18px; color:var(--ink-2); }
+section { padding-top:48px; display:grid; gap:18px; }
+section > * { min-width:0; }
+.verdict { background:var(--accent-soft); border:1px solid var(--line); border-radius:12px; padding:22px; display:grid; gap:14px; margin-top:28px; }
+.verdict ol { margin:0; padding-left:22px; display:grid; gap:8px; }
+.verdict li { max-width:74ch; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:14.5px; }
+th,td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:baseline; }
+thead th { font-weight:600; font-size:13px; border-bottom-color:var(--axis); vertical-align:bottom; }
+tbody th { font-weight:500; }
+td.num,th.num { text-align:right; font-family:var(--font-data); font-variant-numeric:tabular-nums; font-size:13.5px; white-space:nowrap; }
+thead th.num { font-family:var(--font-body); white-space:normal; }
+.sub { display:block; font-size:12.5px; color:var(--muted); font-weight:400; }
+.parse { font-family:var(--font-data); font-weight:500; }
+.pg { color:var(--p-grey); } .pn { color:var(--p-green); } .pb { color:var(--p-blue); } .pp { color:var(--p-purple); } .po { color:var(--p-orange); }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.stat { padding:14px 12px 14px 0; display:grid; gap:3px; align-content:start; }
+.stat + .stat { padding-left:14px; border-left:1px solid var(--line); }
+.stat .v { font-size:28px; font-weight:600; line-height:1.1; }
+.stat .l { font-size:13.5px; color:var(--ink-2); line-height:1.4; }
+.stat .c { font:400 12.5px/1.4 var(--font-data); color:var(--muted); }
+@media (max-width:760px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr));} .stat:nth-child(3){padding-left:0;border-left:0;} .stat:nth-child(n+3){border-top:1px solid var(--line);} }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; gap:10px; align-content:start; }
+.card-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; align-items:baseline; }
+.card-title { font-weight:600; font-size:15px; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--ink-2); }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.sw { width:12px; height:10px; border-radius:2px; display:inline-block; }
+.sw.them, .fill.them { background:var(--them); } .sw.top, .fill.top { background:var(--top); }
+.rows { display:grid; gap:9px; }
+.row { display:grid; grid-template-columns:170px 1fr; gap:10px; align-items:center; font-size:13.5px; }
+.row .name { color:var(--ink); line-height:1.25; }
+.row .name small { color:var(--muted); font:400 11.5px var(--font-data); }
+.pair { display:grid; gap:3px; }
+.b { display:grid; grid-template-columns:1fr 52px; gap:8px; align-items:center; }
+.track { height:9px; background:var(--track); border-radius:2px; overflow:hidden; }
+.fill { height:100%; border-radius:2px; min-width:1px; }
+.b .val { font:400 12px/1 var(--font-data); color:var(--ink-2); text-align:right; }
+.note { font-size:13px; color:var(--muted); }
+.cols2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+@media (max-width:760px){ .cols2{grid-template-columns:1fr;} .row{grid-template-columns:118px 1fr;} }
+.todo { border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:16px 18px; display:grid; gap:8px; }
+.todo h3 { font:500 14px/1.4 var(--font-data); text-transform:uppercase; letter-spacing:.06em; color:var(--accent); }
+.todo ol { margin:0; padding-left:20px; display:grid; gap:6px; }
+.todo li { max-width:74ch; }
+.yes { color:var(--good); font-weight:600; } .no { color:var(--bad); font-weight:600; } .warn { color:var(--warn); font-weight:600; }
+.prose { display:grid; gap:12px; }
+footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); display:grid; gap:10px; font-size:14px; color:var(--ink-2); }
+footer h2 { font-size:24px; color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Log review · Holy and Discipline Priest · Hyjal Summit and Barrow Deeps, Dec 22, 2026</div>
+  <h1>Spuggies against the top 100</h1>
+  <p class="lede">Spuggies-Noblerot was the top healer on every pull of the night and parsed 95 or higher for damage on every kill. His healing parses ran from 39 to 98. This page checks each of the 18 Hyjal Summit and Barrow Deeps kills against the top 100 priests of his spec to see how much of the gap is his play and how much is a raid that takes little damage.</p>
+  <p><a href="https://forever.warcraftlogs.com/reports/8MDGmVng6b1jCkNT">Open the report on Warcraft Logs</a> · <a href="../sonya-darkhallow-dec21-holy-priest-review/">Dec 21 Holy review</a> · <a href="../hyjal-summit-dec20-spuggies-review/">Dec 20 Discipline review</a></p>
+</header>
+
+<div class="verdict">
+  <h2>The short version</h2>
+  <ol>
+    <li><strong>Mostly it is a raid damage thing.</strong> On 16 of 18 kills this raid needed less healing than the typical top-100 raid, 20% less at the median and about 45% less on Bandalar and Old Gloomlurker, where he parsed 39. Kills were also faster than the top-100 median on 15 of 18.</li>
+    <li><strong>On 12 kills a top-100 healing rank was out of reach.</strong> Even with the share of raid healing a top-100 priest takes, the healing this raid needed would not have reached rank 100.</li>
+    <li><strong>On 2 kills he is already there:</strong> rank 47 on Tracker Stillwind and rank 85 on The Restoration of Ala'ro, both as Discipline.</li>
+    <li><strong>On 4 kills it was on him:</strong> Gharalis, Kathris, Time-Lost Battalion and Chillhowl had enough damage to rank. Those are the fights to play for a healing parse.</li>
+    <li><strong>The trade he is making is damage for healing.</strong> He casts 5 damage spells a minute where top-100 healing priests cast none. That buys a top-100 damage rank on 10 of 18 kills, and he lands up to 10 fewer healing casts a minute than they do.</li>
+    <li><strong>What to fix when he wants the healing parse:</strong> as Holy, about twice the Renews; as Discipline, about six more shields a minute; on Well of Sorrow, Prayer of Healing spam. And use runes, which he never pressed all night.</li>
+  </ol>
+</div>
+
+<section>
+  <h2>The night in four numbers</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">21 of 21</div><div class="l">pulls as the top healer</div><div class="c">median healing parse on 18 kills: 86.5</div></div>
+    <div class="stat"><div class="v">2 of 18</div><div class="l">kills inside the top 100 for healing</div><div class="c">10 of 18 inside the top 100 for damage</div></div>
+    <div class="stat"><div class="v">80%</div><div class="l">of a top-100 raid's healing, at the median</div><div class="c">below the top median on 16 of 18 kills</div></div>
+    <div class="stat"><div class="v">5.3</div><div class="l">damage casts a minute, median</div><div class="c">top 100: none on 14 of 18 bosses</div></div>
+  </div>
+  <p class="note">He played Holy on Onyxia, the first four Hyjal bosses and all of Barrow Deeps, and Discipline on the last six Hyjal bosses. Onyxia (316 HPS, healing parse 88, damage parse 99) is left out below because the 40-player rankings were not pulled. The three wipes are left out too: Kathris at 16%, a 17-second Priestess pull he was not in, and Umbrinoth at 83%.</p>
+</section>
+
+<section id="raid">
+  <h2>Is it the raid?</h2>
+  <div class="prose">
+    <p>A healer's HPS is the healing the raid needed multiplied by the share of it that healer took. So each kill is checked two ways: how much healing this raid did in total against the top-100 raids, and what share Spuggies took against what the top-100 priest took in their raid.</p>
+    <p>The "ceiling" column is the test. It is this raid's total healing multiplied by the top-100 priest's share. If the ceiling is still under rank 100, playing exactly like a top-100 priest would not have ranked on that kill.</p>
+  </div>
+  <div class="scroll"><table id="main"></table></div>
+  <p class="note">Raid healing is every player's healing and absorbs per second. Top-100 figures are medians of 10 sampled logs per boss. Share is his part of all raid healing. The ceiling treats share and raid damage as separate things, which is a simplification: with less damage around, other healers reach targets first and share gets harder to win.</p>
+  <div id="raidbars"></div>
+  <div class="prose">
+    <p><strong>Why the raid needs less healing.</strong> Two things show in the logs. Kills are short: Bandalar took 2:31 against a top-100 median of 3:14, Amethrax 2:22 against 3:20. And on eight bosses this raid's total healing was lower than every one of the ten sampled top-100 raids. Top healing logs come from raids that take a lot of damage for a long time. A clean, fast kill is the better raid and the worse parse.</p>
+    <p><strong>Where share is also short.</strong> He holds 24 to 29% of raid healing in the 20-player raid where top priests hold 24 to 42%, and 50 to 64% in the 10-player raid where they hold 57 to 69%. On Del'lynar, Torment and Sonya he already takes a bigger share than the top-100 median, and still misses rank 100 because the raid total is too low.</p>
+  </div>
+</section>
+
+<section id="trade">
+  <h2>The trade: damage for healing</h2>
+  <div class="prose">
+    <p>Top-100 healing priests do not cast damage spells. In the sampled logs the median is zero damage casts on 14 of 18 bosses. Spuggies casts Shadow Word: Pain, Mind Blast, Smite, Shadow Word: Death and the wand between 1.6 and 11.4 times a minute. Each one is a global cooldown that is not a heal.</p>
+  </div>
+  <div class="cols2" id="tradebars"></div>
+  <div class="scroll"><table id="dmg"></table></div>
+  <div class="prose">
+    <p><strong>It pays off as damage.</strong> His damage would rank inside the top 100 for his spec on 10 of 18 kills, including all six Discipline kills, with a best of rank 16 on The Restoration of Ala'ro. That is where the 95 to 99 damage parses come from.</p>
+    <p><strong>It costs healing only where there was healing to do.</strong> On the raid-capped kills his overheal is already far above the top 100 (47% against 14% on Bandalar), so swapping damage for heals there would mostly add overheal. Damage was the right call on those. On the four kills below, the healing was available.</p>
+  </div>
+  <div class="scroll"><table id="four"></table></div>
+  <p class="note">"With damage casts as heals" is an estimate: his HPS per healing cast on that kill, multiplied by his damage casts. It assumes each extra heal lands as well as his average one, so treat it as an upper bound.</p>
+</section>
+
+<section id="spells">
+  <h2>What the top 100 press instead</h2>
+  <div class="cols2" id="spellbars"></div>
+  <div class="prose">
+    <p><strong>Holy: Renew is still the gap.</strong> On the four Holy kills in Hyjal he cast 6 to 8 Renews a minute. The top 100 cast 11 to 22. On Gharalis, his best Holy parse of the raid, top priests got 606 HPS from Renew alone against his 150. Prayer of Mending is level with them on every boss, as it was on Dec 21.</p>
+    <p><strong>Kathris is a shield fight.</strong> Top Holy priests cast 10 shields a minute there for 185 HPS. He cast 1.7 for 44, and spent the casts on Flash Heal instead (8.2 a minute against 2.8).</p>
+    <p><strong>Well of Sorrow is a Prayer of Healing fight.</strong> Top priests cast 18 a minute for 930 HPS, well over half their total. He cast 4 a minute for 267 HPS and filled with 15 Renews a minute. This is the one Barrow Deeps boss where a different button, not more casts, is the answer.</p>
+    <p><strong>Discipline: Penance matches, shields do not.</strong> Penance is level on all six kills. Shields are 17 to 20 a minute against 22 to 26 on four of the six kills; on Ancient of Decay and Ala'ro he is close or ahead. That is the same finding as Dec 20, but the gap is far smaller now: 8 shields a minute then, about 18 now.</p>
+    <p><strong>Overheal.</strong> Higher than the top 100 on 16 of 18 kills. Some of that is the raid (little damage, four healers), but Flash Heal is where it shows most: he casts more Flash Heals than the top 100 on 16 of 18 kills, on targets that Renew and Prayer of Mending would have covered.</p>
+  </div>
+</section>
+
+<section id="mana">
+  <h2>Potions and runes</h2>
+  <div class="prose">
+    <p>He drank a mana potion on 4 of 18 kills and never used a Dark or Demonic Rune. The top-100 median is one potion on 10 bosses and two on four, plus a rune on 8 of 18. These are two to four minute fights, so mana is less of a wall than it was on Sonya, but the wand tells the story: he fired it on 15 of 18 kills, up to 5 shots a minute on Amethrax, where top priests fire none.</p>
+  </div>
+  <div class="scroll"><table id="cons"></table></div>
+</section>
+
+<section>
+  <div class="todo">
+    <h3>What to change, biggest first</h3>
+    <ol>
+      <li><strong>Pick the parse per boss.</strong> On short, low-damage kills keep doing damage; a healing rank is not available there. On Gharalis, Kathris, Time-Lost Battalion and Chillhowl, drop the damage spells and heal.</li>
+      <li><strong>Holy: Renew on everyone who is hurt.</strong> 12 to 16 a minute on the Hyjal bosses, up from 7.</li>
+      <li><strong>Well of Sorrow: Prayer of Healing on repeat.</strong> 18 a minute is the top-100 rate.</li>
+      <li><strong>Kathris as Holy: shields.</strong> 10 a minute, in place of most of the Flash Heals.</li>
+      <li><strong>Discipline: six more shields a minute</strong> on Time-Lost Battalion, Sylvestris and Tracker Stillwind.</li>
+      <li><strong>Rune and potion on every fight past two minutes</strong>, and no wand while either is ready.</li>
+    </ol>
+  </div>
+  <p class="note">Leave Prayer of Mending and Penance as they are. Both are at top-100 rates on every boss.</p>
+</section>
+
+<footer>
+  <h2 id="method">How this was measured</h2>
+  <p>Spuggies' numbers are from the report linked at the top, logged Dec 22, 2026: 10 Hyjal Summit kills (20-player) and 8 Barrow Deeps kills (10-player). Reference logs were pulled from Warcraft Logs Forever on Dec 23, 2026: the top 100 priest kills by HPS on each boss, Holy or Discipline to match the spec he played, and the same lists by DPS for the damage ranks.</p>
+  <p>Rank 1, 50 and 100 HPS and kill times use all 100 logs. Raid healing, healer share and healer count come from 10 sampled logs per boss (ranks 1, 11, 21 and so on). Casts, healing by spell and overheal come from 5 of those per boss (ranks 1, 21, 41, 61, 81), 90 logs in all. Ten were recorded in German, Korean, Spanish or Russian; their healing spells were matched by name, and their damage casts and consumables were left out of the medians.</p>
+  <p>A "top 100" figure is a median unless a rank is named. Healing includes shield absorbs. Damage casts are Shadow Word: Pain, Mind Blast, Smite, Shadow Word: Death, Holy Fire, Devouring Plague and wand shots. Parses are his rank among all logged priests of the spec, which is why a 95 parse can still sit outside the top 100. Top-100 logs are each priest's best kill, so they flatter the reference. Five sampled logs per boss is a small sample; read single-boss spell figures as a guide.</p>
+</footer>
+</div>
+
+<script>
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const pcls = v => v<25?'pg':v<50?'pn':v<75?'pb':v<95?'pp':'po';
+const pc = v => `<span class="parse ${pcls(v)}">${v}</span>`;
+const fmt = v => (v >= 100 ? Math.round(v).toLocaleString() : (Number.isInteger(v) ? String(v) : v.toFixed(1)));
+const CLS = ['them','top'];
+function bars(title, data, series, note, unit) {
+  const max = Math.max(...data.flatMap(d => d.slice(1).filter(x => x != null))) || 1;
+  const card = h('div','card');
+  card.append(h('div','card-head', `<div class="card-title">${title}</div><div class="legend">${series.map((s,i)=>`<span><i class="sw ${CLS[i]}"></i>${s}</span>`).join('')}</div>`));
+  const rows = h('div','rows');
+  for (const d of data) rows.append(h('div','row', `<div class="name">${d[0]}</div><div class="pair">` + d.slice(1).map((v,i) => v == null ? '' :
+    `<div class="b"><div class="track"><div class="fill ${CLS[i]}" style="width:${v/max*100}%"></div></div><div class="val">${fmt(v)}${unit||''}</div></div>`).join('') + '</div>'));
+  card.append(rows); if (note) card.append(h('p','note',note)); return card;
+}
+const table = (id, head, rows) => { document.getElementById(id).innerHTML = '<thead><tr>' + head.map(c => `<th${c[1]?' class="num"':''}>${c[0]}</th>`).join('') + '</tr></thead><tbody>' +
+  rows.map(r => '<tr>' + r.map((v,i) => i === 0 ? `<th>${v}</th>` : `<td${head[i][1]?' class="num"':''}>${v}</td>`).join('') + '</tr>').join('') + '</tbody>'; };
+
+// One row per kill. Columns:
+// 0 fight id, 1 boss, 2 spec, 3 raid size, 4 kill seconds, 5 top-100 median kill seconds, 6 healing parse, 7 damage parse,
+// 8 his HPS, 9 rank 100 HPS, 10 rank 50 HPS, 11 rank 1 HPS, 12 raid healing/s, 13 top raid healing/s (median), 14 top raid healing/s (lowest sampled),
+// 15 his share %, 16 top share %, 17 healers, 18 top healers, 19 his damage casts/min, 20 top, 21 his healing casts/min, 22 top,
+// 23 his overheal %, 24 top, 25 his DPS, 26 rank 100 DPS, 27 rank 1 DPS, 28 his DPS rank (101 = outside), 29 Renew/min, 30 top,
+// 31 shields/min, 32 top, 33 Prayer of Healing/min, 34 top, 35 Flash Heal/min, 36 top, 37 potions, 38 top, 39 runes, 40 top, 41 wand shots/min
+const D = [
+[5,"Bandalar, Summit Guardian","H",20,151,194,39,99,468,1001,1043,1405,1639,3022,2744,29,35,4,4,9.1,0,22.6,30.1,47,14,85,126,639,101,6.3,16.1,4.4,0.7,0.4,1.1,5.2,2.1,0,2,0,1,2.4],
+[10,"Old Gloomlurker","H",20,168,155,39,99,512,1066,1118,1291,2034,3670,3015,25,31,4,4,7.8,0,20.3,30.1,44,14,63,75,522,101,7.5,11.1,1.4,2.1,1.1,3.9,5.3,0.8,1,0.5,0,0.5,3.6],
+[16,"Gharalis the Abyssal","H",20,175,179,95,96,841,1007,1056,1308,2983,3104,2730,28,35,4,4,3.4,0.3,23,29.3,20,14,40,83,463,101,6.9,21.5,3.1,1.9,2.7,0.7,4.8,1.2,0,1,0,0,0.7],
+[20,"Kathris the Haunted","H",20,177,182,90,95,568,773,818,1118,2015,1928,1263,28,42,4,3,4.8,0,24.1,30.9,43,25,51,128,566,101,6.8,16.1,1.7,10,1.4,0.9,8.2,2.8,0,1,0,0.5,0.7],
+[26,"Ancient of Decay","D",20,115,139,69,96,284,429,463,671,1002,1507,1236,28,29,4,4,1.6,0,27.2,29.8,39,26,43,38,450,77,1,1.9,14.1,17.8,0,0,2.1,1.8,0,0.5,0,0.5,0.5],
+[31,"Time-Lost Battalion","D",20,200,203,85,98,502,585,622,803,2071,2185,1782,24,30,4,4,3.9,0.3,33.1,38.3,26,15,48,29,386,38,0,0.5,19.5,25.4,0.3,0.3,1.8,0.9,0,1,0,0,0.9],
+[38,"Sylvestris and Stormwraith","D",20,198,191,59,99,424,585,608,888,1788,2214,1958,24,29,4,4,7,0,32.1,37.1,42,26,91,37,434,23,1.5,0.5,18.8,26.4,0,0.5,3,1.7,0,1,0,1,1.2],
+[43,"Priestess of the Eclipse","D",20,123,137,86,98,519,583,635,799,2042,2607,1903,25,26,4,4,3.9,0,31.3,35.2,23,14,61,33,447,31,1,0,19.6,21.8,1,0.9,1.5,3.1,0,0,0,0,0],
+[48,"The Restoration of Ala'ro","D",20,251,289,95,99,640,633,664,797,2591,2840,2420,25,25,4,4,2.6,0,31.3,33.2,17,12,34,20,229,16,2.6,0.5,14.3,12.3,0.5,0,0.7,0.4,1,2,0,1,0.5],
+[52,"Tracker Stillwind","D",20,188,193,96,97,668,631,666,854,2758,2749,2267,24,24,4,4,1.9,0,35.5,38,25,13,43,29,438,36,1,0.4,17,23.4,0.6,0.2,5.1,4.5,0,1,0,0.5,0],
+[58,"Well of Sorrow","H",10,148,196,80,95,1067,1479,1538,1738,1844,2348,1902,58,68,2,2,2,0.4,35.3,37.5,25,35,26,89,296,101,15.4,5.9,4.5,0.5,4.1,18.1,6.1,3.1,0,0,0,0,0],
+[61,"Khalith the Dreadspinner","H",10,165,197,90,99,743,929,965,1138,1154,1449,1089,64,68,2,2,5.4,0,22.5,27,24,13,61,71,214,101,6.9,11.4,2.5,0.9,1.8,2,5.8,2.8,1,1,0,1,2.2],
+[70,"Chillhowl","H",10,123,128,87,97,692,911,954,1252,1375,1474,1002,50,69,2,2,5.4,0,26.8,29.3,31,18,41,77,252,101,6.3,11.9,4.4,2,1,1.3,9.7,7.1,0,1,0,1,1.9],
+[79,"Elder Tangleclaw","H",10,156,156,68,97,523,786,829,1015,945,1376,894,55,61,2,2,6.5,2.3,24.2,21.7,42,15,50,84,271,101,4.2,4.8,4.6,1.3,0.4,2.4,9.6,2.6,0,2,0,1,3.1],
+[89,"Amethrax","H",10,142,200,58,99,590,910,941,1100,998,1418,1067,59,68,2,2,11.4,0,22.9,26.3,29,12,98,73,241,47,3.8,9.9,7.2,2,0.4,2.5,7.6,4.2,0,1,0,1,5.1],
+[102,"Del'lynar Songwood","H",10,161,203,96,99,635,704,742,876,993,1323,1004,64,57,2,2,6,0,22.4,25.3,23,24,45,44,137,90,8.6,8.7,5.6,7.4,0.7,1.8,3.4,2.5,0,1,0,0,2.6],
+[106,"Torment of the Sayaad","H",10,146,169,98,99,807,840,882,1170,1374,1524,1368,59,57,2,2,6.6,0,26.7,28.3,16,13,48,37,161,51,8.2,7.4,4.9,3.3,0.8,0.5,7.4,10.6,0,1,0,0,3.7],
+[113,"Sonya Darkhallow","H",10,281,285,90,97,696,770,802,979,1156,1370,1295,60,58,2,2,5.1,0,24.1,28.7,23,21,29,27,76,89,11.1,13.4,2.8,4.5,0,0.2,3.6,2.4,1,2,0,2,4.1],
+];
+const short = n => n.split(/,| the | and | of /)[0].replace(/^The /,'');
+const SP = { H:'Holy', D:'Disc' };
+const nm = d => `${short(d[1])} <small>${SP[d[2]]} · ${d[3]}</small>`;
+const mmss = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+const ceil = d => Math.round(d[12] * d[16] / 100);
+const call = d => d[8] >= d[9] ? '<span class="yes">In the top 100</span>' : ceil(d) >= d[9] ? '<span class="warn">On him</span>' : '<span class="no">Raid-capped</span>';
+
+table('main', [["Boss"],["Spec"],["Kill<span class='sub'>top median</span>",1],["Parse",1],["His HPS",1],["Rank 100",1],["Raid healing<span class='sub'>top median</span>",1],["His share<span class='sub'>top median</span>",1],["Ceiling",1],["Call"]],
+  D.map(d => [d[1], SP[d[2]] + ' · ' + d[3], `${mmss(d[4])}<span class="sub">${mmss(d[5])}</span>`, pc(d[6]), d[8].toLocaleString(), d[9].toLocaleString(),
+    `${d[12].toLocaleString()}<span class="sub">${d[13].toLocaleString()}</span>`, `${d[15]}%<span class="sub">${d[16]}%</span>`, ceil(d).toLocaleString(), call(d)]));
+
+document.getElementById('raidbars').append(bars('Raid healing per second on each kill', D.map(d => [nm(d), d[12], d[13]]), ['This raid','Top-100 raids, median'],
+  'The first ten bosses are the 20-player raid with four healers, the last eight the 10-player raid with two.'));
+
+const TB = document.getElementById('tradebars');
+TB.append(bars('Damage casts per minute', D.map(d => [nm(d), d[19], d[20]]), ['Spuggies','Top 100']));
+TB.append(bars('Healing casts per minute', D.map(d => [nm(d), d[21], d[22]]), ['Spuggies','Top 100'], 'Lower than the top 100 on 17 of 18 kills.'));
+
+table('dmg', [["Boss"],["Damage parse",1],["His DPS",1],["Rank 100 DPS",1],["Rank 1 DPS",1],["His damage rank",1],["Healing parse",1]],
+  D.map(d => [d[1], pc(d[7]), d[25], d[26], d[27], d[28] > 100 ? 'outside' : `<span class="yes">${d[28]}</span>`, pc(d[6])]));
+
+const est = d => Math.round(d[8] / d[21] * d[19]);
+table('four', [["The four kills that were on him"],["His HPS",1],["Rank 100",1],["Damage casts / min",1],["With damage casts as heals",1],["Still missing",1],["Where the rest is"]],
+  [[2,"Renew: 6.9 a minute against 21.5"],[3,"Shields: 1.7 a minute against 10. Renew: 6.8 against 16.1"],[5,"Shields: 19.5 a minute against 25.4"],[12,"Renew: 6.3 a minute against 11.9"]].map(([i,why]) => { const d = D[i];
+    return [d[1], d[8], d[9], d[19], '+' + est(d) + ' → ' + (d[8]+est(d)), Math.max(0, d[9]-d[8]-est(d)), why]; }));
+
+const SB = document.getElementById('spellbars');
+SB.append(bars('Holy: Renews per minute', D.filter(d => d[2]==='H').map(d => [nm(d), d[29], d[30]]), ['Spuggies','Top 100']));
+SB.append(bars('Discipline: shields per minute', D.filter(d => d[2]==='D').map(d => [nm(d), d[31], d[32]]), ['Spuggies','Top 100'], 'Penance is not the gap: 8 to 11 a minute for him, 6 to 10 for them.'));
+SB.append(bars('Overheal', D.map(d => [nm(d), d[23], d[24]]), ['Spuggies','Top 100'], null, '%'));
+SB.append(bars('Flash Heals per minute', D.map(d => [nm(d), d[35], d[36]]), ['Spuggies','Top 100']));
+
+table('cons', [["Boss"],["Kill",1],["His potions",1],["Top 100",1],["His runes",1],["Top 100",1],["Wand shots / min",1]],
+  D.map(d => [d[1], mmss(d[4]), d[37] ? d[37] : '<span class="no">0</span>', d[38], d[39] ? d[39] : '<span class="no">0</span>', d[40], d[41]]));
+</script>
+</body>
+</html>
