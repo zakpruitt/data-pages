@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta name="description" content="St. Louis Blues 2026-27 new fan guide: current lines, every player ranked by how closely to follow them, and which hockey card sets to open.">
+<meta name="created" content="2026-12-24">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>St. Louis Blues new fan guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: navy scoreboard header, then a lineup sheet (lines as rows of name plates), then ranked player cards, then a card-ripping guide. */
+:root{--navy:#041e42;--blue:#0a3a9a;--gold:#f2a900;--ink:#111b2e;--mute:#5b6679;--line:#d9dfe9;--bg:#f3f5f9;--card:#fff;--ice:#e8eefa;--good:#17663a;--goodbg:#e2f3e8;--warn:#8a5a00;--warnbg:#fdf0cf;--bad:#9b2226;--badbg:#fbe6e6;
+--disp:"Barlow Condensed","Arial Narrow",sans-serif;--body:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+a{color:var(--blue)}
+.top{background:var(--navy);color:#fff;border-bottom:5px solid var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.top .wrap{padding-top:30px;padding-bottom:24px}
+.eyebrow{font:700 14px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:800 52px/1 var(--disp);margin:8px 0 10px;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.top p{margin:0;max-width:66ch;color:#c9d4ea}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.tile{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px}
+.tile .k{font:600 12px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:#9fb0d0}
+.tile .v{font:800 34px/1.05 var(--disp);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px;color:#c9d4ea}
+main.wrap{padding-top:8px;padding-bottom:70px}
+h2{font:800 30px/1.1 var(--disp);text-transform:uppercase;margin:44px 0 6px;color:var(--navy);text-wrap:balance}
+h2+.lede{margin:0 0 16px;color:var(--mute);max-width:70ch}
+h3{font:700 19px/1.2 var(--disp);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;color:var(--navy)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+ul{margin:6px 0;padding-left:20px}li{margin:5px 0}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+
+/* lineup sheet */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:92px repeat(3,1fr);border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.two{grid-template-columns:92px repeat(2,1fr)}
+.row .lab{background:var(--navy);color:#fff;font:700 15px/1.1 var(--disp);letter-spacing:.08em;text-transform:uppercase;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.row .lab small{font:500 11px/1.2 var(--body);letter-spacing:0;text-transform:none;color:#9fb0d0}
+.pl{padding:10px 12px;border-left:1px solid var(--line);min-width:0}
+.pl .p{font:600 11px/1 var(--disp);letter-spacing:.12em;color:var(--mute)}
+.pl .n{font:700 20px/1.15 var(--disp);text-transform:uppercase;overflow-wrap:anywhere}
+.pl .s{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sub{font:700 14px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
+
+/* ranking */
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.bar button{font:700 15px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--navy);cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bar button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rank{display:grid;gap:10px}
+.pc{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:64px 1fr;gap:6px 14px}
+.pc.t1{border-left-color:var(--gold)}.pc.t2{border-left-color:var(--blue)}.pc.t3{border-left-color:#8fa3c7}
+.pc .rk{font:800 44px/1 var(--disp);color:var(--navy);font-variant-numeric:tabular-nums}
+.pc .rk small{display:block;font:600 11px/1.2 var(--disp);letter-spacing:.1em;color:var(--mute);margin-top:4px}
+.pc .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.pc .nm{font:800 25px/1.1 var(--disp);text-transform:uppercase}
+.pc .meta{font-size:14px;color:var(--mute)}
+.pc .st{font:600 14px/1.3 var(--body);font-variant-numeric:tabular-nums;color:var(--navy);margin:2px 0 4px}
+.pc .why{margin:0 0 4px;max-width:72ch}
+.pc ul{margin:4px 0 0;font-size:15px;max-width:76ch}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font:700 12px/1.5 var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.p1{background:#fff1c9;color:#6b4a00}.p2{background:var(--ice);color:var(--blue)}.p3{background:#eceff4;color:#4a5567}.p4{background:#f1f1f1;color:#666}
+.meter{display:inline-flex;gap:3px;vertical-align:middle}
+.meter i{width:9px;height:14px;border-radius:2px;background:#dfe5ee}
+.meter i.on{background:var(--gold)}
+
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 13px/1.2 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--navy);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.b{font-weight:700;white-space:nowrap}
+.v-g{background:var(--goodbg);color:var(--good)}.v-w{background:var(--warnbg);color:var(--warn)}.v-b{background:var(--badbg);color:var(--bad)}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:var(--mute)}
+@media(max-width:760px){h1{font-size:38px}.tiles{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}
+.row,.row.two{grid-template-columns:1fr}.row .lab{flex-direction:row;align-items:baseline;gap:8px;padding:8px 12px}.pl{border-left:0;border-top:1px solid var(--line)}
+.pc{grid-template-columns:46px 1fr}.pc .rk{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">New fan guide · 2026-27 season · data through Dec 23, 2026</div>
+  <h1>St. Louis Blues: who's who</h1>
+  <p>The current lines, what to know about every player, who to follow first, and which hockey card boxes are worth opening if you want Blues cards.</p>
+  <div class="tiles">
+    <div class="tile"><div class="k">Record</div><div class="v">21-14-4</div><div class="d">46 points in 39 games</div></div>
+    <div class="tile"><div class="k">Central Division</div><div class="v">3rd</div><div class="d">In a playoff spot, but four teams sit within 3 points</div></div>
+    <div class="tile"><div class="k">Right now</div><div class="v">W4</div><div class="d">Just swept a four-game road trip</div></div>
+    <div class="tile"><div class="k">Next game</div><div class="v">Dec 27</div><div class="d">Home vs. NY Rangers, then at Colorado (30th) and Vegas (31st)</div></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<h2>The 60-second version</h2>
+<div class="grid3">
+  <div class="panel"><h3>What kind of team</h3>They score a lot (7th in goals) and give up a lot (23rd in goals against). The goalie, Joel Hofer, is the reason the second number isn't worse. Games tend to be fun.</div>
+  <div class="panel"><h3>Who runs it</h3>Coach Jim Montgomery. GM Alexander Steen, a former Blues winger from the 2019 Cup team, in his first year in charge. Captain Robert Thomas, with Broberg, Holloway, Neighbours and Parayko as alternates.</div>
+  <div class="panel"><h3>The storyline</h3>A retool on the fly. Last summer they traded star winger Jordan Kyrou and brought in Mason McTavish, Connor McMichael and Brandon Carlo. Meanwhile 22-year-old Jimmy Snuggerud has turned into a 21-goal scorer by Christmas.</div>
+</div>
+
+<h2>Current lines</h2>
+<p class="lede">As used in the last game, Dec 22 at Tampa Bay (a 2-1 shootout win). Montgomery shuffles lines 2 through 4 often; the top line and the defense pairs have been stable. Stat line is goals-assists-points.</p>
+
+<div class="sub">Forwards (left wing · center · right wing)</div>
+<div class="sheet">
+  <div class="row"><div class="lab">Line 1<small>the scorers</small></div>
+    <div class="pl"><div class="p">LW</div><div class="n">Jake Neighbours</div><div class="s">10-17-27</div></div>
+    <div class="pl"><div class="p">C</div><div class="n">Robert Thomas</div><div class="s">8-33-41 · captain</div></div>
+    <div class="pl"><div class="p">RW</div><div class="n">Jimmy Snuggerud</div><div class="s">21-12-33</div></div></div>
+  <div class="row"><div class="lab">Line 2<small>speed and skill</small></div>
+    <div class="pl"><div class="p">LW</div><div class="n">Pavel Buchnevich</div><div class="s">8-12-20</div></div>
+    <div class="pl"><div class="p">C</div><div class="n">Dylan Holloway</div><div class="s">13-15-28</div></div>
+    <div class="pl"><div class="p">RW</div><div class="n">Aleksanteri Kaskimaki</div><div class="s">3-7-10 · rookie</div></div></div>
+  <div class="row"><div class="lab">Line 3<small>the new guys</small></div>
+    <div class="pl"><div class="p">LW</div><div class="n">Connor McMichael</div><div class="s">5-11-16</div></div>
+    <div class="pl"><div class="p">C</div><div class="n">Mason McTavish</div><div class="s">12-9-21</div></div>
+    <div class="pl"><div class="p">RW</div><div class="n">Jonatan Berggren</div><div class="s">6-10-16</div></div></div>
+  <div class="row"><div class="lab">Line 4<small>checking line</small></div>
+    <div class="pl"><div class="p">LW</div><div class="n">Ross Johnston</div><div class="s">1-1-2 · 68 PIM</div></div>
+    <div class="pl"><div class="p">C</div><div class="n">Pius Suter</div><div class="s">8-9-17</div></div>
+    <div class="pl"><div class="p">RW</div><div class="n">Alexey Toropchenko</div><div class="s">2-5-7</div></div></div>
+</div>
+
+<div class="sub">Defense pairs (left · right)</div>
+<div class="sheet">
+  <div class="row two"><div class="lab">Pair 1<small>~15 min together a night</small></div>
+    <div class="pl"><div class="p">LD</div><div class="n">Philip Broberg</div><div class="s">8-19-27</div></div>
+    <div class="pl"><div class="p">RD</div><div class="n">Colton Parayko</div><div class="s">5-9-14</div></div></div>
+  <div class="row two"><div class="lab">Pair 2<small>the shutdown vets</small></div>
+    <div class="pl"><div class="p">LD</div><div class="n">Cam Fowler</div><div class="s">0-10-10</div></div>
+    <div class="pl"><div class="p">RD</div><div class="n">Brandon Carlo</div><div class="s">2-5-7</div></div></div>
+  <div class="row two"><div class="lab">Pair 3<small>the puck movers</small></div>
+    <div class="pl"><div class="p">LD</div><div class="n">Justin Barron</div><div class="s">6-14-20</div></div>
+    <div class="pl"><div class="p">RD</div><div class="n">Logan Mailloux</div><div class="s">2-9-11 in 22 GP</div></div></div>
+</div>
+
+<div class="sub">Goalies</div>
+<div class="sheet">
+  <div class="row two"><div class="lab">Net<small>Hofer is the starter</small></div>
+    <div class="pl"><div class="p">Starter</div><div class="n">Joel Hofer</div><div class="s">16-9-3 · .920 save % · 2.35 GAA · 3 shutouts</div></div>
+    <div class="pl"><div class="p">Backup</div><div class="n">Jordan Binnington</div><div class="s">5-5-1 · .850 save % · 4.78 GAA</div></div></div>
+</div>
+
+<div class="grid2" style="margin-top:14px">
+  <div class="panel"><h3>Power play</h3>
+    <ul><li><b>Unit 1:</b> Thomas, Neighbours, McTavish, Snuggerud, Broberg</li>
+    <li><b>Unit 2:</b> Holloway, Buchnevich, McMichael, Berggren, Mailloux</li></ul>
+    <p class="note">22.8%, 17th in the league. Middle of the pack.</p></div>
+  <div class="panel"><h3>Penalty kill</h3>
+    <ul><li><b>Unit 1:</b> Suter, Toropchenko, Broberg, Parayko</li>
+    <li><b>Unit 2:</b> Buchnevich, Kaskimaki, Fowler, Carlo</li></ul>
+    <p class="note">76.4%, 20th in the league. A weak spot.</p></div>
+</div>
+<p class="note">Out: Dillon Dube (neck, expected back around Jan 2) and Torey Krug (ankle, no timeline). Otto Stenberg was the projected fourth-line left wing before the Tampa game; Johnston played instead. Special teams units are from the pregame projection for Dec 22.</p>
+
+<h2>Who to follow, ranked</h2>
+<p class="lede">My ranking of how much attention each player deserves from a new fan. It weighs how good they are, how fun they are to watch, how long they'll be a Blue, and how much story there is. It's an opinion, so argue with it.</p>
+<div class="bar" role="group" aria-label="Filter players">
+  <button id="f-all" aria-pressed="true" data-f="all">Everyone</button>
+  <button id="f-f" aria-pressed="false" data-f="F">Forwards</button>
+  <button id="f-d" aria-pressed="false" data-f="D">Defense</button>
+  <button id="f-g" aria-pressed="false" data-f="G">Goalies</button>
+</div>
+<div class="rank" id="rank"></div>
+
+<h2>Not in the lineup, still worth knowing</h2>
+<div class="scroll"><table>
+<tr><th>Player</th><th>Who they are</th><th>Status</th></tr>
+<tr><td class="b">Dalibor Dvorsky, RW</td><td>Slovak forward, 10th overall pick in 2023. Six goals in 27 games this year. Still seen as a big part of the future.</td><td>Not in the last lineup</td></tr>
+<tr><td class="b">Otto Stenberg, C/W</td><td>Swedish first-round pick (2023). Five points in 14 games. In and out of the fourth line.</td><td>Rotating in</td></tr>
+<tr><td class="b">Adam Jiricek, D</td><td>Czech right-shot defenseman, first-round pick in 2024. Twenty games this season.</td><td>Extra defenseman</td></tr>
+<tr><td class="b">Theo Lindstein, D</td><td>Swedish first-round pick (2023). Six NHL games. He is the Blues' rookie in this year's Upper Deck Series 1 (see cards below).</td><td>Up and down</td></tr>
+<tr><td class="b">Dillon Dube, C</td><td>Veteran forward who earned a contract off a tryout. Three games before a neck injury.</td><td>Injured, due back ~Jan 2</td></tr>
+<tr><td class="b">Torey Krug, D</td><td>Longtime power-play defenseman whose ankle has kept him out for a long stretch.</td><td>Injured reserve</td></tr>
+<tr><td class="b">Tynan Lawrence, C<br>Maddox Dagenais, C</td><td>The two 2026 first-round picks (11th and 16th). Lawrence plays at Boston University, Dagenais in the QMJHL. Years away, but the names will come up.</td><td>Prospects</td></tr>
+</table></div>
+<p class="note">The World Junior Championship starts right after Christmas and usually features several Blues prospects. It's the easiest way to see the next wave.</p>
+
+<h2>Hockey cards: what to rip</h2>
+<p class="lede">Upper Deck makes the main licensed NHL sets. The card that matters most in hockey is the <b>Young Guns</b> rookie card from Upper Deck Series 1 and Series 2. Everything else is secondary.</p>
+
+<div class="panel" style="border-left:6px solid var(--gold);margin-bottom:14px">
+  <h3>Short answer</h3>
+  <ul>
+    <li><b>Want to rip something fun right now:</b> a hobby box of 2026-27 Upper Deck Series 1. About $120 to $160, six Young Guns per box.</li>
+    <li><b>Want Blues cards specifically:</b> buy singles. A box has cards from 32 teams, so you'll pull maybe a handful of Blues. A Jimmy Snuggerud Young Guns (2025-26 Upper Deck) bought on its own is the best Blues card purchase right now.</li>
+    <li><b>Want cheap and relaxing:</b> O-Pee-Chee or MVP. Big sets, low prices, lots of Blues base cards for a team binder.</li>
+  </ul>
+</div>
+
+<div class="scroll"><table>
+<tr><th>Set</th><th>Cost</th><th>Why open it</th><th>Blues angle</th><th>Verdict</th></tr>
+<tr><td class="b">2026-27 Upper Deck Series 1</td><td>Hobby box ~$120-160<br>Blaster ~$30-40<br>Tin ~$50</td><td>The flagship. Out since Oct 7. Six Young Guns per hobby box. This year's big rookies: Porter Martone, Anton Frondell, James Hagens, Cole Hutson.</td><td>Young Guns #229 Theo Lindstein. Base cards of the current roster in their new teams.</td><td><span class="pill v-g">Best all-round rip</span></td></tr>
+<tr><td class="b">2026-27 Upper Deck Series 2</td><td>Similar to Series 1</td><td>Second half of the flagship, with the rookies who debuted after Series 1 was printed. Due Feb 24, 2027.</td><td>Where any Blues who debuted this fall would land. Checklist isn't out yet.</td><td><span class="pill v-g">Wait for it</span></td></tr>
+<tr><td class="b">2025-26 Upper Deck Series 1 and 2</td><td>Varies, last year's boxes are often pricier now</td><td>Last season's flagship. Strong rookie class.</td><td>Snuggerud's and Dvorsky's Young Guns are from 2025-26. Confirm which series before buying a box; singles are the safer route.</td><td><span class="pill v-g">Best for Blues rookies</span></td></tr>
+<tr><td class="b">2026-27 O-Pee-Chee</td><td>Cheap. Blasters and hobby both affordable</td><td>Huge old-school set, lots of cards per box, retro parallels. Due Jan 29, 2027.</td><td>The most Blues players per dollar. Good for building a team set.</td><td><span class="pill v-g">Best budget rip</span></td></tr>
+<tr><td class="b">Upper Deck MVP</td><td>Cheapest of all</td><td>Entry-level set sold at retail. Low value, low stress.</td><td>Lindstein has a rookie card here (#236).</td><td><span class="pill v-w">Fine for fun</span></td></tr>
+<tr><td class="b">Artifacts, Black Diamond, Allure, SPx</td><td>Mid to high</td><td>Fewer cards, more jerseys, autographs and numbered parallels. Black Diamond came out Nov 25, Allure Dec 16.</td><td>Hit or miss. You could open a box and get zero Blues.</td><td><span class="pill v-w">Only if you like gambling</span></td></tr>
+<tr><td class="b">SP Authentic</td><td>High</td><td>Home of Future Watch autographed rookies, the second most important rookie card in hockey.</td><td>Buy the Blues Future Watch autos as singles.</td><td><span class="pill v-w">Singles, not boxes</span></td></tr>
+<tr><td class="b">The Cup</td><td>Very high</td><td>The top-end product. Rookie patch autographs worth thousands.</td><td>Admire from a distance.</td><td><span class="pill v-b">Skip as a new collector</span></td></tr>
+</table></div>
+
+<div class="grid2" style="margin-top:14px">
+  <div class="panel"><h3>Blues cards worth owning</h3>
+    <ul>
+      <li><b>Jimmy Snuggerud Young Guns</b> (2025-26). The one to get while he's scoring like this.</li>
+      <li><b>Robert Thomas Young Guns</b> (2018-19). The captain's rookie.</li>
+      <li><b>Joel Hofer Young Guns.</b> Goalie rookies are cheap until the goalie gets hot, and he's hot.</li>
+      <li><b>Dalibor Dvorsky Young Guns</b> (2025-26). A bet on the future.</li>
+      <li><b>Philip Broberg and Dylan Holloway Young Guns.</b> Both pictured as Edmonton Oilers, which is a fun bit of trivia.</li>
+      <li><b>Jordan Binnington Young Guns.</b> The 2019 Cup hero.</li>
+      <li><b>A Brett Hull rookie</b> (1988-89 O-Pee-Chee) if you want one piece of franchise history.</li>
+    </ul></div>
+  <div class="panel"><h3>How boxes work</h3>
+    <ul>
+      <li><b>Hobby box:</b> sold at card shops and online. Best odds, guaranteed number of Young Guns.</li>
+      <li><b>Blaster and tin:</b> the retail versions at Target, Walmart and card shops. Cheaper, fewer rookies.</li>
+      <li><b>Young Guns Canvas, Exclusives (/100), High Gloss (/10), Outburst:</b> rarer versions of the same cards. The plain Young Guns is the one people track.</li>
+      <li>Don't expect to make money ripping. Open boxes because it's fun and buy the specific cards you want.</li>
+      <li>Prices move weekly. Check recent eBay sold listings before paying for any single.</li>
+    </ul></div>
+</div>
+
+<h2>A few terms you'll hear</h2>
+<div class="panel"><ul>
+  <li><b>Points:</b> goals plus assists for a player. For a team, 2 for a win and 1 for an overtime or shootout loss. The record 21-14-4 reads wins, regulation losses, overtime losses.</li>
+  <li><b>Plus/minus:</b> goals scored minus goals allowed while a player is on the ice at even strength. Thomas is +18, which is excellent.</li>
+  <li><b>Save percentage:</b> share of shots a goalie stops. Around .905 is average, .920 is very good, .850 is rough.</li>
+  <li><b>Offer sheet:</b> a contract offer to another team's restricted free agent. The Blues took Broberg and Holloway from Edmonton this way in 2024, which almost never happens.</li>
+  <li><b>IR:</b> injured reserve.</li>
+</ul></div>
+
+<p class="src" style="margin-top:28px">Sources: lines from <a href="https://www.puckwired.com/nhl-lines/st-louis-blues-lines/">Puckwired</a> (Dec 22 game) and <a href="https://insidetherink.com/nhl-game-preview-st-louis-blues-at-tampa-bay-lightning-with-line-combinations-12-22-2026/">Inside The Rink</a>; stats and standings from <a href="https://pucky.com/teams/st-louis-blues/">Pucky</a> and <a href="https://www.hockeydb.com/ihdb/stats/leagues/seasons/teams/0000362027.html">HockeyDB</a>; transactions from <a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_St._Louis_Blues_season">Wikipedia</a>; card details from <a href="https://upperdeck.com/checklist/2026-27-upper-deck-series-1-checklist/">Upper Deck's checklist</a>, <a href="https://cardlines.com/2026-27-upper-deck-series-1-hockey-review-young-guns-lead-another-flagship-release/">Cardlines</a> and <a href="https://cardsmithsbreaks.com/release-calendar/hockey/">Cardsmiths' release calendar</a>. Card release dates and box prices change; the rankings and card picks are opinion.</p>
+</main>
+
+<script>
+const P=[
+{n:"Robert Thomas",pos:"C",g:"F",num:18,role:"Line 1 center · captain",st:"37 GP · 8 G · 33 A · 41 PTS · +18",t:1,m:5,
+ why:"The best player on the team and the new captain. Everything runs through him.",
+ k:["Pass-first center, one of the best playmakers in the league. Watch how often a Snuggerud goal starts on his stick.","Won the Stanley Cup as a 19-year-old rookie in 2019.","Just became the sixth player in Blues history to reach 500 points. Signed long term."]},
+{n:"Jimmy Snuggerud",pos:"RW",g:"F",num:21,role:"Line 1 right wing",st:"36 GP · 21 G · 12 A · 33 PTS · +14",t:1,m:5,
+ why:"The most exciting thing happening in St. Louis. A 22-year-old on pace for 45-plus goals.",
+ k:["First-round pick in 2022 out of the University of Minnesota. His dad Dave also played in the NHL.","Heavy, accurate shot. He's scoring well above what shot-quality models expect, so enjoy the heater and expect it to cool a little.","This is his first full season as a top-line player. You're getting in early."]},
+{n:"Joel Hofer",pos:"G",g:"G",num:30,role:"Starting goalie",st:"28 GP · 16-9-3 · .920 SV% · 2.35 GAA · 3 SO",t:1,m:5,
+ why:"The biggest reason this team is in a playoff spot. He has taken the net from a franchise legend.",
+ k:["Spent years as Binnington's backup. This season he's the clear number one.","The team in front of him gives up a lot, so his numbers are harder to post than they look.","Goalies decide playoff series. If the Blues go anywhere, it's on him."]},
+{n:"Philip Broberg",pos:"D",g:"D",num:6,role:"Top-pair defenseman · alternate captain",st:"39 GP · 8 G · 19 A · 27 PTS · +12",t:1,m:4,
+ why:"The number one defenseman. Plays the most, runs the top power play, kills penalties.",
+ k:["Swedish, big, and a beautiful skater. Tied for fourth on the team in scoring from the back end.","Came from Edmonton on a 2024 offer sheet, one of the boldest moves the Blues have made.","Signed long term. He'll be here for years."]},
+{n:"Dylan Holloway",pos:"C/LW",g:"F",num:81,role:"Line 2 center · alternate captain",st:"39 GP · 13 G · 15 A · 28 PTS",t:1,m:4,
+ why:"Fast, strong, shoots hard. The other half of the Edmonton offer-sheet heist.",
+ k:["Arrived with Broberg in 2024 and broke out right away.","Normally a winger, currently playing center on the second line.","Third on the team in points. Plays with an edge."]},
+{n:"Jake Neighbours",pos:"LW",g:"F",num:63,role:"Line 1 left wing · alternate captain",st:"39 GP · 10 G · 17 A · 27 PTS · +17",t:2,m:4,
+ why:"The heart-and-soul winger. Does the dirty work for Thomas and Snuggerud and scores from the front of the net.",
+ k:["Blues first-round pick in 2020, so he's homegrown.","Scores ugly goals: tips, rebounds, scrums. Leads the regular forwards in penalty minutes.","The type of player fans end up loving most."]},
+{n:"Mason McTavish",pos:"C",g:"F",role:"Line 3 center · top power play",st:"39 GP · 12 G · 9 A · 21 PTS",t:2,m:4,
+ why:"The big summer bet. The Blues paid two first-round picks to get him from Anaheim.",
+ k:["Third overall pick in 2021. Thick, strong center with a great shot.","Twelve goals already, though the two-way results (-8) are still settling in.","Whether this trade works is one of the main questions of the next few seasons."]},
+{n:"Jordan Binnington",pos:"G",g:"G",num:50,role:"Backup goalie",st:"12 GP · 5-5-1 · .850 SV% · 4.78 GAA",t:2,m:4,
+ why:"A Blues legend having a hard year. You should know his story even though he's not playing much.",
+ k:["Came out of nowhere as a rookie in 2019 and won the franchise's only Stanley Cup.","Fiery, famous for getting under opponents' skin. Also won big games for Team Canada.","Lost the starting job to Hofer this season, and his contract is believed to be near its end. His future is a real storyline."]},
+{n:"Colton Parayko",pos:"D",g:"D",num:55,role:"Top-pair defenseman · alternate captain",st:"37 GP · 5 G · 9 A · 14 PTS",t:2,m:3,
+ why:"The 6-foot-6 veteran anchor. Longest-tenured core piece and a 2019 Cup winner.",
+ k:["Enormous reach and one of the hardest shots on the team.","Plays the toughest defensive minutes next to Broberg.","A Team Canada regular in international play."]},
+{n:"Pavel Buchnevich",pos:"LW",g:"F",num:89,role:"Line 2 left wing",st:"34 GP · 8 G · 12 A · 20 PTS · +6",t:2,m:3,
+ why:"Skilled Russian winger who does everything: scores, passes, kills penalties.",
+ k:["Came from the Rangers in a 2021 trade that turned out lopsided in the Blues' favor.","Signed long term. Scoring is down a bit from his best years.","Known for a dry sense of humor in interviews."]},
+{n:"Logan Mailloux",pos:"D",g:"D",role:"Third-pair defenseman · second power play",st:"22 GP · 2 G · 9 A · 11 PTS",t:2,m:3,
+ why:"Young offensive defenseman with a huge shot. Half a point per game from the third pair.",
+ k:["Acquired from Montreal in 2025 for forward Zack Bolduc.","High-risk, high-reward style. Fun with the puck, still learning without it.","Has missed time this year, so 22 games is a small sample."]},
+{n:"Aleksanteri Kaskimaki",pos:"C/RW",g:"F",role:"Line 2 right wing · rookie",st:"28 GP · 3 G · 7 A · 10 PTS · +9",t:2,m:3,
+ why:"The rookie nobody outside St. Louis is talking about, already trusted on the second line and the penalty kill.",
+ k:["Finnish forward, a third-round pick in 2022 who worked his way up.","Plus-9 as a rookie tells you the coach trusts him defensively.","A good one to follow if you like knowing a player before he's well known."]},
+{n:"Connor McMichael",pos:"LW",g:"F",role:"Line 3 left wing",st:"34 GP · 5 G · 11 A · 16 PTS · -10",t:3,m:3,
+ why:"The main piece back in the Jordan Kyrou trade, with a big new contract and a slow start.",
+ k:["Scored 57 points for Washington two seasons ago. The talent is real.","Signed for six years at $6.75M a season, so he'll be here a long time.","Has said himself his play hasn't been good enough. Scored the winner Dec 21, so maybe it's turning."]},
+{n:"Justin Barron",pos:"D",g:"D",role:"Third-pair defenseman",st:"36 GP · 6 G · 14 A · 20 PTS · +6",t:3,m:3,
+ why:"Quietly the second-highest-scoring defenseman on the team.",
+ k:["Former first-round pick (2020) on his best run of NHL hockey.","Twenty points in 36 games from a third-pair role is excellent value.","Listed on the left with Mailloux lately."]},
+{n:"Jonatan Berggren",pos:"RW",g:"F",role:"Line 3 right wing · second power play",st:"36 GP · 6 G · 10 A · 16 PTS",t:3,m:2,
+ why:"Small, crafty Swedish winger the Blues picked up for free.",
+ k:["Claimed off waivers from Detroit last season and earned a new contract.","Good hands and vision. The McMichael-McTavish-Berggren line has been the most consistent trio together lately."]},
+{n:"Cam Fowler",pos:"D",g:"D",num:17,role:"Second-pair defenseman",st:"39 GP · 0 G · 10 A · 10 PTS",t:3,m:2,
+ why:"Smooth veteran with well over 1,000 NHL games. Calm, smart, rarely noticed, which is the point.",
+ k:["Spent his whole career in Anaheim before a December 2024 trade to St. Louis.","Mentor to the young defensemen."]},
+{n:"Pius Suter",pos:"C",g:"F",role:"Line 4 center · top penalty kill",st:"39 GP · 8 G · 9 A · 17 PTS · 0 PIM",t:3,m:2,
+ why:"Swiss utility center. Kills penalties, takes key faceoffs, chips in goals.",
+ k:["Has not taken a single penalty in 39 games.","Signed as a free agent in 2025. The kind of player coaches love and highlight reels ignore."]},
+{n:"Brandon Carlo",pos:"D",g:"D",role:"Second-pair defenseman",st:"36 GP · 2 G · 5 A · 7 PTS",t:3,m:2,
+ why:"Big right-shot defender who's here to stop goals, not score them.",
+ k:["Longtime Boston Bruin. Acquired from Toronto in June for two third-round picks.","Blocks shots, clears the crease, kills penalties."]},
+{n:"Alexey Toropchenko",pos:"RW",g:"F",num:13,role:"Line 4 right wing · top penalty kill",st:"29 GP · 2 G · 5 A · 7 PTS",t:4,m:2,
+ why:"Huge, fast, relentless forechecker. Not a scorer, but easy to like.",
+ k:["Blues draft pick who has been on the fourth line for years.","Watch him chase down pucks on the penalty kill."]},
+{n:"Ross Johnston",pos:"LW",g:"F",role:"Line 4 left wing",st:"25 GP · 1 G · 1 A · 68 PIM",t:4,m:1,
+ why:"The enforcer. If there's a fight, it's probably him.",
+ k:["Signed for three years in July. Leads the team in penalty minutes by a mile.","Plays the fewest minutes of anyone and is in and out of the lineup."]}
+];
+const TIER={1:["Must follow","p1"],2:["Follow closely","p2"],3:["Know the name","p3"],4:["Depth","p4"]};
+const el=document.getElementById("rank");
+function meter(m){let s='<span class="meter" aria-label="'+m+' out of 5">';for(let i=1;i<=5;i++)s+='<i'+(i<=m?' class="on"':'')+'></i>';return s+'</span>';}
+function draw(f){
+  el.innerHTML=P.map((p,i)=>(f==="all"||p.g===f)?
+   '<article class="pc t'+p.t+'"><div class="rk">'+(i+1)+'<small>OF '+P.length+'</small></div><div>'+
+   '<div class="hd"><span class="nm">'+p.n+'</span><span class="pill '+TIER[p.t][1]+'">'+TIER[p.t][0]+'</span>'+meter(p.m)+'</div>'+
+   '<div class="meta">'+p.pos+(p.num?' · #'+p.num:'')+' · '+p.role+'</div>'+
+   '<div class="st">'+p.st+'</div>'+
+   '<p class="why">'+p.why+'</p><ul>'+p.k.map(x=>'<li>'+x+'</li>').join("")+'</ul></div></article>':"").join("");
+}
+document.querySelectorAll(".bar button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".bar button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.dataset.f);}));
+draw("all");
+</script>
+</body>
+</html>
